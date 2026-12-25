@@ -1,0 +1,1104 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{mgfd40theme}
+
+\title{How Investors Actually Decide}
+\subtitle{MGFD40 \,\textbar\, Lecture 2: Foundations}
+\author{Charles Martineau}
+\institute{University of Toronto Scarborough \& Rotman}
+\date{}
+
+\begin{document}
+
+% ============================================================
+% PART 0. OPENING
+% ============================================================
+\begin{frame}[plain]
+  \titlepage
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east] at ($(current page.south east)+(-0.8,0.6)$)
+      {\includegraphics[height=1.1cm]{uoft.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Roadmap}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{\hspace{0.9cm}}l@{}}
+      \muted{Week 1} & \key{The rational benchmark}    & Expected utility \\
+                     & \key{Prospect theory}           & How people actually choose \\
+                     & \key{The disposition effect}    & Selling winners, holding losers \\[0.25cm]
+      \arrayrulecolor{mgrey}\hline\noalign{\vspace{0.25cm}}
+      \muted{Week 2} & \key{Heuristics \& overconfidence} & Shortcuts, and trading too much \\
+                     & \key{Mood}                      & Sunshine, football, music \\
+                     & \key{Reading the evidence}      & Your first regression table
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 1. THE RATIONAL BENCHMARK
+% ============================================================
+\begin{frame}{What does ``rational'' mean?}
+  \vfill
+  \begin{enumerate}\setlength{\itemsep}{1em}
+    \item \key{Consistent preferences}
+      \begin{itemize}
+        \item If you prefer A to B and B to C, you prefer A to C
+      \end{itemize}
+    \item \key{Maximize utility}
+      \begin{itemize}
+        \item You pick the best option you can afford
+      \end{itemize}
+    \item \key{Use all relevant information}
+  \end{enumerate}
+  \vfill
+  \pause
+  \muted{We need this benchmark to say what a ``mistake'' is.}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Expected utility}
+  \vfill
+  \begin{center}
+    {\LARGE $E[U(w)] = \displaystyle\sum_{i=1}^{N} p_i \, U(w_i)$}
+
+    \vspace{0.4cm}
+    \muted{$p_i$: probability of state $i$ \qquad $w_i$: wealth in state $i$}
+  \end{center}
+  \vfill
+  \pause
+  \begin{itemize}\setlength{\itemsep}{0.6em}
+    \item \key{Risk}: you know the probabilities
+    \item \key{Uncertainty}: you don't
+  \end{itemize}
+  \vspace{0.3cm}
+  \muted{Expected utility is built for risk.}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Photo order: Morgenstern (left), von Neumann (right). Colorized portraits.
+\begin{frame}{Where expected utility comes from}
+  \vfill
+  \begin{center}
+    \includegraphics[height=4cm]{morgenstern_von_neumann.png}
+
+    \vspace{0.1cm}
+    \makebox[3.07cm]{\footnotesize Oskar Morgenstern}\makebox[3.07cm]{\footnotesize John von Neumann}
+
+    \vspace{0.3cm}
+    {\large \emph{Theory of Games and Economic Behavior} \key{(1944)}}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Photo: June 10, 1952, in front of the IAS computer. The original press caption
+% names J. Robert Oppenheimer (left) and John von Neumann (right).
+\begin{frame}{Von Neumann worked with Oppenheimer}
+  \vfill
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{von_neumann_oppenheimer.png}\par
+      \vspace{0.1cm}
+      \muted{\small Oppenheimer (left) and von Neumann, 1952}
+    \column{0.42\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \item \key{Los Alamos}: the Manhattan Project
+        \item \key{Princeton}: one of the first modern computers, behind them
+      \end{itemize}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: which one do you take?}
+  \vfill
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \centering
+      {\Large\key{The lottery}}\par\vspace{0.3cm}
+      {\large \$100 with probability 40\%\par
+      \$200 with probability 60\%}
+    \column{0.46\textwidth}
+      \centering
+      {\Large\key{The sure thing}}\par\vspace{0.3cm}
+      {\large \$160 for certain}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Same expected value: $0.4 \times 100 + 0.6 \times 200 = 160$}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{With log utility, take the sure thing}
+  \vfill
+  \begin{center}
+    \large
+    \begin{tabular}{l@{\hspace{0.8cm}}l}
+      Lottery    & $E[U(w)] = 0.4\ln(100) + 0.6\ln(200) = 5.02$ \\[0.4cm]
+      Sure thing & $U(E[w]) = \ln(160) = 5.08$
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \item \key{Certainty equivalent}: the sure amount worth the same as the lottery
+      \begin{itemize}
+        \item $\ln(CE) = E[U(w)] \;\Rightarrow\; CE = \$151.57$
+      \end{itemize}
+    \item \key{Risk premium}: $E[w] - CE = 160 - 151.57 = \$8.43$
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Schematic curve: U(x) = 4(1-exp(-x/2)), W0=1, W1=5.5, weights 0.4/0.6
+\begin{frame}{Utility function}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \definecolor{dotblue}{RGB}{0,60,230}
+      \definecolor{dotred}{RGB}{210,30,30}
+      \definecolor{dotgreen}{RGB}{0,140,50}
+      \begin{tikzpicture}[font=\small,xscale=0.9,yscale=1.15,
+          guide/.style={mgrey,line width=0.5pt},
+          dot/.style={circle,draw=mblack,line width=0.9pt,inner sep=0pt,minimum size=6.5pt}]
+        \fill[mlight] (1,0) rectangle (5.5,3.744);
+        % Guides
+        \draw[guide] (1,0) -- (1,1.574) -- (0,1.574);
+        \draw[guide] (5.5,0) -- (5.5,3.744) -- (0,3.744);
+        \draw[guide] (3.7,0) -- (3.7,3.371) -- (0,3.371);
+        \draw[guide] (2.539,0) -- (2.539,2.876);
+        \draw[guide] (3.7,2.876) -- (0,2.876);
+        \draw[mgrey,dashed,line width=0.9pt] (1,1.574) -- (5.5,3.744);
+        % Axes and curve
+        \draw[->,line width=0.8pt] (0,0) -- (6.4,0) node[above] {$w$};
+        \draw[->,line width=0.8pt] (0,0) -- (0,4.2) node[right] {$U(w)$};
+        \draw[mblack,line width=1.8pt,domain=0:6,samples=80]
+          plot (\x,{4*(1-exp(-\x/2))});
+        % Dots
+        \node[dot,fill=dotblue]  at (3.7,3.371) {};
+        \node[dot,fill=dotred]   at (3.7,2.876) {};
+        \node[dot,fill=dotgreen] at (2.539,2.876) {};
+        % x-axis labels
+        \node[below] at (1,0) {$w_0=100$};
+        \node[below,text=dotgreen] at (2.539,0) {$CE$};
+        \node[below] at (3.7,0) {$E[w]$};
+        \node[below] at (5.5,0) {$w_1=200$};
+        % y-axis labels
+        \node[left] at (0,3.79) {$U(w_1)$};
+        \node[left,text=dotblue] at (0,3.371) {$U(E[w])$};
+        \node[left,text=dotred] at (0,2.876) {$E[U(w)]$};
+        \node[left] at (0,2.5) {$=\textcolor{dotgreen}{U(CE)}$};
+        \node[left] at (0,1.574) {$U(w_0)$};
+        % Risk premium
+        \draw[<->,line width=1pt] (2.6,0.4) -- (3.64,0.4) node[midway,above] {RP};
+      \end{tikzpicture}
+    \column{0.36\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \item The curve bends: each extra dollar is worth \key{less}
+        \item So a gamble is worth less than its average
+        \item The gap is the \key{risk premium}
+      \end{itemize}
+      \vspace{0.4cm}
+      \muted{\small Curve not to scale.}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Three attitudes to risk}
+  \vfill
+  \begin{columns}[T]
+    \column{0.32\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[->] (0,0) -- (2.8,0); \draw[->] (0,0) -- (0,2.2);
+        \draw[mblue,line width=2pt,domain=0:2.5,samples=50] plot (\x,{1.265*sqrt(\x)});
+      \end{tikzpicture}\par\vspace{0.3cm}
+      \key{Risk averse}\par\vspace{0.2cm}
+      $CE < E[w]$\par\vspace{0.2cm}
+      \muted{Pays to avoid risk}
+    \column{0.32\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[->] (0,0) -- (2.8,0); \draw[->] (0,0) -- (0,2.2);
+        \draw[mblue,line width=2pt] (0,0) -- (2.5,2);
+      \end{tikzpicture}\par\vspace{0.3cm}
+      \key{Risk neutral}\par\vspace{0.2cm}
+      $CE = E[w]$\par\vspace{0.2cm}
+      \muted{Only the average matters}
+    \column{0.32\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[->] (0,0) -- (2.8,0); \draw[->] (0,0) -- (0,2.2);
+        \draw[mblue,line width=2pt,domain=0:2.5,samples=50] plot (\x,{0.32*\x*\x});
+      \end{tikzpicture}\par\vspace{0.3cm}
+      \key{Risk seeking}\par\vspace{0.2cm}
+      $CE > E[w]$\par\vspace{0.2cm}
+      \muted{Pays to take risk}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{center}
+    {\large In this theory, you are \key{one} of these. Keep that in mind.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Vote twice}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{l@{\hspace{1cm}}l@{\hspace{1.2cm}}l}
+      & \key{A} & \key{B} \\
+      Choice 1 & \$10M for sure & 89\%: \$10M \\
+                        &                & 10\%: \$50M \\
+                        &                & \phantom{0}1\%: nothing \\[0.4cm]
+      \pause
+      Choice 2 & 11\%: \$10M    & 10\%: \$50M \\
+                        & 89\%: nothing  & 90\%: nothing
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The Allais paradox}
+  \vfill
+  Most people pick \key{A}, then \key{B}. Set $U(0)=0$:
+  \vspace{0.5cm}
+  \begin{itemize}\setlength{\itemsep}{0.9em}
+    \item Choice 1, A: \; $U(10) > 0.89\,U(10) + 0.10\,U(50)$
+      \begin{itemize}
+        \item so \; $0.11\,U(10) \;>\; 0.10\,U(50)$
+      \end{itemize}
+    \pause
+    \item Choice 2, B: \; $0.11\,U(10) \;<\; 0.10\,U(50)$
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    {\Large \key{No} utility function can do both.}\par
+    \vspace{0.2cm}
+    \muted{People overvalue certainty. Allais (1953)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 2. PROSPECT THEORY
+% ============================================================
+\begin{frame}{Kahneman \& Tversky (1979)}
+  \vfill
+  \begin{center}
+    \includegraphics[height=4.2cm]{kahneman_tversky.jpg}
+
+    \vspace{0.6cm}
+    {\large Don't assume how people choose. \key{Ask them.}}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Vote: gains, then losses}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{l@{\hspace{1cm}}l@{\hspace{1.2cm}}l}
+      & \key{A} & \key{B} \\
+      Choice 1 & Gain \$250 for sure & 25\%: gain \$1000 \\
+                        &                     & 75\%: nothing \\[0.4cm]
+      \pause
+      Choice 2 & Lose \$750 for sure & 75\%: lose \$1000 \\
+                        &                     & 25\%: nothing
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Most pick \key{A}, then \key{B}.}\par
+    \vspace{0.2cm}
+    {\large Risk averse for \key{gains}, risk seeking for \key{losses}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Vote: does the starting point matter?}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{l@{\hspace{1cm}}l@{\hspace{1.2cm}}l}
+      & \key{A} & \key{B} \\
+      You have \$300 & Gain \$100 for sure & 50\%: gain \$200 \\
+                              &                     & 50\%: nothing \\[0.4cm]
+      \pause
+      You have \$500 & Lose \$100 for sure & 50\%: lose \$200 \\
+                              &                     & 50\%: nothing
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Same final wealth: A is \$400. B is \$300 or \$500.}\par
+    \vspace{0.2cm}
+    {\large Yet choices differ. We judge from a \key{reference point}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What is your price?}
+  \vfill
+  \begin{center}
+    {\Large A coin toss. Tails, you \key{lose \$25}. Heads, you \key{win \$$x$}.}
+
+    \vspace{0.5cm}
+    {\Large What is the smallest $x$ you would accept?}
+  \end{center}
+  \vfill
+  \pause
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \item A risk-neutral person says \$25
+    \item Many people say around \key{\$50}
+    \item \key{Loss aversion}: a loss hurts about twice as much as the same gain feels good
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Schematic: v(x) = x^0.6 for gains, -2.25(-x)^0.6 for losses (rescaled)
+\begin{frame}{The value function}
+  \vfill
+  \begin{columns}[c]
+    \column{0.56\textwidth}
+      \begin{tikzpicture}[font=\small]
+        \draw[->,line width=0.8pt] (-3.3,0) -- (3.5,0);
+        \draw[->,line width=0.8pt] (0,-2.7) -- (0,2) node[right] {Value};
+        \node[anchor=north east] at (3.5,-0.05) {Gains};
+        \node[anchor=south west] at (-3.3,0.05) {Losses};
+        \draw[mblue,line width=2pt,domain=0:1.732,samples=60]
+          plot ({\x*\x},{0.58*pow(\x,1.2)});
+        \draw[mblue,line width=2pt,domain=0:1.732,samples=60]
+          plot ({-\x*\x},{-1.305*pow(\x,1.2)});
+        \draw[mgrey,dashed] (2,0) -- (2,0.879) -- (0,0.879);
+        \draw[mgrey,dashed] (-2,0) -- (-2,-1.978) -- (0,-1.978);
+        \node[left,text=mgrey] at (0,0.879) {$v(+\$100)$};
+        \node[right,text=mgrey] at (0,-1.978) {$v(-\$100)$};
+        \fill[mblack] (0,0) circle (2.5pt);
+        \draw[<-,mgrey] (0.08,-0.1) -- (0.7,-0.75) node[right,text=mgrey] {Reference point};
+      \end{tikzpicture}
+    \column{0.4\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \item \key{Reference point}: gains and losses, not wealth
+        \item \key{Concave} for gains, \key{convex} for losses
+        \item \key{Steeper} for losses
+      \end{itemize}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{How much would you pay?}
+  \vfill
+  \begin{center}
+    {\large A drug raises your chance of recovery by \key{one percentage point}.}
+
+    \vspace{0.9cm}
+    \begin{tabular}{c@{\hspace{1.5cm}}c@{\hspace{1.5cm}}c}
+      {\Large0\% $\to$ 1\%} & {\Large50\% $\to$ 51\%} &
+      {\Large99\% $\to$ 100\%} \\[0.4cm]
+      \pause
+      \key{Hope} & \muted{Not much} & \key{Certainty}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Expected utility says all three are worth the \key{same}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Tversky & Kahneman (1992) weighting function, gamma = 0.61
+\begin{frame}{Probability weighting}
+  \vfill
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+      \begin{tikzpicture}[x=4.6cm,y=4.6cm,font=\small]
+        \draw[->,line width=0.8pt] (0,0) -- (1.1,0);
+        \draw[->,line width=0.8pt] (0,0) -- (0,1.08);
+        \node[below] at (0.5,-0.06) {True probability $p$};
+        \node[rotate=90,above] at (-0.06,0.5) {Decision weight $w(p)$};
+        \node[below] at (0,0) {0}; \node[below] at (1,0) {1}; \node[left] at (0,1) {1};
+        \draw[mgrey,dashed,line width=1pt] (0,0) -- (1,1);
+        \draw[mblue,line width=2pt] (0,0) -- plot[domain=0.002:0.998,samples=150]
+          (\x,{pow(\x,0.61)/pow(pow(\x,0.61)+pow(1-\x,0.61),1.6393)}) -- (1,1);
+        \node[anchor=west,text=mblue] at (0.03,0.5) {Too much};
+        \node[anchor=west,text=mblue] at (0.68,0.36) {Too little};
+      \end{tikzpicture}
+    \column{0.46\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \item \key{Overweight} small probabilities
+          \begin{itemize}
+            \item A 1\% chance feels like 6\%
+          \end{itemize}
+        \item \key{Underweight} the rest
+          \begin{itemize}
+            \item A 99\% chance feels like 91\%
+          \end{itemize}
+        \item So we buy \key{lottery tickets} \emph{and} \key{insurance}
+      \end{itemize}
+      \vspace{0.3cm}
+      \muted{\small Lotto 6/49 jackpot: 1 in 13,983,816}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Two theories, side by side}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{l@{\hspace{0.6cm}}l@{\hspace{0.6cm}}l}
+      & Expected utility & \key{Prospect theory} \\
+      Formula         & $\sum p_i\,U(w_i)$ & $\sum w(p_i)\,v(x_i)$ \\
+      We care about   & Final wealth       & Gains and losses \\
+      Losses          & Nothing special    & Hurt about twice as much \\
+      Attitude to risk & Usually averse    & Averse (gains), seeking (losses) \\
+      Probabilities   & As they are        & Distorted
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Framing: 600 lives at stake}
+  \vfill
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+      {\Large\key{Left side of the room}}\par\vspace{0.4cm}
+      A: 200 people are saved\par\vspace{0.2cm}
+      B: 1/3 chance all 600 are saved,\par
+      \phantom{B:} 2/3 chance no one is saved
+      \onslide<2->{\par\vspace{0.5cm}{\Large\key{72\%}} chose A}
+    \column{0.47\textwidth}
+      {\Large\key{Right side of the room}}\par\vspace{0.4cm}
+      A: 400 people die\par\vspace{0.2cm}
+      B: 1/3 chance no one dies,\par
+      \phantom{B:} 2/3 chance all 600 die
+      \onslide<2->{\par\vspace{0.5cm}{\Large\key{22\%}} chose A}
+  \end{columns}
+  \vfill
+  \onslide<3->{%
+    \begin{center}
+      {\large Same plans, different words. The \key{frame} moves the reference point.}\par
+      \vspace{0.2cm}
+      \muted{Tversky \& Kahneman (1981)}
+    \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{When should a coach pull the goalie?}
+  \vfill
+  Down one goal, late in the third period:
+  \vspace{0.4cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \item What coaches usually do: \key{1 to 2 minutes} left
+    \item What the math says: \key{5 min 40 s} left
+      \begin{itemize}
+        \item Worth about 1.8 points in the standings per season
+      \end{itemize}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    {\Large Why do coaches wait?}
+  \end{center}
+  \pause
+  \begin{itemize}\setlength{\itemsep}{0.5em}
+    \item Losing 0--5 \key{hurts} more than losing 0--1, but costs the same
+    \item A bold loss gets you fired. A quiet loss does not.
+  \end{itemize}
+  \vfill
+  \muted{\small \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3132563}{Asness \& Brown (2018)}}
+\end{frame}
+
+% ============================================================
+% PART 3. THE DISPOSITION EFFECT
+% ============================================================
+\begin{frame}{Vote: sell or hold?}
+  \vfill
+  \begin{center}
+    {\large You paid \key{\$50} for each stock. Each is equally likely to go up or down \$10.}
+  \end{center}
+  \vfill
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \centering
+      {\Large\key{Stock 1: now \$40}}\par\vspace{0.3cm}
+      {\large Sell and take the \$10 loss?\par Or hold?}
+    \column{0.46\textwidth}
+      \centering
+      {\Large\key{Stock 2: now \$60}}\par\vspace{0.3cm}
+      {\large Sell and take the \$10 gain?\par Or hold?}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Most people \key{hold the loser} and \key{sell the winner}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The disposition effect}
+  \vfill
+  \begin{center}
+    {\Large We sell winners \key{too early} and hold losers \key{too long}.}
+
+    \vspace{0.1cm}
+    \muted{Shefrin \& Statman (1985)}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l}
+      & \key{Stock is up} & \key{Stock is down} \\
+      Value function & Concave & Convex \\
+      Attitude       & Risk averse & Risk seeking \\
+      So you         & Sell, lock in the gain & Hold, hope to break even
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large A puzzle: taxes and momentum both say do the \key{opposite}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{How do you measure it?}
+  \vfill
+  \key{First idea:} count sales of winners and sales of losers.
+  \begin{itemize}
+    \item In a rising market you own mostly winners, so you sell mostly winners
+  \end{itemize}
+  \vfill
+  \pause
+  \key{Better idea:} compare what you sold to what you \key{could have} sold.
+  \begin{center}
+    $\displaystyle \text{PGR} = \frac{\text{Realized gains}}{\text{Realized gains} + \text{Paper gains}}
+    \qquad
+    \text{PLR} = \frac{\text{Realized losses}}{\text{Realized losses} + \text{Paper losses}}$
+
+    \vspace{0.3cm}
+    \muted{Realized: you sold it. \quad Paper: you still hold it. \quad Odean (1998)}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\Large Disposition effect: \key{PGR $>$ PLR}}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Ana: PGR 4/8, PLR 1/2. Ben: PGR 2/4, PLR 1/6. Made-up numbers.
+\begin{frame}{Your turn: who has the disposition effect?}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{l@{\hspace{1.2cm}}c@{\hspace{1.2cm}}c}
+      & \key{Ana} & \key{Ben} \\
+      Stocks that are up   & 8, sells 4 & 4, sells 2 \\
+      Stocks that are down & 2, sells 1 & 6, sells 1 \\[0.2cm]
+      \onslide<2->{Winners as a share of sales} & \onslide<2->{80\%} & \onslide<2->{67\%} \\
+      \onslide<3->{PGR} & \onslide<3->{$4/8 = 0.50$} & \onslide<3->{$2/4 = 0.50$} \\
+      \onslide<3->{PLR} & \onslide<3->{$1/2 = 0.50$} & \onslide<3->{$1/6 = 0.17$}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \onslide<4->{%
+    \begin{center}
+      {\Large Only \key{Ben}. Counting sales would have picked Ana.}
+    \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Odean (1998), Table I; one-year return difference from Table VI (0.0341).
+\begin{frame}{What 10,000 accounts show}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{l@{\hspace{1cm}}c@{\hspace{1cm}}c@{\hspace{1cm}}c}
+      & All year & Jan.--Nov. & December \\
+      PGR & \key{0.148} & 0.152 & 0.108 \\
+      PLR & \key{0.098} & 0.094 & 0.128 \\
+      PLR $-$ PGR & $-0.050$ & $-0.058$ & $+0.020$ \\
+      \muted{$t$-statistic} & \muted{$-35$} & \muted{$-38$} & \muted{4.3}
+    \end{tabular}
+
+    \vspace{0.1cm}
+    \muted{\small Odean (1998), discount brokerage, 1987--1993}
+  \end{center}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.3em}
+    \item<2-> A winner is about \key{50\% more likely} to be sold than a loser
+    \item<3-> Why does December flip? \onslide<4->{\key{Taxes}: a realized loss cuts your tax bill}
+    \item<5-> One year later, the winners sold beat the losers kept by \key{3.4\%}
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Frazzini (2006), Figures 3 and 4. Stylized example, not data.
+\begin{frame}{From investors to prices}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \centering
+      \key{Bad news, holders at a loss}\par\vspace{0.15cm}
+      \begin{tikzpicture}[font=\small,yscale=0.82]
+        \draw[->] (0,0) -- (5.4,0) node[below left] {Time};
+        \draw[->] (0,0) -- (0,2.6);
+        \draw[mgrey,dashed,line width=1.2pt] (1.6,2.1) -- (1.6,0.5) -- (5,0.5);
+        \draw[mblue,line width=2pt] (0.1,2.1) -- (1.6,2.1) -- (1.7,1.6) -- (4.6,0.5) -- (5,0.5);
+        \node[text=mgrey,anchor=south west] at (1.6,2.1) {News};
+      \end{tikzpicture}\par
+      Nobody wants to sell,\par so the price falls \key{slowly}
+    \column{0.48\textwidth}
+      \centering
+      \onslide<2->{%
+      \key{Good news, holders at a gain}\par\vspace{0.15cm}
+      \begin{tikzpicture}[font=\small,yscale=0.82]
+        \draw[->] (0,0) -- (5.4,0) node[below left] {Time};
+        \draw[->] (0,0) -- (0,2.6);
+        \draw[mgrey,dashed,line width=1.2pt] (1.6,0.5) -- (1.6,2.1) -- (5,2.1);
+        \draw[mblue,line width=2pt] (0.1,0.5) -- (1.6,0.5) -- (1.7,1.0) -- (4.6,2.1) -- (5,2.1);
+        \node[text=mgrey,anchor=north west] at (1.6,0.5) {News};
+      \end{tikzpicture}\par
+      Everyone rushes to sell,\par so the price rises \key{slowly}}
+  \end{columns}
+  \vfill
+  \onslide<3->{%
+    \begin{center}
+      {\large A bias in people's heads becomes \key{underreaction} in prices.}\par
+      \vspace{0.1cm}
+      \muted{\small Dashed: efficient price. Frazzini (2006). More in the Underreaction lecture.}
+    \end{center}}
+  \vfill
+\end{frame}
+
+% ================= END OF WEEK 1 / START OF WEEK 2 ==========
+% PART 4. HEURISTICS AND OVERCONFIDENCE
+% ============================================================
+\begin{frame}{Five seconds. Guess the product.}
+  \vfill
+  \begin{center}
+    \only<1>{\key{\Large Left side of the room} \muted{(right side, close your eyes)}\par
+      \vspace{0.6cm}
+      {\Huge $1 \times 2 \times 3 \times 4 \times 5 \times 6 \times 7 \times 8$}}%
+    \only<2>{\key{\Large Right side of the room} \muted{(left side, close your eyes)}\par
+      \vspace{0.6cm}
+      {\Huge $8 \times 7 \times 6 \times 5 \times 4 \times 3 \times 2 \times 1$}}%
+    \only<3->{%
+      \large
+      \renewcommand{\arraystretch}{1.4}
+      \begin{tabular}{l@{\hspace{1.2cm}}r}
+        & Median guess \\
+        Starts with $1 \times 2 \times 3 \dots$ & \key{512} \\
+        Starts with $8 \times 7 \times 6 \dots$ & \key{2,250} \\
+        True answer & 40,320
+      \end{tabular}\par
+      \vspace{0.1cm}
+      \muted{\small Tversky \& Kahneman (1974)}\par
+      \vspace{0.5cm}
+      {\Large \key{Anchoring}: we stick to the first number we see.}\par
+      \vspace{0.2cm}
+      \muted{In markets: the 52-week high. George \& Hwang (2004)}}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Representativeness: judging by resemblance}
+  \vfill
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+      {\Large\key{Linda}}\par\vspace{0.3cm}
+      31, outspoken, bright, philosophy major, cares about social justice.
+      Which is more likely?
+      \begin{enumerate}
+        \item Bank teller
+        \item Bank teller \emph{and} feminist
+      \end{enumerate}
+      \onslide<2->{\vspace{0.2cm}
+        1. Two things together are never more likely than one of them.}
+    \column{0.47\textwidth}
+      \onslide<3->{{\Large\key{Two hospitals}}\par\vspace{0.3cm}
+      One has 100 births a day, the other 25. Which has more days with over 60\% boys?
+      \begin{enumerate}
+        \item The large one
+        \item The small one
+        \item About the same
+      \end{enumerate}}
+      \onslide<4->{\vspace{0.2cm}
+        2. Small samples swing more.}
+  \end{columns}
+  \vfill
+  \onslide<5->{%
+    \begin{center}
+      {\large Three good years is a \key{small sample} for a fund manager, too.}
+    \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The gambler's fallacy}
+  \vfill
+  \begin{center}
+    {\Large Six heads in a row: \key{H H H H H H}. What comes next?}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Still 50/50. But tails feels \key{due}.}
+  \end{center}
+  \vfill
+  \pause
+  Professionals do it too:
+  \vspace{0.2cm}
+  \begin{itemize}\setlength{\itemsep}{0.6em}
+    \item \key{Asylum judges}: more likely to refuse after they just approved
+    \item \key{Loan officers}: less likely to approve after an approval
+    \item \key{Baseball umpires}: less likely to call a strike after a strike
+  \end{itemize}
+  \vspace{0.2cm}
+  \muted{\small Chen, Moskowitz \& Shue (2016)}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{How much would you bet?}
+  \vfill
+  \begin{center}
+    {\large A coin toss against a classmate. Heads you win, tails you lose.}
+  \end{center}
+  \vfill
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \centering
+      {\Large\key{They toss}}\par\vspace{0.2cm}
+      {\large Your bet: \$\,?}
+    \column{0.46\textwidth}
+      \centering
+      {\Large\key{You toss}}\par\vspace{0.2cm}
+      {\large Your bet: \$\,?}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Bet more when you toss? That is the \key{illusion of control}.}\par
+    \vspace{0.2cm}
+    {\large \key{Overconfidence}: we overrate our skill and our information.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Barber & Odean (2000): net annualized returns, 66,465 households, 1991-1996.
+\begin{frame}{Trading is hazardous to your wealth}
+  \begin{columns}[c]
+    \column{0.56\textwidth}
+      \begin{tikzpicture}[y=0.2cm,font=\small]
+        \draw[mgrey] (0,0) -- (7.2,0);
+        \foreach \x/\v/\c/\l in {0.9/18.5/mblue/{Trade\\least},2.7/16.4/mblue/{Average\\investor},
+                                 4.5/11.4/mblue/{Trade\\most},6.3/17.9/mgrey/{Market}}{
+          \fill[\c] (\x-0.55,0) rectangle (\x+0.55,\v);
+          \node[above] at (\x,\v) {\v\%};
+          \node[below,align=center] at (\x,-0.3) {\l};}
+      \end{tikzpicture}
+    \column{0.4\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \item Yearly return \key{after costs}
+        \item \key{Before} costs, all groups earn about the same
+        \item So they don't pick worse stocks. They pay to \key{trade}.
+      \end{itemize}
+  \end{columns}
+  \vfill
+  \muted{\small Barber \& Odean (2000), 66,465 households, 1991--1996}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Who trades too much?}
+  \vfill
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+      {\Large Men}
+      \vspace{0.4cm}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item Trade \key{45\% more} than women
+        \item Trading costs them \key{2.65} points of return a year, vs.\ 1.72 for women
+        \item Single men are the worst
+      \end{itemize}
+      \vspace{0.3cm}
+      \muted{\small Barber \& Odean (2001)}
+    \column{0.47\textwidth}
+      \pause
+      {\Large People who go online}
+      \vspace{0.4cm}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item Before: beat the market by over \key{2\%} a year
+        \item After: trail it by over \key{3\%} a year
+        \item Past luck felt like \key{skill}
+      \end{itemize}
+      \vspace{0.3cm}
+      \muted{\small Barber \& Odean (2002)}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Attention: the Robinhood effect}
+  \vfill
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{robinhood.png}
+    \column{0.45\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \item Thousands of stocks to buy. We pick the ones we \key{notice}.
+        \item The app decides what you notice
+        \pause
+        \item The day's most-bought stocks: \key{$-4.7\%$} over the next 20 days
+      \end{itemize}
+      \vspace{0.3cm}
+      \muted{\small Abnormal return. Barber, Huang, Odean \& Schwarz (2022)}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{My research: who wins on Polymarket?}
+  \vfill
+  \begin{center}
+    {\large 588 million trades. \$67 billion in volume.}
+
+    \vspace{0.5cm}
+    {\Huge\key{76.5\%}}\par
+    \vspace{0.1cm}
+    {\large of all profits go to the \key{top 1\%} of winners}
+  \end{center}
+  \vfill
+  \pause
+  \begin{itemize}\setlength{\itemsep}{0.6em}
+    \item \key{Winners} wait: they post limit orders and let others come to them
+    \item \key{Losers} rush: they use market orders and pay for speed
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Is a prediction market a \key{market} or a \key{casino}?}
+  \end{center}
+  \vfill
+  \muted{\small Akey, Gr\'egoire, Harvie \& Martineau (2026). Read: Martineau \& Zoican (\emph{Globe}, 2026)}
+\end{frame}
+
+% ============================================================
+% PART 5. MOOD
+% ============================================================
+% Hirshleifer & Shumway: 0.088% between fully overcast and sunny days.
+% Edmans et al. (2022): +8.1 bps same week, -7.0 bps next week, per 1 SD.
+\begin{frame}{Can mood move markets?}
+  \vfill
+  \begin{columns}[T]
+    \column{0.32\textwidth}
+      \centering
+      \key{Sunshine}\par\vspace{0.3cm}
+      Sunny vs.\ overcast day:\par
+      {\Large+0.09\%}\par\vspace{0.3cm}
+      \muted{\small Hirshleifer \& Shumway (2003)}
+    \column{0.32\textwidth}
+      \pause
+      \centering
+      \key{Football}\par\vspace{0.3cm}
+      Out of the World Cup:\par
+      {\Large$-$0.49\%}\par\vspace{0.3cm}
+      \muted{\small Edmans, Garc\'ia \& Norli (2007)}
+    \column{0.32\textwidth}
+      \pause
+      \centering
+      \key{Music}\par\vspace{0.3cm}
+      Happier songs:\par
+      {\Large+0.08\%}\par\vspace{0.3cm}
+      \muted{\small Edmans et al.\ (2022)}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{center}
+    {\large The music effect \key{reverses} the next week. What does that tell you?}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Why football is a clean test}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}[
+        box/.style={draw=mblue,line width=1.5pt,rounded corners=6pt,
+                    minimum width=3cm,minimum height=1cm,
+                    font=\large,text=mblack},
+        ar/.style={->,line width=1.5pt,mblue}]
+      \node[box] (a) at (0,0) {Lost match};
+      \node[box] (b) at (4.6,0) {Bad mood};
+      \node[box] (c) at (9.2,0) {Prices fall};
+      \draw[ar] (a) -- (b); \draw[ar] (b) -- (c);
+      \onslide<2->{
+        \node[box,draw=mgrey,text=mgrey] (d) at (4.6,-1.6) {Profits or risk};
+        \draw[->,mgrey,dashed,line width=1.2pt] (a.south) |- (d.west);
+        \draw[->,mgrey,dashed,line width=1.2pt] (d.east) -| (c.south);
+        \draw[mblue,line width=1.5pt] (1.4,-1.6) +(-0.13,-0.13) -- +(0.13,0.13) +(-0.13,0.13) -- +(0.13,-0.13);
+        \draw[mblue,line width=1.5pt] (7.8,-1.6) +(-0.13,-0.13) -- +(0.13,0.13) +(-0.13,0.13) -- +(0.13,-0.13);}
+    \end{tikzpicture}
+  \end{center}
+  \vfill
+  \onslide<3->{%
+    An \key{exogenous shock}:
+    \begin{itemize}\setlength{\itemsep}{0.15em}
+      \item It changes the thing you study \muted{(mood)}
+      \item The market did not cause it
+      \item It has no other route to prices
+    \end{itemize}}
+  \vfill
+  \onslide<4->{%
+    \begin{center}
+      {\large Would a \key{recession} be a clean test of bad mood?}
+    \end{center}}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 6. READING THE EVIDENCE
+% ============================================================
+% Edmans, Garcia & Norli, Table 2, Panel A. SE = 0.494/2.71, computed by us.
+\begin{frame}{How to read a regression table (1)}
+  \vfill
+  \begin{center}
+    {\large $\text{Abnormal return}_{i,t} = \beta_0 + \beta_W\,\text{Win}_{i,t} + \beta_L\,\text{Loss}_{i,t} + u_{i,t}$}\par
+    \vspace{0.1cm}
+    \muted{Loss $= 1$ the day after country $i$ loses, $0$ otherwise}
+
+    \vspace{0.3cm}
+    {\large\begin{tabular}{l@{\hspace{1.2cm}}c@{\hspace{1cm}}c@{\hspace{1cm}}c}
+      & $\beta_L$ & Std.\ error & $t$-stat \\
+      World Cup elimination loss & \key{$-0.494$} & (0.182) & $-2.71$
+    \end{tabular}}
+  \end{center}
+  \vfill
+  \begin{enumerate}\setlength{\itemsep}{0.4em}
+    \item<2-> \key{Sign}: negative. Prices fall after a loss.
+    \item<3-> \key{Size}: 0.494\% lower than on a normal day
+    \item<4-> \key{Precision}: $t = \beta / \text{SE} = -0.494/0.182 = -2.71$
+    \item<5-> \key{Luck?} $|t| > 1.96$: unlikely to be chance. Many now ask for $|t| > 3$.
+  \end{enumerate}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Daily index volatility 1.449% from Table 1 of the football paper. 0.494/1.449 = 0.34.
+% Sunshine R2 of 0.02% as reported by Hirshleifer & Shumway.
+\begin{frame}{How to read a regression table (2)}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item<1-> \key{Is it big?} Significant does not mean important
+      \begin{itemize}
+        \item $-0.49\%$ is a third of a typical daily move: \$4.9B on a \$1T market
+      \end{itemize}
+    \item<2-> \key{$R^2$}: the share of return moves you explain
+      \begin{itemize}
+        \item Sunshine: 0.02\%. Tiny is normal, because returns are mostly news.
+      \end{itemize}
+    \item<3-> \key{Fixed effects}: compare like with like
+      \begin{itemize}
+        \item Country fixed effect: Brazil after a loss vs.\ Brazil on other days
+      \end{itemize}
+    \item<4-> \key{Clustered standard errors}: 39 markets, one day, not 39 facts
+      \begin{itemize}
+        \item They move together. Ignore it and your $t$-stat is too big.
+      \end{itemize}
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Edmans, Garcia & Norli, Table 2, Panel A (abnormal raw returns).
+\begin{frame}{Your turn: read the football table}
+  \vspace{-0.2cm}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{l@{\hspace{0.8cm}}rrr@{\hspace{0.9cm}}rrr}
+      & \multicolumn{3}{c}{\key{Wins}\hspace{0.9cm}} & \multicolumn{3}{c}{\key{Losses}} \\
+      & Games & $\beta_W$ & $t$ & Games & $\beta_L$ & $t$ \\[0.1cm]
+      All games             & 638 & 0.016 & 0.27 & 524 & $-0.212$ & $-3.27$ \\
+      Elimination games     & 177 & 0.046 & 0.43 & 138 & $-0.384$ & $-3.24$ \\
+      \quad World Cup       & 76  & 0.090 & 0.53 & 56  & $-0.494$ & $-2.71$ \\
+      Group games           & 243 & 0.052 & 0.53 & 198 & $-0.168$ & $-1.47$
+    \end{tabular}\par
+    \muted{\footnotesize Next-day abnormal return, in \%. Edmans, Garc\'ia \& Norli (2007)}
+  \end{center}
+  \vfill
+  \begin{enumerate}\setlength{\itemsep}{0.15em}\normalsize
+    \item Do wins lift the market? \onslide<2->{\key{No.} Every $t$ is below 1.}
+    \item Which losses hurt most? \onslide<3->{\key{World Cup}, $-0.49\%$.}
+    \item Why is its $t$ smaller than for all games? \onslide<4->{Only \key{56 games}: less precise.}
+    \item Which pass $|t| > 3$? \onslide<5->{\key{All games} and \key{elimination games}.}
+  \end{enumerate}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What to remember}
+  \vfill
+  \begin{enumerate}\setlength{\itemsep}{0.7em}
+    \item We judge \key{gains and losses}, not wealth, and losses hurt more
+    \item So we sell winners and hold losers: the \key{disposition effect}
+    \item \key{Shortcuts} and \key{overconfidence} make us trade too much
+    \item Even \key{mood} shows up in prices
+    \item Read every table for \key{sign, size and precision}
+  \end{enumerate}
+  \vfill
+  \pause
+  \begin{center}
+    {\large If investors make mistakes, why doesn't someone \key{fix the price}?}\par
+    \vspace{0.2cm}
+    \muted{Next: market efficiency}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}
