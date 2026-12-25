@@ -346,7 +346,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Three attitudes to risk}
+\begin{frame}{Review: Three attitudes to risk}
   \vfill
   \begin{columns}[T]
     \column{0.32\textwidth}
@@ -386,18 +386,34 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Vote twice}
+% ================= BREAK: FROM THE BENCHMARK TO ITS VIOLATIONS =================
+\begin{frame}{From expected utility to its violations}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{1.2em}
+    \item So far: \key{expected utility}, or how people should choose
+    \item Next: its \key{violations}, or how people actually choose
+      \begin{itemize}\setlength{\itemsep}{0.3em}
+        \item Allais paradox
+        \item Prospect theory
+        \item Framing
+      \end{itemize}
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Which lottery do you prefer?}
   \vfill
   \begin{center}
     \large
     \renewcommand{\arraystretch}{1.35}
     \begin{tabular}{l@{\hspace{1cm}}l@{\hspace{1.2cm}}l}
       & \key{A} & \key{B} \\
-      Choice 1 & \$10M for sure & 89\%: \$10M \\
+      Experiment 1 & \$10M for sure & 89\%: \$10M \\
                         &                & 10\%: \$50M \\
                         &                & \phantom{0}1\%: nothing \\[0.4cm]
       \pause
-      Choice 2 & 11\%: \$10M    & 10\%: \$50M \\
+      Experiment 2 & 11\%: \$10M    & 10\%: \$50M \\
                         & 89\%: nothing  & 90\%: nothing
     \end{tabular}
   \end{center}
@@ -410,12 +426,12 @@
   Most people pick \key{A}, then \key{B}. Set $U(0)=0$:
   \vspace{0.5cm}
   \begin{itemize}\setlength{\itemsep}{0.9em}
-    \item Choice 1, A: \; $U(10) > 0.89\,U(10) + 0.10\,U(50)$
+    \item Experiment 1, A: \; $U(10) > 0.89\,U(10) + 0.10\,U(50)$
       \begin{itemize}
-        \item so \; $0.11\,U(10) \;>\; 0.10\,U(50)$
+        \item[$\rightarrow$] \; $0.11\,U(10) \;>\; 0.10\,U(50)$
       \end{itemize}
     \pause
-    \item Choice 2, B: \; $0.11\,U(10) \;<\; 0.10\,U(50)$
+    \item Experiment 2, B: \; $0.11\,U(10) \;<\; 0.10\,U(50)$
   \end{itemize}
   \vfill
   \pause
@@ -436,13 +452,13 @@
     \includegraphics[height=4.2cm]{kahneman_tversky.jpg}
 
     \vspace{0.6cm}
-    {\large Don't assume how people choose. \key{Ask them.}}
+    {\large Let's look at more violations... which will lead us to \textbf{Prospect Theory}}
   \end{center}
   \vfill
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Vote: gains, then losses}
+\begin{frame}{Gains vs losses}
   \vfill
   \begin{center}
     \large
@@ -467,7 +483,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Vote: does the starting point matter?}
+\begin{frame}{Does the starting point matter?}
   \vfill
   \begin{center}
     \large
@@ -567,36 +583,59 @@
 % ------------------------------------------------------------
 % Tversky & Kahneman (1992) weighting function, gamma = 0.61
 \begin{frame}{Probability weighting}
-  \vfill
   \begin{columns}[c]
-    \column{0.5\textwidth}
-      \begin{tikzpicture}[x=4.6cm,y=4.6cm,font=\small]
-        \draw[->,line width=0.8pt] (0,0) -- (1.1,0);
-        \draw[->,line width=0.8pt] (0,0) -- (0,1.08);
-        \node[below] at (0.5,-0.06) {True probability $p$};
-        \node[rotate=90,above] at (-0.06,0.5) {Decision weight $w(p)$};
-        \node[below] at (0,0) {0}; \node[below] at (1,0) {1}; \node[left] at (0,1) {1};
-        \draw[mgrey,dashed,line width=1pt] (0,0) -- (1,1);
+    \column{0.65\textwidth}
+      \begin{tikzpicture}[x=7cm,y=4.7cm,font=\footnotesize,
+          note/.style={draw=mgrey,rounded corners=2pt,align=left,inner sep=3pt,
+                       font=\scriptsize,line width=0.5pt},
+          point/.style={->,line width=0.8pt}]
+        % Grid, frame and ticks
+        \foreach \v in {0.25,0.5,0.75}{
+          \draw[mgrey!35,dotted,line width=0.6pt] (\v,0) -- (\v,1) (0,\v) -- (1,\v);}
+        \draw[line width=0.6pt] (0,0) rectangle (1,1);
+        \foreach \v/\l in {0/0,0.25/25,0.5/50,0.75/75,1/100}{
+          \draw (\v,0) -- +(0,-2pt) node[below] {\l\%};
+          \draw (0,\v) -- +(-2pt,0) node[left] {\l\%};}
+        \node[below] at (0.5,-0.1) {Actual probability};
+        \node[rotate=90,above] at (-0.115,0.5) {Psychological weight};
+        % Expected utility line and weighting curve
+        \draw[dotred,dashed,line width=1.1pt] (0,0) -- (1,1);
         \draw[mblue,line width=2pt] (0,0) -- plot[domain=0.002:0.998,samples=150]
           (\x,{pow(\x,0.61)/pow(pow(\x,0.61)+pow(1-\x,0.61),1.6393)}) -- (1,1);
-        \node[anchor=west,text=mblue] at (0.03,0.5) {Too much};
-        \node[anchor=west,text=mblue] at (0.68,0.36) {Too little};
+        % Legend
+        \draw[mblue,line width=2pt] (0.03,0.94) -- +(0.07,0) node[right,text=mblack] {Prospect theory};
+        \draw[dotred,dashed,line width=1.1pt] (0.03,0.86) -- +(0.07,0) node[right,text=mblack] {Expected utility};
+        % Notes
+        \node[note,fill=orange!20] (s) at (0.24,0.55) {Overweighting\\small probabilities};
+        \draw[point] (s.south) -- (0.105,0.2);
+        \node[note,fill=green!12] (m) at (0.68,0.2) {Underweighting\\moderate probabilities};
+        \draw[point] (m.north) -- (0.51,0.41);
+        \node[note,fill=green!12] (h) at (0.62,0.86) {Underweighting\\high probabilities};
+        \draw[point] (h.east) -- (0.895,0.725);
       \end{tikzpicture}
-    \column{0.46\textwidth}
-      \begin{itemize}\setlength{\itemsep}{0.9em}
-        \item \key{Overweight} small probabilities
-          \begin{itemize}
-            \item A 1\% chance feels like 6\%
-          \end{itemize}
-        \item \key{Underweight} the rest
-          \begin{itemize}
-            \item A 99\% chance feels like 91\%
-          \end{itemize}
+    \column{0.33\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}\normalsize
+        \item A \key{1\%} chance feels like 6\%
+        \item A \key{99\%} chance feels like 91\%
         \item So we buy \key{lottery tickets} \emph{and} \key{insurance}
       \end{itemize}
       \vspace{0.3cm}
-      \muted{\small Lotto 6/49 jackpot: 1 in 13,983,816}
+      \muted{\small Lotto 6/49 jackpot:\\ 1 in 13,983,816}
   \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Prospect theory: value function and weights}
+  \vfill
+  \begin{center}
+    {\LARGE $U(x) = \displaystyle\sum_{i=1}^{N} w(p_i)\, v(x_i)$}
+  \end{center}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \item $x_i$ is the \key{payoff} in state $i$: a gain or a loss from the reference point
+    \item $w(\cdot)$ is the \key{weighting function}: it overweights small probabilities and underweights moderate and high ones
+    \item $v(\cdot)$ is the \key{value function}: convex when $x<0$, concave when $x>0$
+  \end{itemize}
   \vfill
 \end{frame}
 
@@ -643,32 +682,6 @@
       \muted{Tversky \& Kahneman (1981)}
     \end{center}}
   \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{When should a coach pull the goalie?}
-  \vfill
-  Down one goal, late in the third period:
-  \vspace{0.4cm}
-  \begin{itemize}\setlength{\itemsep}{0.8em}
-    \item What coaches usually do: \key{1 to 2 minutes} left
-    \item What the math says: \key{5 min 40 s} left
-      \begin{itemize}
-        \item Worth about 1.8 points in the standings per season
-      \end{itemize}
-  \end{itemize}
-  \vfill
-  \pause
-  \begin{center}
-    {\Large Why do coaches wait?}
-  \end{center}
-  \pause
-  \begin{itemize}\setlength{\itemsep}{0.5em}
-    \item Losing 0--5 \key{hurts} more than losing 0--1, but costs the same
-    \item A bold loss gets you fired. A quiet loss does not.
-  \end{itemize}
-  \vfill
-  \muted{\small \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3132563}{Asness \& Brown (2018)}}
 \end{frame}
 
 % ============================================================
