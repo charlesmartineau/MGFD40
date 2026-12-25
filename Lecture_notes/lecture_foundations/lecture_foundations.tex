@@ -167,7 +167,7 @@
 
 % ------------------------------------------------------------
 % Schematic curve: U(x) = 4(1-exp(-x/2)), W0=1, W1=5.5, weights 0.4/0.6
-\begin{frame}{Utility function}
+\begin{frame}{Utility function: risk averse}
   \vfill
   \begin{columns}[c]
     \column{0.6\textwidth}
@@ -295,6 +295,52 @@
       \end{itemize}
       \vspace{0.3cm}
       \muted{\small Curve not to scale.}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Schematic line: U(x) = 0.6807x, W0=1, W1=5.5, weights 0.4/0.6
+\begin{frame}{Utility function: risk neutral}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \begin{tikzpicture}[font=\small,xscale=0.9,yscale=1.15,
+          guide/.style={mgrey,line width=0.5pt}]
+        \fill[mlight] (1,0) rectangle (5.5,3.744);
+        % Guides
+        \draw[guide] (1,0) -- (1,0.681) -- (0,0.681);
+        \draw[guide] (5.5,0) -- (5.5,3.744) -- (0,3.744);
+        \draw[guide] (3.7,0) -- (3.7,2.519) -- (0,2.519);
+        % Axes and line
+        \draw[->,line width=0.8pt] (0,0) -- (6.4,0) node[above] {$w$};
+        \draw[->,line width=0.8pt] (0,0) -- (0,4.2) node[right] {$U(w)$};
+        \draw[mblack,line width=1.8pt] (0,0) -- (5.9,4.016);
+        % One dot in three colors: red, green and blue coincide
+        \begin{scope}[shift={(3.7,2.519)},xscale=1.1111,yscale=0.8696]
+          \fill[dotgreen] (0,0) -- (30:3.6pt) arc (30:150:3.6pt) -- cycle;
+          \fill[dotred]   (0,0) -- (150:3.6pt) arc (150:270:3.6pt) -- cycle;
+          \fill[dotblue]  (0,0) -- (270:3.6pt) arc (270:390:3.6pt) -- cycle;
+          \draw[mblack,line width=0.9pt] (0,0) circle (3.6pt);
+        \end{scope}
+        % x-axis labels
+        \node[below] at (1,0) {$w_0=100$};
+        \node[below] at (3.6,0) {$E[w]=\textcolor{dotgreen}{CE}$};
+        \node[below] at (5.6,0) {$w_1=200$};
+        % y-axis labels
+        \node[left] at (0,3.744) {$U(w_1)$};
+        \node[left,text=dotred] at (0,2.879) {$E[U(w)]$};
+        \node[left] at (0,2.519) {$=\textcolor{dotgreen}{U(CE)}$};
+        \node[left] at (0,2.159) {$=\textcolor{dotblue}{U(E[w])}$};
+        \node[left] at (0,0.681) {$U(w_0)$};
+      \end{tikzpicture}
+    \column{0.36\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item $E[U(w)] = U(E[w])$
+        \item $CE = E[w]$
+        \item The risk premium is \key{zero}
+        \item This person is \key{indifferent} to risk and only cares about the expected return
+      \end{itemize}
   \end{columns}
   \vfill
 \end{frame}
