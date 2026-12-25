@@ -6,7 +6,7 @@
 \definecolor{dotred}{RGB}{210,30,30}
 \definecolor{dotgreen}{RGB}{0,140,50}
 
-\title{How Investors Actually Decide}
+\title{How Investors Actually Decide: Rational vs Irrational Behaviors}
 \subtitle{MGFD40 \,\textbar\, Lecture 2: Foundations}
 \author{Charles Martineau}
 \institute{University of Toronto Scarborough \& Rotman}
@@ -395,7 +395,6 @@
       \begin{itemize}\setlength{\itemsep}{0.3em}
         \item Allais paradox
         \item Prospect theory
-        \item Framing
       \end{itemize}
   \end{itemize}
   \vfill
@@ -658,36 +657,31 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Framing: 600 lives at stake}
+\begin{frame}{Application of prospect theory in finance}
   \vfill
-  \begin{columns}[T]
-    \column{0.47\textwidth}
-      {\Large\key{Left side of the room}}\par\vspace{0.4cm}
-      A: 200 people are saved\par\vspace{0.2cm}
-      B: 1/3 chance all 600 are saved,\par
-      \phantom{B:} 2/3 chance no one is saved
-      \onslide<2->{\par\vspace{0.5cm}{\Large\key{72\%}} chose A}
-    \column{0.47\textwidth}
-      {\Large\key{Right side of the room}}\par\vspace{0.4cm}
-      A: 400 people die\par\vspace{0.2cm}
-      B: 1/3 chance no one dies,\par
-      \phantom{B:} 2/3 chance all 600 die
-      \onslide<2->{\par\vspace{0.5cm}{\Large\key{22\%}} chose A}
-  \end{columns}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \item \key{Disposition effect}: we sell winners and hold losers
+      \begin{itemize}
+        \item From the reference point and the value function \muted{\small Odean (1998)}
+      \end{itemize}
+    \item \key{Lottery stocks}: overpriced, with low average returns
+      \begin{itemize}
+        \item From overweighting small probabilities \muted{\small Barberis \& Huang (2008)}
+      \end{itemize}
+    \item \key{Equity premium}: stocks must pay a lot more than bonds
+      \begin{itemize}
+        \item From loss aversion \muted{\small Benartzi \& Thaler (1995)}
+      \end{itemize}
+  \end{itemize}
   \vfill
-  \onslide<3->{%
-    \begin{center}
-      {\large Same plans, different words. The \key{frame} moves the reference point.}\par
-      \vspace{0.2cm}
-      \muted{Tversky \& Kahneman (1981)}
-    \end{center}}
+  We focus on the first one, the disposition effect.
   \vfill
 \end{frame}
 
 % ============================================================
 % PART 3. THE DISPOSITION EFFECT
 % ============================================================
-\begin{frame}{Vote: sell or hold?}
+\begin{frame}{Sell or hold?}
   \vfill
   \begin{center}
     {\large You paid \key{\$50} for each stock. Each is equally likely to go up or down \$10.}
@@ -731,11 +725,6 @@
       Attitude       & Risk averse & Risk seeking \\
       So you         & Sell, lock in the gain & Hold, hope to break even
     \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    {\large A puzzle: taxes and momentum both say do the \key{opposite}.}
   \end{center}
   \vfill
 \end{frame}
@@ -792,7 +781,7 @@
 
 % ------------------------------------------------------------
 % Odean (1998), Table I; one-year return difference from Table VI (0.0341).
-\begin{frame}{What 10,000 accounts show}
+\begin{frame}{What 10,000 discount brokerage accounts show (from Odean 1998)}
   \vfill
   \begin{center}
     \large
@@ -805,8 +794,6 @@
       \muted{$t$-statistic} & \muted{$-35$} & \muted{$-38$} & \muted{4.3}
     \end{tabular}
 
-    \vspace{0.1cm}
-    \muted{\small Odean (1998), discount brokerage, 1987--1993}
   \end{center}
   \vfill
   \begin{itemize}\setlength{\itemsep}{0.3em}
@@ -818,46 +805,217 @@
 \end{frame}
 
 % ------------------------------------------------------------
-% Redrawn from Frazzini (2006), Figures 3 and 4. Stylized example, not data.
-\begin{frame}{From investors to prices}
-  \begin{columns}[T]
-    \column{0.48\textwidth}
-      \centering
-      \key{Bad news, holders at a loss}\par\vspace{0.15cm}
-      \begin{tikzpicture}[font=\small,yscale=0.82]
-        \draw[->] (0,0) -- (5.4,0) node[below left] {Time};
-        \draw[->] (0,0) -- (0,2.6);
-        \draw[mgrey,dashed,line width=1.2pt] (1.6,2.1) -- (1.6,0.5) -- (5,0.5);
-        \draw[mblue,line width=2pt] (0.1,2.1) -- (1.6,2.1) -- (1.7,1.6) -- (4.6,0.5) -- (5,0.5);
-        \node[text=mgrey,anchor=south west] at (1.6,2.1) {News};
-      \end{tikzpicture}\par
-      Nobody wants to sell,\par so the price falls \key{slowly}
-    \column{0.48\textwidth}
-      \centering
-      \onslide<2->{%
-      \key{Good news, holders at a gain}\par\vspace{0.15cm}
-      \begin{tikzpicture}[font=\small,yscale=0.82]
-        \draw[->] (0,0) -- (5.4,0) node[below left] {Time};
-        \draw[->] (0,0) -- (0,2.6);
-        \draw[mgrey,dashed,line width=1.2pt] (1.6,0.5) -- (1.6,2.1) -- (5,2.1);
-        \draw[mblue,line width=2pt] (0.1,0.5) -- (1.6,0.5) -- (1.7,1.0) -- (4.6,2.1) -- (5,2.1);
-        \node[text=mgrey,anchor=north west] at (1.6,0.5) {News};
-      \end{tikzpicture}\par
-      Everyone rushes to sell,\par so the price rises \key{slowly}}
+\begin{frame}{Why do some stocks underreact to news?}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.9em}
+    \item \key{Underreaction}: after earnings news, prices keep drifting the same way
+    \item \key{The question} in Frazzini (2006): can the disposition effect explain it?
+    \item \key{The test}: use mutual fund holdings to estimate the price holders paid
+      \begin{itemize}
+        \item This is the reference price: are holders at a gain or at a loss?
+      \end{itemize}
+    \item \key{The result}: the drift is strongest when
+      \begin{itemize}
+        \item bad news hits a stock whose holders are at a loss (people don't sell -- no price pressure when there should be)
+        \item good news hits a stock whose holders are at a gain (people sell -- put a downward price pressure)
+      \end{itemize}
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Frazzini (2006), Figure 1. $10 = 1.6cm. Schematic:
+% v(x) = 0.84 sqrt(x) for gains, -1.4535 sqrt(-x) for losses.
+\begin{frame}{The theory: why we don't sell at a loss}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \begin{tikzpicture}[font=\small,
+          guide/.style={mgrey,line width=0.5pt},
+          dot/.style={circle,draw=mblack,line width=0.9pt,inner sep=0pt,minimum size=6.5pt}]
+        % Axes and value function
+        \draw[<->,line width=0.8pt] (-4.1,0) -- (3.6,0);
+        \draw[->,line width=0.8pt] (0,-3) -- (0,2) node[left] {Value};
+        \node[below] at (3.1,0) {Gains};
+        \node[below] at (-3.85,0) {Losses};
+        \draw[mblack,line width=1.8pt] plot[domain=0:1.8,samples=60] ({\x*\x},{0.84*\x});
+        \draw[mblack,line width=1.8pt] plot[domain=0:1.95,samples=60] ({-\x*\x},{-1.4535*\x});
+        % Guides and straight line
+        \draw[guide] (-3.2,0) -- (-3.2,-2.6);
+        \draw[guide] (-1.6,0) -- (-1.6,-1.838) -- (0,-1.838);
+        \draw[guide] (-1.6,-1.3) -- (0,-1.3);
+        \draw[mgrey,dashed,line width=0.9pt] (-3.2,-2.6) -- (0,0);
+        \node[above] at (-3.2,0) {$-\$20$};
+        \node[above] at (-1.6,0) {$-\$10$};
+        \node[below right] at (0,0) {$\$0$};
+        % The two alternatives
+        \node[dot,fill=dotblue] at (-1.6,-1.3) {};
+        \node[dot,fill=dotred]  at (-1.6,-1.838) {};
+        \node[right,text=dotblue] at (0.1,-1.25) {Do not sell};
+        \node[right,text=dotred]  at (0.1,-1.89) {Sell, realize the loss};
+      \end{tikzpicture}
+    \column{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.6em}\small
+        \item Bought at \$50, now at \$40
+        \item Next month: \$50 or \$30, 50/50
+        \item \textcolor{dotred}{Sell}: $U(-10)$
+        \item \textcolor{dotblue}{Do not sell}: $0.5\,U(0) + 0.5\,U(-20)$
+        \item Holding feels better, because $v$ is \key{convex} for losses:\\
+          {\footnotesize$0.5U(0)+0.5U(-20)>U(-10)$}
+      \end{itemize}
+      \vspace{0.2cm}
   \end{columns}
   \vfill
-  \onslide<3->{%
-    \begin{center}
-      {\large A bias in people's heads becomes \key{underreaction} in prices.}\par
-      \vspace{0.1cm}
-      \muted{\small Dashed: efficient price. Frazzini (2006). More in the Underreaction lecture.}
-    \end{center}}
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Frazzini (2006), Figure 2. $10 = 1.6cm. Schematic:
+% v(x) = 1.15 sqrt(x) for gains, -1.4535 sqrt(-x) for losses.
+\begin{frame}{The theory: why we sell at a gain}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \begin{tikzpicture}[font=\small,
+          guide/.style={mgrey,line width=0.5pt},
+          dot/.style={circle,draw=mblack,line width=0.9pt,inner sep=0pt,minimum size=6.5pt}]
+        % Axes and value function
+        \draw[<->,line width=0.8pt] (-3.5,0) -- (4.0,0);
+        \draw[->,line width=0.8pt] (0,-2.3) -- (0,2.7) node[left] {Value};
+        \node[below] at (3.8,0) {Gains};
+        \node[below] at (-3.1,0) {Losses};
+        \draw[mblack,line width=1.8pt] plot[domain=0:1.95,samples=60] ({\x*\x},{1.15*\x});
+        \draw[mblack,line width=1.8pt] plot[domain=0:1.5,samples=60] ({-\x*\x},{-1.4535*\x});
+        % Guides and straight line
+        \draw[guide] (3.2,0) -- (3.2,2.057);
+        \draw[guide] (1.6,0) -- (1.6,1.455) -- (0,1.455);
+        \draw[guide] (1.6,1.029) -- (0,1.029);
+        \draw[mgrey,dashed,line width=0.9pt] (3.2,2.057) -- (0,0);
+        \node[below right] at (0,0) {$\$0$};
+        \node[below] at (1.6,0) {$\$10$};
+        \node[below] at (2.95,0) {$\$20$};
+        % The two alternatives
+        \node[dot,fill=dotred]  at (1.6,1.455) {};
+        \node[dot,fill=dotblue] at (1.6,1.029) {};
+        \node[left,text=dotred]  at (-0.1,1.49) {Sell, realize the gain};
+        \node[left,text=dotblue] at (-0.1,0.99) {Do not sell};
+      \end{tikzpicture}
+    \column{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.6em}\small
+        \item Bought at \$50, now at \$60
+        \item Next month: \$70 or \$50, 50/50
+        \item \textcolor{dotred}{Sell}: $v(10)$
+        \item \textcolor{dotblue}{Do not sell}:\\ $0.5\,v(0) + 0.5\,v(20)$
+        \item Selling feels better, because $v$ is \key{concave} for gains:\\
+          {\footnotesize$0.5v(0)+0.5v(20)<v(10)$}
+      \end{itemize}
+      \vspace{0.2cm}
+      \muted{\small Frazzini (2006), Figure 2}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Frazzini (2006), Figure 3. Stylized example, not data.
+\begin{frame}{Bad news: slow drift when holders are at a loss}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \begin{tikzpicture}[x=1.3cm,y=1.4cm,font=\footnotesize]
+        \begin{scope}[yshift=-14.7cm]
+          \foreach \p in {11,11.5,12,12.5,13}
+            \draw[mgrey!45,dashed,line width=0.5pt] (-2,\p) -- (3.1,\p);
+          \draw[mgrey,line width=0.6pt] (-2,10.5) rectangle (3.1,13.5);
+          \foreach \p in {10.5,11.0,11.5,12.0,12.5,13.0,13.5}
+            \draw (-2,\p) -- +(-2pt,0) node[left] {\p};
+          \foreach \t in {-2,-1,0,1,2,3}
+            \draw (\t,10.5) -- +(0,-2pt) node[below] {$\t$};
+          \node[below] at (0.55,10.2) {Periods relative to the news};
+          \node[rotate=90,above] at (-2.55,12) {Stock price (\$)};
+          \draw[mblue,line width=2pt] (0,13) -- (0.1,11) -- (3.1,11);
+          \draw[dotred,line width=2pt] (0,13) -- (0.1,12.4) -- (2.9,11) -- (3.1,11);
+          \draw[mblack,line width=2pt] (-2,13) -- (0,13);
+          \node[text=dotred,anchor=south west] at (1.15,11.95) {Holders at a loss};
+          \node[text=mblue,anchor=north west] at (0.15,10.95) {Holders at a gain};
+        \end{scope}
+      \end{tikzpicture}
+    \column{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}\normalsize
+        \item The price is \$13. The news: it is worth \key{\$11}
+        \item If most holders are at a loss: \key{don't sell}
+         \begin{itemize}
+        \item The price takes time to fall to \$11
+         \end{itemize}
+        \item If most holders are at a gain: \key{sell}
+         \begin{itemize}
+        \item The price will reach \$11 quickly
+         \end{itemize}
+      \end{itemize}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Frazzini (2006), Figure 4. Stylized example, not data.
+\begin{frame}{Good news: slow drift when holders are at a gain}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \begin{tikzpicture}[x=1.3cm,y=1.4cm,font=\footnotesize]
+        \begin{scope}[yshift=-14.7cm]
+          \foreach \p in {11,11.5,12,12.5,13}
+            \draw[mgrey!45,dashed,line width=0.5pt] (-2,\p) -- (3.1,\p);
+          \draw[mgrey,line width=0.6pt] (-2,10.5) rectangle (3.1,13.5);
+          \foreach \p in {10.5,11.0,11.5,12.0,12.5,13.0,13.5}
+            \draw (-2,\p) -- +(-2pt,0) node[left] {\p};
+          \foreach \t in {-2,-1,0,1,2,3}
+            \draw (\t,10.5) -- +(0,-2pt) node[below] {$\t$};
+          \node[below] at (0.55,10.2) {Periods relative to the news};
+          \node[rotate=90,above] at (-2.55,12) {Stock price (\$)};
+          \draw[mblue,line width=2pt] (0,11) -- (0.1,11.8) -- (2.5,13) -- (3.1,13);
+          \draw[dotred,line width=2pt] (0,11) -- (0.1,13) -- (3.1,13);
+          \draw[mblack,line width=2pt] (-2,11) -- (0,11);
+          \node[text=dotred,anchor=south west] at (0.15,13.05) {Holders at a loss};
+          \node[text=mblue,anchor=north west] at (1.15,12.2) {Holders at a gain};
+        \end{scope}
+      \end{tikzpicture}
+    \column{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}\normalsize
+        \item The price is \$11. The news: it is worth \key{\$13}
+        \item If most holders are at a gain: \key{sell}
+         \begin{itemize}
+        \item The price takes time to reach \$13
+         \end{itemize}
+        \item If most holders are at a loss: \key{don't sell}
+         \begin{itemize}
+        \item The price will reach \$13 quickly
+         \end{itemize}
+      \end{itemize}
+  \end{columns}
   \vfill
 \end{frame}
 
 % ================= END OF WEEK 1 / START OF WEEK 2 ==========
 % PART 4. HEURISTICS AND OVERCONFIDENCE
 % ============================================================
+\begin{frame}{Biases}
+  \vfill
+  Next, we review key biases and where they show up in finance.
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{l@{\hspace{1.5cm}}l}
+      \muted{Bias} & \muted{Finance application} \\
+      \key{Anchoring} & The 52-week high \\
+      \key{Representativeness} & Judging fund managers on a few good years \\
+      \key{Gambler's fallacy} & Loan approvals \\
+      \key{Overconfidence} & Trading too much \\
+      \key{Limited attention} & Robinhood's most-bought stocks
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Five seconds. Guess the product.}
   \vfill
   \begin{center}
@@ -972,27 +1130,45 @@
 \end{frame}
 
 % ------------------------------------------------------------
-% Barber & Odean (2000): net annualized returns, 66,465 households, 1991-1996.
+% Redrawn from Barber & Odean (2000), Figure 1. 66,465 households, Feb 1991-Jan 1997.
+% From the text: all turnover values, gross Q1, Q2 and average, net Q1, Q5, average
+% and index fund. Read off the figure (about +/-0.1): gross Q3-Q5 and index, net Q2-Q4.
 \begin{frame}{Trading is hazardous to your wealth}
   \begin{columns}[c]
-    \column{0.56\textwidth}
-      \begin{tikzpicture}[y=0.2cm,font=\small]
-        \draw[mgrey] (0,0) -- (7.2,0);
-        \foreach \x/\v/\c/\l in {0.9/18.5/mblue/{Trade\\least},2.7/16.4/mblue/{Average\\investor},
-                                 4.5/11.4/mblue/{Trade\\most},6.3/17.9/mgrey/{Market}}{
-          \fill[\c] (\x-0.55,0) rectangle (\x+0.55,\v);
-          \node[above] at (\x,\v) {\v\%};
+    \column{0.68\textwidth}
+      \begin{tikzpicture}[x=0.94cm,y=0.172cm,font=\scriptsize]
+        \foreach \v in {5,10,15,20}
+          \draw[mgrey!35,dotted,line width=0.6pt] (0,\v) -- (8.6,\v);
+        \foreach \v in {0,5,10,15,20,25}
+          \draw (0,\v) -- +(-2pt,0) node[left] {\v};
+        \draw[line width=0.6pt] (0,25) -- (0,0) -- (8.6,0);
+        \node[rotate=90,above] at (-0.5,12.5) {Return per year / turnover per month (\%)};
+        \foreach \x/\g/\n/\t/\l in {%
+            0.65/18.7/18.5/0.19/{1 (low\\turnover)},1.8/18.5/17.7/1.24/{2},
+            2.95/18.6/16.8/2.89/{3},4.1/18.7/15.3/5.98/{4},
+            5.25/18.7/11.4/21.49/{5 (high\\turnover)},6.7/18.7/16.4/6.36/{Average\\investor},
+            7.95/18.1/17.8/0/{S\&P 500\\index fund}}{
+          \draw[mblack,fill=white,line width=0.5pt] (\x-0.45,0) rectangle (\x-0.15,\g);
+          \fill[mblue] (\x-0.15,0) rectangle (\x+0.15,\n);
+          \fill[mgrey!60] (\x+0.15,0) rectangle (\x+0.45,\t);
           \node[below,align=center] at (\x,-0.3) {\l};}
+        % Legend
+        \draw[mblack,fill=white,line width=0.5pt] (0.2,23.3) rectangle +(0.25,1.1);
+        \node[right] at (0.45,23.85) {Gross return};
+        \fill[mblue] (2.2,23.3) rectangle +(0.25,1.1);
+        \node[right] at (2.45,23.85) {Net return};
+        \fill[mgrey!60] (3.9,23.3) rectangle +(0.25,1.1);
+        \node[right] at (4.15,23.85) {Turnover};
       \end{tikzpicture}
-    \column{0.4\textwidth}
-      \begin{itemize}\setlength{\itemsep}{0.9em}
-        \item Yearly return \key{after costs}
+    \column{0.3\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}\normalsize
         \item \key{Before} costs, all groups earn about the same
-        \item So they don't pick worse stocks. They pay to \key{trade}.
+        \item \key{After} costs, those who trade most earn 11.4\%, vs.\ 18.5\% for those who trade least
+        \item They don't pick worse stocks. They pay to \key{trade}.
       \end{itemize}
   \end{columns}
   \vfill
-  \muted{\small Barber \& Odean (2000), 66,465 households, 1991--1996}
+  \muted{\small Barber \& Odean (2000), Figure 1. 66,465 households, 1991--1996}
 \end{frame}
 
 % ------------------------------------------------------------
