@@ -29,7 +29,7 @@ Lecture 1 is the introduction, which is already done.
 ### What to cover
 
 - Expected utility vs. prospect theory (Kahneman & Tversky 1979): loss aversion, reference points, probability weighting.
-- The disposition effect: Shefrin & Statman (1985), Odean (1998); realisation utility (Barberis & Xiong 2012); the rolled-disposition fix (Frydman, Hartzmark & Solomon 2018).
+- The disposition effect: Shefrin & Statman (1985), Odean (1998); Frazzini (2006).
 - Heuristics: anchoring, representativeness and the law of small numbers, gambler's fallacy (Chen, Moskowitz & Shue 2016).
 - Overconfidence: Barber & Odean (2000, 2001, 2002), Robinhood attention trading (Barber et al. 2022).
 - Mood: sunshine (Hirshleifer & Shumway 2003), football (Edmans, García & Norli 2007), music sentiment (Edmans et al. 2022).
@@ -46,8 +46,7 @@ Lecture 1 is the introduction, which is already done.
 
    Vehicle: the football paper's main table. Loss dummy coefficient ≈ −0.4% for World Cup elimination games.
 2. **Exogenous shocks as natural experiments.** Why weather, sports and clock changes are "clean". They shift mood without changing cash flows, so a risk story can't explain the result. This is the students' first exposure to the logic of identification.
-3. **Spurious correlation and data mining.** Tyler Vigen's correlations, Paul the Octopus, and out-of-sample replication (Saunders → Hirshleifer & Shumway). This sets up multiple testing in Lecture 3.
-4. **Building a behavioural measure from trading data.** Odean's PGR vs. PLR (proportion of gains realised vs. proportion of losses realised). It's simple enough to compute by hand on an exam.
+3. **Building a behavioural measure from trading data.** Odean's PGR vs. PLR (proportion of gains realised vs. proportion of losses realised). It's simple enough to compute by hand on an exam.
 
 ---
 
