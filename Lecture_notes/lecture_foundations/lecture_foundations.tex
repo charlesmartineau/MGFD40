@@ -1,6 +1,11 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{mgfd40theme}
 
+% Dot colors in the utility function graph
+\definecolor{dotblue}{RGB}{0,60,230}
+\definecolor{dotred}{RGB}{210,30,30}
+\definecolor{dotgreen}{RGB}{0,140,50}
+
 \title{How Investors Actually Decide}
 \subtitle{MGFD40 \,\textbar\, Lecture 2: Foundations}
 \author{Charles Martineau}
@@ -140,23 +145,22 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{With log utility, take the sure thing}
+\begin{frame}{Two definitions}
   \vfill
   \begin{center}
-    \large
-    \begin{tabular}{l@{\hspace{0.8cm}}l}
-      Lottery    & $E[U(w)] = 0.4\ln(100) + 0.6\ln(200) = 5.02$ \\[0.4cm]
-      Sure thing & $U(E[w]) = \ln(160) = 5.08$
-    \end{tabular}
+    {\large With log utility, you take the \key{sure thing}: $U(E[w]) > E[U(w)]$}
   \end{center}
   \vfill
   \pause
-  \begin{itemize}\setlength{\itemsep}{0.8em}
-    \item \key{Certainty equivalent}: the sure amount worth the same as the lottery
+  \begin{itemize}\setlength{\itemsep}{1em}
+    \item \key{Certainty equivalent} ($CE$): the sure amount worth the same as the lottery
       \begin{itemize}
-        \item $\ln(CE) = E[U(w)] \;\Rightarrow\; CE = \$151.57$
+        \item $U(CE) = E[U(w)]$
       \end{itemize}
-    \item \key{Risk premium}: $E[w] - CE = 160 - 151.57 = \$8.43$
+    \item \key{Risk premium} ($RP$): what you give up to avoid the risk
+      \begin{itemize}
+        \item $RP = E[w] - CE$
+      \end{itemize}
   \end{itemize}
   \vfill
 \end{frame}
@@ -167,9 +171,6 @@
   \vfill
   \begin{columns}[c]
     \column{0.6\textwidth}
-      \definecolor{dotblue}{RGB}{0,60,230}
-      \definecolor{dotred}{RGB}{210,30,30}
-      \definecolor{dotgreen}{RGB}{0,140,50}
       \begin{tikzpicture}[font=\small,xscale=0.9,yscale=1.15,
           guide/.style={mgrey,line width=0.5pt},
           dot/.style={circle,draw=mblack,line width=0.9pt,inner sep=0pt,minimum size=6.5pt}]
@@ -206,11 +207,93 @@
       \end{tikzpicture}
     \column{0.36\textwidth}
       \begin{itemize}\setlength{\itemsep}{0.9em}
-        \item The curve bends: each extra dollar is worth \key{less}
+        \item The curve is concave: each extra dollar is worth \key{less}
         \item So a gamble is worth less than its average
-        \item The gap is the \key{risk premium}
+        \item The gap is the RP: \key{risk premium}
       \end{itemize}
       \vspace{0.4cm}
+      \muted{\small Curve not to scale.}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% exp(5.0211) = 151.57. Rounding to 5.02 first gives 151.41, so keep the decimals.
+\begin{frame}{Details of the previous graph but with the math and numbers}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.5em}
+    \item What is the \textcolor{dotred}{red dot}?
+      \begin{itemize}
+        \item Draw a straight line from $U(w_0)$ to $U(w_1)$, starting on the curve
+        \item The red dot is the average on that line, with weights 0.40 and 0.60
+      \end{itemize}
+    \pause
+    \item Height of the \textcolor{dotred}{red dot} and the \textcolor{dotgreen}{green dot}:
+      \begin{itemize}
+        \item $E[U(w)] = 0.40\ln(100) + 0.60\ln(200) = 5.02$
+      \end{itemize}
+    \pause
+    \item Height of the \textcolor{dotblue}{blue dot}:
+      \begin{itemize}
+        \item $U(E[w]) = \ln(0.40 \times 100 + 0.60 \times 200) = 5.08$
+      \end{itemize}
+    \pause
+    \item Position of the \textcolor{dotgreen}{green dot} on the $w$-axis:
+      \begin{itemize}
+        \item Invert $E[U(w)]$: \; $CE = \exp(5.021\ldots) = 151.57$, so $RP = 8.43$
+      \end{itemize}
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Schematic curve: U(x) = 0.4665(exp(x/2.5)-1), W0=1, W1=5.5, weights 0.4/0.6
+\begin{frame}{Utility function: risk seeking}
+  \vfill
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \begin{tikzpicture}[font=\small,xscale=0.9,yscale=1.15,
+          guide/.style={mgrey,line width=0.5pt},
+          dot/.style={circle,draw=mblack,line width=0.9pt,inner sep=0pt,minimum size=6.5pt}]
+        \fill[mlight] (1,0) rectangle (5.5,3.744);
+        % Guides
+        \draw[guide] (1,0) -- (1,0.229) -- (0,0.229);
+        \draw[guide] (5.5,0) -- (5.5,3.744) -- (0,3.744);
+        \draw[guide] (3.7,0) -- (3.7,2.338);
+        \draw[guide] (3.7,1.583) -- (0,1.583);
+        \draw[guide] (4.484,0) -- (4.484,2.338) -- (0,2.338);
+        \draw[mgrey,dashed,line width=0.9pt] (1,0.229) -- (5.5,3.744);
+        % Axes and curve
+        \draw[->,line width=0.8pt] (0,0) -- (6.4,0) node[above] {$w$};
+        \draw[->,line width=0.8pt] (0,0) -- (0,4.2) node[right] {$U(w)$};
+        \draw[mblack,line width=1.8pt,domain=0:5.7,samples=80]
+          plot (\x,{0.4665*(exp(\x/2.5)-1)});
+        % Dots
+        \node[dot,fill=dotred]   at (3.7,2.338) {};
+        \node[dot,fill=dotblue]  at (3.7,1.583) {};
+        \node[dot,fill=dotgreen] at (4.484,2.338) {};
+        % x-axis labels
+        \node[below] at (1,0) {$w_0=100$};
+        \node[below] at (3.65,0) {$E[w]$};
+        \node[below,text=dotgreen] at (4.4,0) {$CE$};
+        \node[below] at (5.6,0) {$w_1=200$};
+        % y-axis labels
+        \node[left] at (0,3.744) {$U(w_1)$};
+        \node[left,text=dotred] at (0,2.338) {$E[U(w)]$};
+        \node[left] at (0,1.98) {$=\textcolor{dotgreen}{U(CE)}$};
+        \node[left,text=dotblue] at (0,1.583) {$U(E[w])$};
+        \node[left] at (0,0.229) {$U(w_0)$};
+        % Risk premium (negative: CE lies to the right of E[w])
+        \draw[->,line width=1pt] (4.43,0.4) -- (3.76,0.4) node[midway,above] {RP};
+      \end{tikzpicture}
+    \column{0.36\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item $E[U(w)] > U(E[w])$
+        \item $CE > E[w]$
+        \item The curve is \key{convex}: for example $w^2$ or $w^{1.5}$
+        \item The risk premium is \key{negative}: this person pays to take risk
+      \end{itemize}
+      \vspace{0.3cm}
       \muted{\small Curve not to scale.}
   \end{columns}
   \vfill
