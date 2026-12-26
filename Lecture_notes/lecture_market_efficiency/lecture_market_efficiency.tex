@@ -216,4 +216,680 @@
   \vfill
 \end{frame}
 
+% ============================================================
+% PART 2. EVENT STUDIES
+% ============================================================
+\newconcept{Event Studies}{How do prices react to news?}
+
+% ------------------------------------------------------------
+\begin{frame}{The recipe of an event study}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}
+      \draw[mgrey,line width=1pt] (0,0) -- (13,0);
+      \draw[mgrey,line width=5pt] (0.5,0) -- (6,0);
+      \draw[mblue,line width=5pt] (8,0) -- (10.4,0);
+      \fill[mblack] (9.2,0) circle (3.5pt);
+      \node[above=6pt] at (3.25,0) {\muted{Estimation window}};
+      \node[above=6pt] at (9.2,0) {\key{Event window}};
+      \node[below=6pt] at (3.25,0) {\muted{What is normal for this stock?}};
+      \node[below=6pt] at (9.2,0) {Day 0: the news};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.4cm}
+  \begin{enumerate}\setlength{\itemsep}{0.5em}
+    \pause
+    \item \key{Abnormal return}: \; $AR_t = R_t - E[R_t]$
+    \pause
+    \item \key{Cumulative abnormal return}: \; $CAR = \sum_t AR_t$ \, over the event window
+    \pause
+    \item \key{Average} the CARs across many events, and test if the average is zero
+  \end{enumerate}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What is a ``normal'' return?}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l@{}}
+      \muted{Model}          & \muted{Normal return} $E[R_t]$ & \muted{In words} \\
+      \arrayrulecolor{mgrey}\hline
+      \key{Market-adjusted}  & $R_{m,t}$                      & Same as the market \\
+      \pause
+      \key{Market model}     & $\alpha + \beta R_{m,t}$       & Adjusts for the stock's beta \\
+      \pause
+      \key{Factor model}     & $\alpha + \beta' F_t$          & Also adjusts for size, value, \ldots
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Over a few days, the choice matters little.\\
+    Over a few years, it can change the \key{answer}.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: compute the CAR}
+  \vfill
+  Use the market-adjusted return. The news comes out on day 0.
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}l@{\hspace{1cm}}r@{\hspace{1cm}}r@{\hspace{1cm}}r@{}}
+      \muted{Day}   & \muted{Stock} & \muted{Market} & \muted{$AR$} \\
+      \arrayrulecolor{mgrey}\hline
+      $-1$          & 1.0\%         & 0.5\%          & \uncover<2->{\key{0.5\%}} \\
+      \phantom{$-$}0 & 6.0\%        & 1.0\%          & \uncover<2->{\key{5.0\%}} \\
+      $+1$          & 0.5\%         & 1.0\%          & \uncover<2->{\key{$-$0.5\%}} \\
+      \hline
+                    &               & \uncover<2->{$CAR$} & \uncover<2->{\key{5.0\%}}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<3->{Now take 100 events. The average CAR is 1.5\%, with a standard deviation of 5\%:}
+  \uncover<4->{\[ t \;=\; \frac{1.5}{5/\sqrt{100}} \;=\; 3 \qquad \text{\key{significant}} \]}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Fama, Fisher, Jensen & Roll (1969), Figure 2b (dots read off the image)
+\begin{frame}{Prices react fast: stock splits}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}[x=0.118cm,y=8.2cm,font=\small]
+        \draw[mgrey] (-30,0) -- (31,0) (-30,0) -- (-30,0.42);
+        \draw[mgrey,dashed] (0,0) -- (0,0.42);
+        \foreach \y in {0,0.1,0.2,0.3,0.4} \draw[mgrey] (-30,\y) -- (-30.8,\y) node[left] {\y};
+        \foreach \x in {-20,-10,0,10,20,30} \draw[mgrey] (\x,0) -- (\x,-0.008) node[below] {$\x$};
+        \foreach \x/\y in {-28/0.009,-27/0.014,-26/0.02,-25/0.026,-24/0.028,-23/0.032,-22/0.039,-21/0.046,-20/0.049,-19/0.059,-18/0.068,-17/0.076,-16/0.079,-15/0.091,-14/0.103,-13/0.117,-12/0.13,-11/0.139,-10/0.149,-9/0.165,-8/0.18,-7/0.194,-6/0.211,-5/0.228,-4/0.249,-3/0.277,-2/0.314,-1/0.333,0/0.338,1/0.338,2/0.342,3/0.341,4/0.341,5/0.345,6/0.344,7/0.341,8/0.34,9/0.34,10/0.34,11/0.34,12/0.34,13/0.34,14/0.343,15/0.34,16/0.339,17/0.342,18/0.34,19/0.339,20/0.339,21/0.334,22/0.337,23/0.337,24/0.336,25/0.336,26/0.332,27/0.334,28/0.334,29/0.333,30/0.33} \fill[mblue] (\x,\y) circle (1.4pt);
+        \node at (0,-0.1) {Months relative to the split};
+        \node[anchor=south west,mgrey] at (-31,0.42) {Cumulative abnormal return};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item Before: firms split after \key{good news}
+        \pause
+        \item After: \key{flat}. Buying after the split earns nothing extra
+      \end{itemize}
+      \vspace{0.5cm}
+      \pause
+      This is what \key{semi-strong} efficiency looks like.
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{center}\muted{\small Fama, Fisher, Jensen \& Roll (1969), redrawn}\end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Foster, Olsen & Shevlin (1984) (lines read off the image)
+\begin{frame}{Prices react too slowly: earnings news}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}[x=0.056cm,y=0.195cm,font=\small]
+        \draw[mgrey] (-60,-10) -- (-60,10.5) (-60,-10) -- (61,-10);
+        \draw[mgrey!60] (-60,0) -- (60,0);
+        \draw[mgrey,dashed] (0,-10) -- (0,10.5);
+        \foreach \y in {-8,-4,0,4,8} \draw[mgrey] (-60,\y) -- (-61.5,\y) node[left] {$\y$\%};
+        \foreach \x in {-60,-30,0,30,60} \draw[mgrey] (\x,-10) -- (\x,-10.4) node[below] {$\x$};
+        \draw[mblue,line width=1.2pt] plot coordinates {(-60,0) (-59.5,-0.02) (-58.5,0.06) (-57.4,0.21) (-56.3,0.33) (-55.3,0.38) (-54.2,0.46) (-53.1,0.48) (-52.1,0.57) (-51.0,0.65) (-49.9,0.69) (-48.9,0.71) (-47.8,0.67) (-46.7,0.78) (-45.7,0.9) (-44.6,1.01) (-43.5,1.05) (-42.5,1.17) (-41.4,1.26) (-40.3,1.41) (-39.3,1.49) (-38.2,1.45) (-37.1,1.57) (-36.0,1.59) (-35.0,1.49) (-33.9,1.49) (-32.8,1.8) (-31.8,1.8) (-30.7,1.91) (-29.6,1.99) (-28.6,2.03) (-27.5,2.08) (-26.4,2.14) (-25.4,2.1) (-24.3,2.2) (-23.2,2.49) (-22.2,2.6) (-21.1,2.64) (-20.0,2.75) (-19.0,2.87) (-17.9,2.87) (-16.8,2.89) (-15.8,2.98) (-14.7,3.08) (-13.6,3.14) (-12.6,3.25) (-11.5,3.4) (-10.4,3.4) (-9.3,3.48) (-8.3,3.52) (-7.2,3.63) (-6.1,3.67) (-5.1,3.79) (-4.0,3.9) (-2.9,4.13) (-1.9,4.68) (-0.8,5.45) (1.3,5.58) (2.4,5.7) (3.5,5.77) (4.5,5.93) (5.6,6.21) (6.7,6.54) (7.7,6.83) (8.8,6.98) (9.9,6.98) (10.9,7.0) (12.0,7.02) (13.1,7.09) (14.2,7.15) (15.2,7.19) (16.3,7.13) (17.4,7.19) (18.4,7.46) (19.5,7.46) (20.6,7.53) (21.6,7.51) (22.7,7.57) (23.8,7.67) (24.8,7.57) (25.9,7.69) (27.0,7.72) (28.0,7.72) (29.1,7.8) (30.2,7.72) (31.2,7.72) (32.3,7.82) (33.4,7.88) (34.4,7.78) (35.5,7.72) (36.6,7.72) (37.7,7.74) (38.7,7.84) (39.8,7.88) (40.9,7.88) (41.9,7.95) (43.0,7.93) (44.1,7.93) (45.1,7.99) (46.2,8.26) (47.3,8.26) (48.3,8.32) (49.4,8.34) (50.5,8.37) (51.5,8.41) (52.6,8.41) (53.7,8.41) (54.7,8.36) (55.8,8.47)};
+        \draw[mblue!55,line width=0.9pt] plot coordinates {(-60,0) (-54.2,0.25) (-48.9,0.55) (-43.5,0.78) (-38.2,1.09) (-32.8,1.26) (-27.5,1.38) (-22.2,1.49) (-16.8,1.57) (-11.5,1.82) (-6.1,2.1) (-0.8,3.04) (1.3,3.63) (2.4,3.79) (3.5,3.82) (4.5,3.9) (5.6,4.05) (6.7,4.34) (7.7,4.63) (8.8,4.68) (9.9,4.74) (10.9,4.67) (12,4.72) (13.1,4.74) (14.2,4.82) (15.2,4.91) (16.3,4.89) (17.4,4.97) (18.4,4.95) (19.5,5.01) (20.6,5.07) (21.6,5.12) (22.7,5.11) (23.8,5.12) (24.8,5.18) (25.9,5.12) (27,5.16) (28,5.16) (29.1,5.2) (30.2,5.28) (31.2,5.32) (32.3,5.37) (33.4,5.43) (34.4,5.37) (35.5,5.35) (36.6,5.37) (37.7,5.43) (38.7,5.47) (39.8,5.47) (40.9,5.53) (41.9,5.58) (43,5.64) (44.1,5.64) (45.1,5.68) (46.2,5.68) (47.3,5.76) (48.3,5.85) (49.4,5.77) (50.5,5.77) (51.5,5.77) (52.6,5.77) (53.7,5.83) (54.7,5.83) (55.8,5.83)};
+        \draw[mgrey,line width=0.9pt] plot coordinates {(-60,0) (-54.2,-0.17) (-48.9,-0.36) (-43.5,-0.4) (-38.2,-0.61) (-32.8,-0.8) (-27.5,-1.07) (-22.2,-1.19) (-16.8,-1.3) (-11.5,-1.47) (-6.1,-1.57) (-0.8,-2.14) (1.3,-2.45) (2.4,-2.49) (3.5,-2.6) (4.5,-2.64) (5.6,-2.72) (6.7,-2.85) (7.7,-2.87) (8.8,-2.93) (9.9,-3.02) (10.9,-3.1) (12,-3.1) (13.1,-3.1) (14.2,-3.14) (15.2,-3.14) (16.3,-3.15) (17.4,-3.21) (18.4,-3.25) (19.5,-3.31) (20.6,-3.38) (21.6,-3.38) (22.7,-3.37) (23.8,-3.38) (24.8,-3.44) (25.9,-3.44) (27,-3.48) (28,-3.48) (29.1,-3.48) (30.2,-3.5) (31.2,-3.5) (32.3,-3.54) (33.4,-3.54) (34.4,-3.59) (35.5,-3.59) (36.6,-3.56) (37.7,-3.56) (38.7,-3.58) (39.8,-3.56) (40.9,-3.58) (41.9,-3.59) (43,-3.56) (44.1,-3.56) (45.1,-3.58) (46.2,-3.63) (47.3,-3.63) (48.3,-3.67) (49.4,-3.75) (50.5,-3.75) (51.5,-3.86) (52.6,-3.96) (53.7,-3.94) (54.7,-4.02) (55.8,-4.02)};
+        \draw[mblack,line width=1.2pt] plot coordinates {(-60,0) (-54.2,-0.4) (-48.9,-0.67) (-43.5,-0.9) (-38.2,-1.24) (-32.8,-1.51) (-27.5,-1.87) (-22.2,-2.45) (-16.8,-2.87) (-11.5,-3.1) (-6.1,-3.59) (-0.8,-5.03) (1.3,-5.79) (2.4,-5.85) (3.5,-5.85) (4.5,-5.98) (5.6,-6.31) (6.7,-6.67) (7.7,-6.85) (8.8,-6.92) (9.9,-6.98) (10.9,-7) (12,-7.11) (13.1,-7.11) (14.2,-7.09) (15.2,-7.13) (16.3,-7.27) (17.4,-7.38) (18.4,-7.42) (19.5,-7.42) (20.6,-7.38) (21.6,-7.28) (22.7,-7.28) (23.8,-7.36) (24.8,-7.44) (25.9,-7.5) (27,-7.5) (28,-7.46) (29.1,-7.46) (30.2,-7.57) (31.2,-7.61) (32.3,-7.67) (33.4,-7.76) (34.4,-7.9) (35.5,-7.95) (36.6,-7.99) (37.7,-7.99) (38.7,-8.05) (39.8,-8.05) (40.9,-8.05) (41.9,-8.11) (43,-8.18) (44.1,-8.28) (45.1,-8.28) (46.2,-8.34) (47.3,-8.34) (48.3,-8.43) (49.4,-8.47) (50.5,-8.41) (51.5,-8.36) (52.6,-8.41) (53.7,-8.39) (54.7,-8.45) (55.8,-8.53)};
+        \node[anchor=south,mblue] at (32,8.1) {Best news};
+        \node[anchor=south,mblack] at (32,-7.5) {Worst news};
+        \node at (0,-14) {Days relative to the announcement};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item Day 0: a jump, as expected
+        \pause
+        \item Then prices keep \key{drifting} the same way for 60 days
+      \end{itemize}
+      \vspace{0.5cm}
+      \pause
+      Known as \key{post-earnings announcement drift} (PEAD).
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{center}\muted{\small Foster, Olsen \& Shevlin (1984), redrawn. Deciles 10, 8, 3 and 1 of earnings surprise}\end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From my own research: is the drift dead?}
+  \vfill
+  \begin{center}
+    \includegraphics[width=0.37\textwidth]{pead_1984.png}\hspace{0.8cm}
+    \includegraphics[width=0.37\textwidth]{pead_2016.png}\par
+    \vspace{0.1cm}
+    \includegraphics[width=0.75\textwidth]{pead_legend.png}\par
+    \vspace{0.35cm}
+    \pause
+    Today, most of the reaction happens on \key{day 0}.\par
+    \vspace{0.15cm}
+    \pause
+    The debate is still open: two newer papers find that the drift is alive.\par
+    \vspace{0.2cm}
+    \muted{\small Martineau (2022)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Huberman & Regev (2001), Figure 1 (price line read off the image)
+\begin{frame}{Prices react to old news: EntreMed}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}[x=0.0043cm,y=0.068cm,font=\small]
+        \draw[mgrey] (117,0) -- (1629,0) (117,0) -- (117,60);
+        \foreach \y in {0,20,40,60} \draw[mgrey] (117,\y) -- (95,\y) node[left] {\$\y};
+        \draw[mblue,line width=0.9pt] plot coordinates {(124,9.8) (129,9.6) (134,9.4) (139,9.2) (144,9.1) (149,9.2) (154,9.2) (159,9.2) (164,9.1) (169,9.1) (174,9.0) (179,8.8) (184,8.7) (189,8.6) (194,8.4) (199,8.3) (204,7.0) (209,7.1) (214,7.0) (219,7.7) (224,7.5) (229,7.2) (234,7.9) (239,8.5) (244,8.4) (249,8.6) (254,9.6) (259,9.8) (264,10.0) (269,9.9) (274,10.0) (279,9.9) (284,9.9) (289,9.9) (294,9.9) (299,10.0) (304,11.1) (309,13.2) (314,15.4) (319,12.8) (324,11.7) (329,11.6) (334,11.7) (339,12.2) (344,13.7) (349,13.3) (354,14.1) (359,12.0) (364,10.9) (369,10.9) (374,10.9) (379,10.9) (384,10.9) (389,10.9) (394,10.8) (399,10.8) (404,11.2) (409,11.4) (414,11.4) (419,11.6) (424,11.4) (429,11.2) (434,10.9) (439,10.8) (444,10.7) (449,10.4) (454,10.3) (459,10.6) (464,10.8) (469,10.4) (474,10.3) (479,10.4) (484,10.1) (489,10.0) (494,10.4) (499,10.7) (504,10.6) (509,10.9) (514,12.3) (519,12.3) (524,12.1) (529,11.7) (534,11.4) (539,11.5) (544,11.5) (549,11.5) (554,11.8) (559,11.9) (564,11.7) (569,11.6) (574,11.8) (579,12.8) (584,12.1) (589,12.2) (594,11.9) (599,11.9) (604,12.2) (609,12.6) (614,12.9) (619,12.9) (624,12.9) (629,13.0) (634,12.7) (639,12.9) (644,13.3) (649,14.2) (654,14.5) (659,15.0) (664,14.8) (669,14.4) (674,14.3) (679,14.4) (684,14.5) (689,14.4) (694,14.1) (699,13.6) (704,13.5) (709,12.9) (714,13.0) (719,12.9) (724,11.8) (729,12.2) (734,12.7) (739,12.7) (744,12.6) (749,12.3) (754,12.0) (759,11.9) (764,12.3) (769,12.7) (774,13.0) (779,13.1) (784,13.0) (789,12.8) (794,12.4) (799,12.0) (804,11.9) (809,12.0) (814,15.0) (819,52) (824,39.6) (829,31.2) (834,33.2) (839,33.1) (844,31.7) (849,31.9) (854,32.6) (859,32.1) (864,34.4) (869,36.6) (874,33.4) (879,32.3) (884,31.5) (889,30.2) (894,29.1) (899,29.1) (904,29.8) (909,28.6) (914,26.5) (919,25.3) (924,25.4) (929,25.5) (934,24.1) (939,24.2) (944,25.1) (949,25.7) (954,25.8) (959,26.8) (964,26.9) (969,29.4) (974,34.2) (979,29.9) (984,30.1) (989,32.1) (994,33.3) (999,31.0) (1004,30.3) (1009,32.8) (1014,32.3) (1019,31.5) (1024,30.4) (1029,30.4) (1034,31.7) (1039,30.7) (1044,30.7) (1049,30.7) (1054,30.6) (1059,30.7) (1064,32.4) (1069,32.4) (1074,32.3) (1079,30.6) (1084,30.6) (1089,30.2) (1094,30.3) (1099,30.7) (1104,31.0) (1109,31.4) (1114,30.8) (1119,29.9) (1124,27.9) (1129,27.3) (1134,28.1) (1139,27.3) (1144,27.5) (1149,26.6) (1154,26.7) (1159,25.6) (1164,25.3) (1169,24.8) (1174,24.4) (1179,24.0) (1184,23.5) (1189,22.6) (1194,21.1) (1199,19.7) (1204,18.3) (1209,20.9) (1214,18.2) (1219,17.0) (1224,20.1) (1229,20.9) (1234,18.5) (1239,20.9) (1244,18.8) (1249,18.0) (1254,18.3) (1259,20.6) (1264,20.3) (1269,20.3) (1274,20.2) (1279,20.2) (1284,21.2) (1289,23.2) (1294,26.3) (1299,23.8) (1304,24.3) (1309,25.4) (1314,24.9) (1319,23.3) (1324,22.2) (1329,22.9) (1334,24.7) (1339,26.0) (1344,24.3) (1349,24.5) (1354,24.7) (1359,23.7) (1364,23.0) (1369,23.3) (1374,23.8) (1379,24.0) (1384,23.6) (1389,23.1) (1394,22.6) (1399,27.8) (1404,26.7) (1409,25.7) (1414,26.5) (1419,28.6) (1424,26.1) (1429,27.1) (1434,27.8) (1439,27.9) (1444,30.3) (1449,33.8) (1454,34.9) (1459,32.9) (1464,24.7) (1469,23.3) (1474,24.1) (1479,23.2) (1484,23.3) (1489,23.5) (1494,23.4) (1499,24.5) (1504,23.6) (1509,24.6) (1514,25.5) (1519,25.0) (1524,24.0) (1529,24.0) (1534,24.1) (1539,25.5) (1544,24.6) (1549,24.8) (1554,25.0) (1559,24.9) (1564,23.9) (1569,24.1) (1574,24.2) (1579,23.9) (1584,23.7) (1589,23.5) (1594,23.3) (1599,23.1) (1604,23.2) (1609,21.9) (1614,21.3) (1619,21.3)};
+        \node[anchor=south,align=center] at (330,18) {Nov.\ 1997\\ \muted{\textit{Nature} and}\\ \muted{the \textit{Times}}};
+        \node[anchor=west,align=left] at (850,50) {May 4, 1998\\ \muted{\textit{Times} front page}};
+        \node[below=4pt,anchor=north west] at (117,0) {Oct.\ 1997};
+        \node[below=4pt,anchor=north] at (1560,0) {Dec.\ 1998};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item Friday close: \$12
+        \item Monday open: \key{\$85}
+        \item Monday close: about \$52
+        \pause
+        \item New information: \key{none}. The story was five months old
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \pause
+  \begin{center}
+    What was new was the \key{attention}. \; \muted{Huberman \& Regev (2001), redrawn}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From my own research: testing the strong form}
+  \vfill
+  To test the strong form, we need to \key{see} private information. We almost never do.
+  \vspace{0.5cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item Hackers broke into the \key{newswires} that publish earnings releases
+    \pause
+    \item They read the earnings \key{hours before} the public, and traded
+    \pause
+    \item We compare \key{hacked} firms with firms that were \key{not hacked}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    {\large If the strong form holds, what should happen when the news comes out?}\par
+    \vspace{0.2cm}
+    \pause
+    \key{Nothing}: the price already knows.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Some private information gets into prices}
+  \vfill
+  \begin{center}
+    \includegraphics[height=3.7cm]{hack.png}\par
+    \vspace{0.15cm}
+    \pause
+    Before the close, hacked stocks already move in the \key{right direction}.\par
+    \vspace{0.1cm}
+    \pause
+    But the price still \key{jumps} at the release: the strong form does not fully hold.\par
+    \vspace{0.15cm}
+    \muted{\small Akey, Gr\'egoire \& Martineau (2022). Top and bottom quintiles of earnings surprise}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What can go wrong in an event study?}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{1em}
+    \item \key{The wrong day}: news at 4:05 pm moves the price the \emph{next} day
+    \pause
+    \item \key{Other news}: the CEO resigns on the same day
+    \pause
+    \item \key{Clustered events}: 100 banks hit by one shock are not 100 events
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Always ask: what else happened that day?
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 3. RISK OR MISPRICING?
+% ============================================================
+\newconcept{Risk or Mispricing?}{What does a high return tell us?}
+
+% ------------------------------------------------------------
+\begin{frame}{The joint-hypothesis problem}
+  \vfill
+  A strategy earns more than your model says it should. Why?
+  \vspace{0.5cm}
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \pause
+      \key{Mispricing}: the market is wrong & The model is right \\
+      \pause
+      \key{Risk}: the model is wrong        & The market is right
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Every test of efficiency is also a test of the \key{model}.}\par
+    \vspace{0.2cm}
+    \muted{Fama (1970)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Portfolio sorts}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}
+      \foreach \i/\c in {1/mgrey!35,2/mlight,3/mlight,4/mlight,5/mblue!70}
+        \fill[\c] ({(\i-1)*2.2},0) rectangle ({(\i-1)*2.2+2},1);
+      \foreach \i in {1,...,5} \node at ({(\i-1)*2.2+1},0.5) {Group \i};
+      \node[below] at (1,0) {\muted{Lowest signal}};
+      \node[below] at (9.8,0) {\muted{Highest signal}};
+      \node[above] at (1,1) {Sell};
+      \node[above] at (9.8,1) {\key{Buy}};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.4cm}
+  \begin{enumerate}\setlength{\itemsep}{0.5em}
+    \pause
+    \item \key{Rank} all stocks each month on a signal, such as past returns
+    \pause
+    \item \key{Group} them into five (quintiles) or ten (deciles)
+    \pause
+    \item \key{Hold}: buy the top group, sell the bottom, and repeat next month
+  \end{enumerate}
+  \vfill
+  \pause
+  \begin{center}
+    The result is one \key{long-short} return per month.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Small choices that change the answer}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \key{Weights}     & Equal weights favor small stocks. Value weights favor large ones \\
+      \pause
+      \key{Breakpoints} & Cutoffs from NYSE stocks, or from all stocks? \\
+      \pause
+      \key{Microcaps}   & About 60\% of stocks, but only 3\% of market value \\
+                        & \muted{Fama \& French (2008)}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Back to the drift: is it dead or alive?\par
+    \vspace{0.2cm}
+    With microcaps: $t =$ \key{2.18}. \quad Without microcaps: $t =$ \key{1.43}.\par
+    \vspace{0.2cm}
+    \muted{\small Subrahmanyam (working paper), 2001--2024}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Factor models: is it just known risk?}
+  \vfill
+  Regress the long-short return on known factors:
+  \[ R_{LS,t} \;=\; \key{\alpha} + \beta_{1}\,MKT_t + \beta_{2}\,SMB_t + \beta_{3}\,HML_t + \varepsilon_t \]
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \muted{Model}                   & \muted{Factors} \\
+      \arrayrulecolor{mgrey}\hline
+      CAPM                            & Market \\
+      Fama \& French (1993)           & + size, value \\
+      Carhart (1997)                  & + momentum \\
+      Fama \& French (2015)           & Market, size, value + profitability, investment
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    \key{Alpha} is the return that the factors cannot explain.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Intercepts of Fang & Peress (2009), Panel A: 0.0045, 0.0035, 0.0024, 0.0023
+\begin{frame}{Alpha shrinks as you add factors}
+  \vfill
+  Buy stocks with no media coverage, sell stocks with high coverage:
+  \begin{center}
+    \begin{tikzpicture}[y=5.2cm]
+      \draw[mgrey] (0,0) -- (11,0);
+      \foreach \x/\v/\l/\s in {1.4/0.45/CAPM/1,4.1/0.35/Three factors/2,6.8/0.24/Four factors/3,9.5/0.23/+ liquidity/4}{
+        \uncover<\s->{
+          \fill[mblue!70] (\x-0.7,0) rectangle (\x+0.7,\v);
+          \node[above] at (\x,\v) {\v\%};
+        }
+        \node[below] at (\x,0) {\l};
+      }
+      \node[anchor=east,mgrey] at (11,0.5) {Alpha per month};
+    \end{tikzpicture}
+  \end{center}
+  \vfill
+  \uncover<5->{%
+  \begin{center}
+    Half of the alpha was known factors. The rest is only \key{marginally} significant.\par
+    \vspace{0.15cm}
+    \muted{Fang \& Peress (2009)}
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: read this regression}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      Momentum \muted{(made-up numbers)}
+      \vspace{0.3cm}
+
+      \renewcommand{\arraystretch}{1.5}
+      \begin{tabular}{@{}l@{\hspace{0.6cm}}r@{\hspace{0.6cm}}r@{}}
+                     & \muted{Estimate} & \muted{$t$-stat} \\
+        \arrayrulecolor{mgrey}\hline
+        Alpha        & 0.50\%           & 2.45 \\
+        Market       & 0.05             & 0.82 \\
+        Size (SMB)   & $-$0.15          & $-$1.91 \\
+        Value (HML)  & $-$0.42          & $-$3.67
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}\setlength{\itemsep}{0.5em}
+        \item Does it depend on the market?
+        \item Does it hold value or growth stocks?
+        \item Do the factors explain it?
+      \end{enumerate}
+      \vspace{0.5cm}
+      \begin{enumerate}\setlength{\itemsep}{0.5em}
+        \pause
+        \item \key{No}: the market beta is close to zero
+        \pause
+        \item \key{Growth}: the HML loading is negative
+        \pause
+        \item \key{No}: 0.50\% per month is left over
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From my own research: did the CAPM fail?}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.9em}
+    \item The classic test: one \key{fixed} beta per stock. Beta does not explain returns
+    \pause
+    \item But betas and the market premium \key{change} over time
+    \pause
+    \item Let beta move, and the alphas are \key{not different from zero}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Sometimes the market and the model are fine, and the \key{test} is wrong.}\par
+    \vspace{0.2cm}
+    \muted{Hasler \& Martineau (2023)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The checklist: is it mispricing?}
+  \vspace{-0.1cm}
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{@{}r@{\hspace{0.4cm}}l@{\hspace{0.6cm}}l@{}}
+      & \muted{Look at\ldots}             & \muted{It points to mispricing if\ldots} \\
+      \arrayrulecolor{mgrey}\hline
+      1 & \key{Earnings announcements}    & The returns bunch when the news arrives \\
+      2 & \key{Analyst forecasts}         & Analysts make the same error, again and again \\
+      3 & \key{Bad times}                 & The strategy does not suffer in recessions \\
+      4 & \key{Reversal}                  & The price move is later undone \\
+      5 & \key{Where it is strongest}     & It is stronger where the bias, or the cost to trade, is larger \\
+      6 & \key{Mood shocks}               & Prices move with no news about cash flows \\
+      7 & \key{After publication}         & The returns shrink once everyone knows
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    No single test is proof. We look for \key{several} that agree.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Using the checklist: happy employees}
+  \vfill
+  Buy the ``100 Best Companies to Work For in America'':
+  \begin{center}
+    {\LARGE \key{3.5\%} alpha per year}\par
+    \vspace{0.1cm}
+    \muted{Four-factor model, 1984--2009}
+  \end{center}
+  \vspace{0.2cm}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \pause
+    \item Earnings announcements: 1.2--1.7\% is earned around just \key{four dates} a year
+    \pause
+    \item Analyst forecasts: these firms keep \key{beating} them
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Investors seem to \key{undervalue} happy employees. \; \muted{Edmans (2011)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From my own research: a counterpoint}
+  \vfill
+  Returns that bunch around announcements can also be \key{risk}.
+  \vspace{0.5cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item We measure news \key{attention} to unemployment and to the Fed
+    \pause
+    \item High attention \emph{before} the release predicts a \key{larger} market return on the day
+    \pause
+    \item Investors are paid to hold stocks when a lot is at stake
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Ask \key{what kind} of news it is, and who bears the risk.\par
+    \vspace{0.2cm}
+    \muted{Fisher, Martineau \& Sheng (2022)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Do anomalies survive publication?}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}[y=0.023cm]
+      \draw[mgrey] (0,0) -- (11,0);
+      \foreach \x/\v/\l/\s/\c in {1.8/100/In the paper's sample/1/mgrey!45,5.5/74/After the sample ends/2/mblue!40,9.2/42/After publication/3/mblue!75}{
+        \uncover<\s->{
+          \fill[\c] (\x-1,0) rectangle (\x+1,\v);
+          \node[above] at (\x,\v) {\v};
+        }
+        \node[below] at (\x,0) {\l};
+      }
+    \end{tikzpicture}\par
+    \vspace{0.2cm}
+    \muted{\small Average return of 97 predictors, in-sample $=$ 100}
+  \end{center}
+  \vfill
+  \begin{center}
+    \uncover<2->{The first 26 points: \key{luck}, at most. }%
+    \uncover<3->{The next 32: investors \key{trading} on the paper.}\par
+    \vspace{0.2cm}
+    \muted{McLean \& Pontiff (2016)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 4. OR IS IT LUCK?
+% ============================================================
+\newconcept{Or Is It Luck?}{What if we searched too hard?}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: 100 useless signals}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      {\large You test 100 signals at the 5\% level.\par}
+      \vspace{0.3cm}
+      {\large None of them truly works.\par}
+      \vspace{0.6cm}
+      How many will look significant?\par
+      \vspace{0.6cm}
+      \uncover<2->{{\large About $100 \times 5\% =$ \key{5}}\par
+      \vspace{0.3cm}
+      Publish those five, hide the other 95, and you have five ``anomalies''.}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.45]
+        \foreach \i in {0,...,9} \foreach \j in {0,...,9}
+          \fill[mgrey!30] (\i,\j) rectangle +(0.82,0.82);
+        \uncover<2->{\foreach \i/\j in {1/7,3/2,5/8,6/4,8/1}
+          \fill[mblue] (\i,\j) rectangle +(0.82,0.82);}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{A higher bar: $t > 3$}
+  \vfill
+  Researchers have reported \key{hundreds} of factors. How many did they try?
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{1cm}}c@{\hspace{1cm}}c@{}}
+      \muted{The bar}   & \muted{Chance that a useless signal passes} & \muted{Out of 100} \\
+      \arrayrulecolor{mgrey}\hline
+      $|t| > 2$         & About 5\%                                   & 5 \\
+      $|t| > 3$         & About 0.3\%                                 & \key{0.3}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    For a \key{new} factor, ask for a $t$-statistic above 3.\par
+    \vspace{0.2cm}
+    \muted{Harvey, Liu \& Zhu (2016)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Same data, different answers}
+  \vfill
+  \begin{center}
+    {\Large \key{164 teams} \quad \key{one} dataset \quad the \key{same} hypotheses}
+  \end{center}
+  \vspace{0.5cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item The answers differ a lot from team to team
+    \pause
+    \item Why? Each team makes its own small \key{choices}
+    \pause
+    \item Better, more reproducible work differs \key{less}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Ask of every result: would another team find the same?\par
+    \vspace{0.2cm}
+    \muted{Menkveld et al.\ (2024). Vincent Gr\'egoire and I were one of the teams}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Before you believe an anomaly}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      Is it \key{luck}?       & Is $t$ above 3? Does it hold in new data? \\
+      \pause
+      Is it \key{risk}?       & Is there alpha? Does it lose in bad times? \\
+      \pause
+      Is it \key{mispricing}? & Which bias? What stops arbitrage?
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Use these three questions in your \key{group project}.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Next lesson}
+  \vfill
+  \begin{center}
+    {\large Prices can be wrong, and arbitrage is limited.\\ So, do investors push prices \key{too far}?}\par
+    \vspace{0.4cm}
+    Next: overreaction
+  \end{center}
+  \vfill
+\end{frame}
+
 \end{document}
