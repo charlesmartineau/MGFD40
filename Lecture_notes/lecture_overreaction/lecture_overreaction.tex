@@ -1,0 +1,612 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{mgfd40theme}
+
+% Title slide: lecture name in blue, then the subtitle in black
+\setbeamercolor{title}{fg=mblue}
+\setbeamercolor{subtitle}{fg=mblack}
+\title{Lecture 5: {\mdseries Overreaction}}
+\subtitle{When Do Prices Go Too Far?}
+\author{Charles Martineau}
+\institute{MGFD40 \,\textbar\, UTSC \& Rotman}
+\date{}
+
+% Divider slide that opens a new concept: \newconcept{Title}{One line}
+\newcommand{\newconcept}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    {\huge #1\par}
+    \vspace{0.3cm}
+    {\color{mblue}\rule{2cm}{2pt}}\par
+    \vspace{0.4cm}
+    {\large #2\par}
+    \vfill
+  \end{frame}}
+
+\begin{document}
+
+% ============================================================
+% PART 0. OPENING
+% ============================================================
+\begin{frame}[plain]
+  \titlepage
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east] at ($(current page.south east)+(-0.8,0.6)$)
+      {\includegraphics[height=1.1cm]{uoft.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Roadmap}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+      \key{Long-term reversal} & Do losers become winners? \\
+      \key{Reacting to nothing} & What if there is no news? \\
+      \key{Following the crowd} & What if everyone looks at the same stock?
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 1. PRICES THAT GO TOO FAR
+% ============================================================
+\newconcept{Overreaction}{When do prices go too far?}
+
+% ------------------------------------------------------------
+% Own calculation, Kenneth French data library: 10 portfolios on prior (2-12) and prior (13-60) returns,
+% value weighted, top minus bottom decile, 1931:01-2026:10. t = 4.3 and -2.3
+\begin{frame}{Too slow, then too far}
+  \vfill
+  Buy past winners, sell past losers. How do you define ``past''?
+  \begin{center}
+    \begin{tikzpicture}[y=1.35cm]
+      \draw[mgrey] (0,0) -- (10,0);
+      \fill[mblue!75] (1.5,0) rectangle (3.5,1.02);
+      \node[above] at (2.5,1.02) {$+$1.02\%};
+      \node[below] at (2.5,0) {Last year};
+      \uncover<2->{
+        \fill[mgrey!60] (6.5,0) rectangle (8.5,-0.44);
+        \node[below] at (7.5,-0.44) {$-$0.44\%};
+        \node[above] at (7.5,0) {The four years before that};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Return per month, US stocks, 1931--2026. Own calculation with Kenneth French's data}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    Over months, prices \key{continue}. Over years, they \key{reverse}.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: the best or the worst?}
+  \vfill
+  \begin{center}
+    {\large You must hold one portfolio for the next \key{three years}:}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \key{A} & The 35 best stocks of the last three years \\
+      \key{B} & The 35 worst stocks of the last three years
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Which one do you choose? Which one would your \key{friends} choose?
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from De Bondt & Thaler (1985), Figure 1 (values read off the image)
+\begin{frame}{Losers become winners}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}[x=0.185cm,y=0.114cm,font=\small]
+        \draw[mgrey] (0,-10) -- (0,21) (0,-10) -- (36.5,-10);
+        \draw[mgrey!60] (0,0) -- (36.5,0);
+        \foreach \y in {-10,0,10,20} \draw[mgrey] (0,\y) -- (-0.5,\y) node[left] {$\y$};
+        \foreach \x in {0,12,24,36} \draw[mgrey] (\x,-10) -- (\x,-10.6) node[below] {\x};
+        \node[mgrey,anchor=south west] at (-2,21) {Cumulative abnormal return (\%)};
+        \uncover<2->{\draw[mblue,line width=1.2pt] plot coordinates {(0,0) (1,8.2) (2,7.1) (3,7.4) (4,7.1) (5,8.1) (6,7.9) (7,8.8) (8,7.7) (9,10.3) (10,10.3) (11,8.7) (12,7.5) (13,13.0) (14,15.3) (15,15.9) (16,16.3) (17,16.0) (18,16.4) (19,15.7) (20,15.0) (21,15.2) (22,15.1) (23,15.0) (24,14.3) (25,18.4) (26,17.6) (27,16.7) (28,18.3) (29,17.8) (30,17.8) (31,18.6) (32,19.0) (33,18.8) (34,18.5) (35,20.0) (36,19.6)};
+          \node[mblue,anchor=north] at (31,14.5) {Past losers};}
+        \uncover<3->{\draw[mblack,line width=1.2pt] plot coordinates {(0,0) (1,-2.4) (2,-0.8) (3,-0.8) (4,1.3) (5,1.7) (6,2.3) (7,3.0) (8,1.9) (9,3.4) (10,1.6) (11,1.6) (12,2.1) (13,2.7) (14,2.6) (15,2.3) (16,0.7) (17,0.8) (18,-0.3) (19,-0.3) (20,-0.8) (21,-1.4) (22,-1.5) (23,-2.2) (24,-3.8) (25,-5.1) (26,-4.8) (27,-6.0) (28,-6.8) (29,-7.1) (30,-6.6) (31,-6.8) (32,-6.5) (33,-7.3) (34,-7.2) (35,-5.0) (36,-5.0)};
+          \node[anchor=south] at (30.5,0) {Past winners};}
+        \node at (18,-17.2) {Months after the portfolios are formed};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      After three years:
+      \vspace{0.3cm}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item<2-> Losers: \key{$+$19.6\%}
+        \item<3-> Winners: \key{$-$5.0\%}
+        \item<4-> The gap: \key{24.6\%}
+      \end{itemize}
+      \vspace{0.4cm}
+      \uncover<5->{Look at months 1, 13 and 25. January, again.}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\muted{\small Redrawn from De Bondt \& Thaler (1985). US stocks, 1933--1980}\end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: CAR or BHAR?}
+  \vfill
+  \key{CAR} adds the abnormal returns. \key{BHAR} compounds, like a real investor.
+  \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}l@{\hspace{1cm}}r@{\hspace{1cm}}r@{\hspace{1cm}}r@{}}
+      \muted{Year} & \muted{Stock} & \muted{Market} & \muted{$AR$} \\
+      \arrayrulecolor{mgrey}\hline
+      1 & $+$50\% & 0\% & $+$50\% \\
+      2 & $-$40\% & 0\% & $-$40\% \\
+      3 & $+$10\% & 0\% & $+$10\%
+    \end{tabular}
+  \end{center}
+  \pause
+  \[ CAR \;=\; 50 - 40 + 10 \;=\; \key{+20\%} \]
+  \pause
+  \[ BHAR \;=\; (1.5 \times 0.6 \times 1.1) - 1 \;=\; \key{-1\%} \]
+  \vfill
+  \pause
+  \begin{center}
+    The more a stock moves, the more the two \key{disagree}. Losers move a lot.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The longer the window, the harder the test}
+  \vfill
+  Suppose your model of the normal return is wrong by just \key{0.3\% per month}:
+  \vspace{0.3cm}
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}r@{}}
+      \muted{Event window} & \muted{Error in the CAR} \\
+      \arrayrulecolor{mgrey}\hline
+      3 days    & 0.04\% \\
+      \pause
+      1 year    & 3.6\% \\
+      \pause
+      3 years   & \key{10.8\%}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Over three years, a ``reversal'' can just be the \key{wrong model}. Risk again?
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Why? Investors extrapolate}
+  \vfill
+  Six decades of surveys: what return do investors expect next year?
+  \vspace{0.4cm}
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{\hspace{0.9cm}}l@{}}
+      \muted{The market has just\ldots} & \muted{Investors expect\ldots} & \muted{What tends to follow} \\
+      \arrayrulecolor{mgrey}\hline
+      Gone up   & High returns & \uncover<2->{\key{Lower} returns} \\
+      Gone down & Low returns  & \uncover<2->{\key{Higher} returns}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    This is \key{representativeness}: a few good years look like a good company.\par
+    \vspace{0.2cm}
+    \muted{Greenwood \& Shleifer (2014)}
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Boring beats exciting}
+  \vfill
+  \key{Glamour}: high price, fast growth. \; \key{Value}: low price, slow growth.
+  \begin{center}
+    \begin{tikzpicture}[y=0.175cm]
+      \draw[mgrey] (0,0) -- (9,0);
+      \foreach \x/\v/\l in {2.2/7.6/Price-to-earnings,6.8/11/Market-to-book}{
+        \fill[mblue!70] (\x-1,0) rectangle (\x+1,\v); \node[above] at (\x,\v) {\v\%}; \node[below] at (\x,0) {\l};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Value minus glamour, return per year}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Investors expect growth to \key{last}. It fades sooner than they think.\par
+    \vspace{0.2cm}
+    \muted{Lakonishok, Shleifer \& Vishny (1994)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Own calculation, Kenneth French data library: 25 portfolios on size and prior (13-60) return,
+% value weighted, bottom minus top reversal quintile, 1931:01-2026:10
+\begin{frame}{Double sorts: is it just small stocks?}
+  \vfill
+  Losers have fallen, so they are often \key{small}. Is reversal a size effect?
+  \vspace{0.3cm}
+  \pause
+  \begin{enumerate}\setlength{\itemsep}{0.3em}
+    \item Sort stocks by \key{size}
+    \item \key{Within} each size group, compare past losers and winners
+  \end{enumerate}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}l@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{}}
+      & \muted{Small} & \muted{2} & \muted{3} & \muted{4} & \muted{Large} \\
+      \arrayrulecolor{mgrey}\hline
+      Losers minus winners & \key{0.59\%} & 0.28\% & 0.39\% & 0.32\% & 0.23\% \\
+      \muted{$t$-stat}     & \muted{3.8} & \muted{1.9} & \muted{2.7} & \muted{2.1} & \muted{1.6}
+    \end{tabular}\par
+    \vspace{0.15cm}
+    \muted{\small Per month, 1931--2026. Own calculation with Kenneth French's data}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Not \key{only} small stocks, but strongest there.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Another double sort: size and junk}
+  \vfill
+  Do small stocks beat large ones?
+  \begin{center}
+    \begin{tikzpicture}[y=0.33cm]
+      \draw[mgrey] (0,0) -- (9,0);
+      \fill[mgrey!45] (1.2,0) rectangle (3.2,1.7); \node[above] at (2.2,1.7) {1.7\%}; \node[below] at (2.2,0) {All stocks};
+      \uncover<2->{\fill[mblue!70] (5.8,0) rectangle (7.8,5.9); \node[above] at (6.8,5.9) {5.9\%}; \node[below] at (6.8,0) {Holding quality fixed};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Small minus large, return per year}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    Many small stocks are \key{junk}: exciting, unprofitable and overpriced.\par
+    \vspace{0.2cm}
+    \muted{Asness et al.\ (2018)}
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 2. REACTING TO NOTHING
+% ============================================================
+\newconcept{Reacting to Nothing}{What if there is no news?}
+
+% ------------------------------------------------------------
+\begin{frame}{Old news, again}
+  \vfill
+  Remember EntreMed? The whole stock market does it too.
+  \vspace{0.4cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item The \key{Leading Economic Index} combines ten numbers, once a month
+    \pause
+    \item All ten are \key{already public}. You can compute the index yourself
+    \pause
+    \item Prices still jump on the release, then \key{reverse}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Buying before the good releases, and selling before the bad ones: nearly \key{8\%} per year.\par
+    \vspace{0.2cm}
+    \muted{Gilbert et al.\ (2012)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Just add ``.com''}
+  \vfill
+  In 1998 and 1999, 95 companies added an internet word to their name.
+  \pause
+  \begin{center}
+    {\huge \key{$+$74\%}}\par
+    \vspace{0.2cm}
+    \muted{Average abnormal return over the ten days around the announcement}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}\setlength{\itemsep}{0.4em}
+    \pause
+    \item True even for firms with \key{no internet business}
+    \pause
+    \item The price did \key{not} fall back quickly: mispricing can last
+  \end{itemize}
+  \vfill
+  \begin{center}
+    \muted{Cooper, Dimitrov \& Rau (2001)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The wrong ticker}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l@{}}
+      \muted{The news}               & \muted{The right ticker} & \muted{What people also bought} \\
+      \arrayrulecolor{mgrey}\hline
+      Takeover bid, 1990s            & MCIC                     & \key{MCI}, a bond fund \\
+      \pause
+      Facebook becomes Meta, 2021    & FB                       & \key{Meta Materials}: $+$26\%
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    The news says \key{nothing} about these firms. Their prices should not move.\par
+    \vspace{0.2cm}
+    \muted{Rashes (2001)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Placebo tests}
+  \vfill
+  \begin{center}
+    {\large What should \key{not} move the price, if your story is right?}
+  \end{center}
+  \vspace{0.4cm}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \muted{Your claim}                          & \muted{A placebo} \\
+      \arrayrulecolor{mgrey}\hline
+      The name change moved the price             & \uncover<3->{Name changes with \key{no} internet word} \\
+      The ticker confused investors               & \uncover<4->{Other bond funds on the \key{same day}} \\
+      The news moved the price                    & \uncover<5->{The same stock on \key{random days}}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<6->{%
+  \begin{center}
+    If the placebo ``works'' too, your result is \key{not} what you think it is.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Fire sales}
+  \vfill
+  \begin{enumerate}\setlength{\itemsep}{0.5em}
+    \item Clients pull their money out of a mutual fund
+    \pause
+    \item The fund \key{must} sell, whatever it thinks of its stocks
+    \pause
+    \item If many funds must sell the \key{same} stock, the price falls
+  \end{enumerate}
+  \pause
+  \begin{center}
+    \begin{tikzpicture}[y=0.115cm]
+      \draw[mgrey] (0,0) -- (10,0);
+      \fill[mgrey!55] (1.5,0) rectangle (3.5,-10.1); \node[right] at (3.6,-5) {$-$10\%}; \node[above] at (2.5,0) {The quarter of the sale};
+      \uncover<5->{\fill[mblue!70] (6.5,0) rectangle (8.5,6.15); \node[right] at (8.6,3) {$+$6\%}; \node[below] at (7.5,0) {The next 12 months};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Average abnormal return}
+  \end{center}
+  \vfill
+  \begin{center}
+    \uncover<5->{A fall with no bad news, then a slow \key{recovery}. \; }\muted{Coval \& Stafford (2007)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Why a fire sale is a clean test}
+  \vfill
+  When a stock falls, is it bad news or pressure from sellers?
+  \vspace{0.4cm}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l@{}}
+      & \muted{Why does the fund sell?} & \muted{What happens next?} \\
+      \arrayrulecolor{mgrey}\hline
+      \key{Forced} sale  & Its clients want cash     & \uncover<3->{The price \key{recovers}} \\
+      \key{Chosen} sale  & It may know something bad & \uncover<3->{The price \key{stays} down}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<4->{%
+  \begin{center}
+    {\large Look for a trade with \key{no information} in it.}\par
+    \vspace{0.2cm}
+    The reversal then shows that the price had moved \key{too far}.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From my own research: the noise after the Fed}
+  \vfill
+  Right after a Fed announcement, trading in the stock market surges.\\
+  Are investors learning, or just pushing prices around?
+  \vspace{0.4cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item If it is learning, today's return should tell us about \key{future prices}
+    \pause
+    \item After Fed announcements, it tells us \key{unusually little}
+    \pause
+    \item Returns tend to \key{reverse}: part of the move is price pressure
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Real news, and still \key{too much} movement.\par
+    \vspace{0.2cm}
+    \muted{Boguth, Fisher, Gr\'egoire \& Martineau (working paper)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 3. FOLLOWING THE CROWD
+% ============================================================
+\newconcept{Following the Crowd}{What happens when everyone looks at the same stock?}
+
+% ------------------------------------------------------------
+\begin{frame}{Echo chambers}
+  \vfill
+  On social media, most people follow those who \key{agree} with them.
+  \vspace{0.2cm}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}r@{}}
+      \muted{If you follow\ldots}                              & \muted{Average return} \\
+      \arrayrulecolor{mgrey}\hline
+      \pause
+      A tip on StockTwits, over five days                      & $-$1.9\% \\
+      \pause
+      \ldots from someone who saw only one side                & \key{$-$2.3\%} \\
+      \pause
+      WallStreetBets at peak attention, until you sell         & \key{$-$8.5\%}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    When everyone is already excited, the good news is \key{in the price}, and more.\par
+    \vspace{0.2cm}
+    \muted{\small Cookson, Engelberg \& Mullins (2023); Warkulat \& Pelster (2024)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Influence, or just the same news?}
+  \vfill
+  Two friends buy the same stock. Did one \key{influence} the other?
+  \vspace{0.3cm}
+  \pause
+  \begin{center}
+    Or do they simply read the same newspaper and work in the same industry?
+  \end{center}
+  \vspace{0.3cm}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \muted{A clever test} & \muted{Why it works} \\
+      \arrayrulecolor{mgrey}\hline
+      Friends who live \key{far away} & Their local news is not your local news \\
+      \pause
+      Fund managers who \key{move} next door & Their portfolios look alike only \key{after} the move
+    \end{tabular}
+  \end{center}
+  \vfill
+  \begin{center}
+    \muted{\small Bailey et al.\ (2018); Pool, Stoffman \& Yonker (2015)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Figure 4, Panel A of Lopez Avila, Martineau & Mondria (November 2024 version)
+\begin{frame}{From my own research: social media before earnings}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth]{stocktwits_run_up.png}\par
+      \centering\muted{\small Stocks popular on StockTwits minus similar stocks}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item \key{Before} earnings: optimistic posts push the price up
+        \pause
+        \item The posts do \key{not} predict the earnings
+        \pause
+        \item On the \key{announcement}: the price falls back at once
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\muted{\small L\'opez Avila, Martineau \& Mondria (working paper)}\end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: too slow, too far, or just right?}
+  \vfill
+  Good news arrives on day 0. Which chart is which?
+  \begin{center}
+    \begin{tikzpicture}[x=0.062cm,y=0.18cm]
+      \foreach \i/\n in {0/A,1/B,2/C}{
+        \begin{scope}[xshift=\i*4.9cm]
+          \draw[mgrey] (-20,-1) -- (40,-1) (-20,-1) -- (-20,11);
+          \draw[mgrey,dashed] (0,-1) -- (0,11);
+          \node[above] at (10,11) {\n};
+          \node[below,mgrey] at (0,-1) {\small 0};
+        \end{scope}}
+      \draw[mblue,line width=1.3pt] (-20,0) -- (0,0) -- (0,9) -- (4,8.2) -- (10,6.6) -- (20,5) -- (30,4.3) -- (40,4);
+      \begin{scope}[xshift=4.9cm]\draw[mblue,line width=1.3pt] (-20,0) -- (0,0) -- (0,5) -- (40,5);\end{scope}
+      \begin{scope}[xshift=9.8cm]\draw[mblue,line width=1.3pt] (-20,0) -- (0,0) -- (0,3) -- (10,4.6) -- (20,6) -- (30,7.2) -- (40,8);\end{scope}
+      \uncover<2->{
+        \node[below] at (0.65cm,-0.75cm) {\key{Overreaction}};
+        \node[below] at (5.55cm,-0.75cm) {\key{Efficient}};
+        \node[below] at (10.45cm,-0.75cm) {\key{Underreaction}};}
+    \end{tikzpicture}\par
+    \muted{\small Cumulative abnormal return, stylized}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    The day 0 return alone \key{cannot} tell you. Look at what happens \key{after}.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Next lesson: risk or mispricing?}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \key{Underreaction} & Momentum and the earnings drift \\
+      \key{Overreaction}  & Long-term reversal and value
+    \end{tabular}
+  \end{center}
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    {\large Each one earns a high return. Is the market \key{wrong}, or is it \key{risk}?}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}

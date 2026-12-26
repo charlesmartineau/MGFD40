@@ -1,0 +1,625 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{mgfd40theme}
+
+% Title slide: lecture name in blue, then the subtitle in black
+\setbeamercolor{title}{fg=mblue}
+\setbeamercolor{subtitle}{fg=mblack}
+\title{Lecture 4: {\mdseries Underreaction}}
+\subtitle{Why Do Prices Move Too Slowly?}
+\author{Charles Martineau}
+\institute{MGFD40 \,\textbar\, UTSC \& Rotman}
+\date{}
+
+% Divider slide that opens a new concept: \newconcept{Title}{One line}
+\newcommand{\newconcept}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    {\huge #1\par}
+    \vspace{0.3cm}
+    {\color{mblue}\rule{2cm}{2pt}}\par
+    \vspace{0.4cm}
+    {\large #2\par}
+    \vfill
+  \end{frame}}
+
+\begin{document}
+
+% ============================================================
+% PART 0. OPENING
+% ============================================================
+\begin{frame}[plain]
+  \titlepage
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east] at ($(current page.south east)+(-0.8,0.6)$)
+      {\includegraphics[height=1.1cm]{uoft.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Roadmap}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+      \key{Momentum} & Do winners keep winning? \\
+      \key{Why so slow?} & What makes investors react late? \\
+      \key{Hidden news} & What if nobody reads it?
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 1. MOMENTUM
+% ============================================================
+\newconcept{Momentum}{Do winners keep winning?}
+
+% ------------------------------------------------------------
+\begin{frame}{From the drift to a strategy}
+  \vfill
+  {\large Lecture 3: after earnings news, prices keep drifting in the \key{same direction}.\par}
+  \vspace{0.6cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item News comes in many forms, and we cannot observe all of it
+    \pause
+    \item But we can observe \key{past returns}: good news pushed the winners up
+    \pause
+    \item If prices move too slowly, winners should \key{keep winning}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    In an efficient market, past returns should predict \key{nothing} beyond risk.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: buy or sell?}
+  \vfill
+  \begin{center}
+    {\large A stock is up \key{40\%} over the last six months.}\par
+    \vspace{0.3cm}
+    {\large Do you buy it, or sell it?}
+  \end{center}
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \key{``It must come down''} & The gambler's fallacy \\
+      \pause
+      \key{``It will keep going''} & Extrapolation, or slow news?
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Both can sound right. We need \key{data}, not a story.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Portfolio sorts}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}
+      \foreach \i/\c in {1/mgrey!35,2/mlight,3/mlight,4/mlight,5/mblue!70}
+        \fill[\c] ({(\i-1)*2.2},0) rectangle ({(\i-1)*2.2+2},1);
+      \foreach \i in {1,...,5} \node at ({(\i-1)*2.2+1},0.5) {Group \i};
+      \node[below] at (1,0) {\muted{Past losers}};
+      \node[below] at (9.8,0) {\muted{Past winners}};
+      \node[above] at (1,1) {Sell};
+      \node[above] at (9.8,1) {\key{Buy}};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.4cm}
+  \begin{enumerate}\setlength{\itemsep}{0.5em}
+    \pause
+    \item \key{Rank} all stocks each month on a signal, such as past returns
+    \pause
+    \item \key{Group} them into five (quintiles) or ten (deciles)
+    \pause
+    \item \key{Hold}: buy the top group, sell the bottom, and repeat next month
+  \end{enumerate}
+  \vfill
+  \pause
+  \begin{center}
+    The result is one \key{long-short} return per month.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Jegadeesh & Titman (2001), Table I, all stocks, 1965-1998
+\begin{frame}{Winners keep winning}
+  \vfill
+  Sort on the last six months, then hold for six months:
+  \begin{center}
+    \begin{tikzpicture}[y=1.35cm]
+      \draw[mgrey] (0,0) -- (11.4,0);
+      \foreach \i/\v/\c in {1/0.42/mgrey!60,2/0.90/mlight,3/1.05/mlight,4/1.11/mlight,5/1.13/mlight,6/1.17/mlight,7/1.19/mlight,8/1.28/mlight,9/1.39/mlight,10/1.65/mblue!75}{
+        \fill[\c] ({\i*1.1-0.7},0) rectangle ({\i*1.1+0.1},\v);
+        \node[above,font=\small] at ({\i*1.1-0.3},\v) {\v};
+      }
+      \node[below] at (0.8,0) {Losers};
+      \node[below] at (10.7,0) {\key{Winners}};
+      \node[mgrey,anchor=west,font=\small] at (0,2.05) {Return per month (\%)};
+    \end{tikzpicture}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Winners minus losers: \key{1.23\%} per month, $t = 6.46$\par
+    \vspace{0.15cm}
+    \muted{\small Jegadeesh \& Titman (1993, 2001). US stocks, 1965--1998}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: read the momentum table}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}l@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{}}
+      & \muted{Winners} & \muted{Losers} & \muted{Difference} & \muted{$t$-stat} & \muted{\% positive} \\
+      \arrayrulecolor{mgrey}\hline
+      All months    & 1.65 & 0.42 & 1.23    & 6.46    & 66 \\
+      February--December & 1.49 & 0.01 & 1.48 & 7.89 & 69 \\
+      January       & 3.40 & 4.95 & $-$1.55 & $-$1.87 & 29
+    \end{tabular}\par
+    \vspace{0.1cm}
+    \muted{\small Return per month (\%), 1965--1998. Jegadeesh \& Titman (2001)}
+  \end{center}
+  \begin{enumerate}\setlength{\itemsep}{0.2em}
+    \item Where does the profit come from?
+    \item What is special about January?
+  \end{enumerate}
+  \vfill
+  \pause
+  \begin{center}
+    Losers earn almost \key{nothing}, except in \key{January}, when they bounce back.\\
+    \pause
+    One reason: investors sell losers in December to save \key{taxes}.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Own calculation, Kenneth French data library, 25 portfolios on size and prior (2-12) return,
+% value weighted, 1963:01-2026:10 and 2000:01-2026:10. Top minus bottom momentum quintile
+\begin{frame}{Small choices that change the answer}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \key{Weights}     & Equal weights favor small stocks. Value weights favor large ones \\
+      \pause
+      \key{Breakpoints} & Cutoffs from NYSE stocks, or from all stocks? \\
+      \pause
+      \key{Microcaps}   & About 60\% of stocks, but only 3\% of market value \\
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}l@{\hspace{1cm}}c@{\hspace{1cm}}c@{}}
+      \muted{Momentum, per month} & \muted{1963--2026}        & \muted{2000--2026} \\
+      \arrayrulecolor{mgrey}\hline
+      Smallest stocks & 1.11\% \; $(t=6.5)$       & 0.38\% \; $(t=1.2)$ \\
+      Largest stocks  & 0.54\% \; $(t=2.4)$       & 0.22\% \; $(t=0.6)$
+    \end{tabular}\par
+    \vspace{0.15cm}
+    \muted{\small Fama \& French (2008); own calculation with Kenneth French's data}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Momentum is everywhere}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+      \key{Other markets} & Stocks in the UK and Europe, but weak in Japan \\
+      \pause
+      \key{Other assets}  & Bonds, currencies and commodities \\
+      \pause
+      \key{Other times}   & US stocks, back to 1801
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    A pattern found in so many places is \key{hard to blame on luck}.\par
+    \vspace{0.2cm}
+    \muted{Asness, Moskowitz \& Pedersen (2013); Geczy \& Samonov (2016)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Kenneth French data library, 10 portfolios on prior (2-12) return, value weighted,
+% end of February 2009 = 100
+\begin{frame}{When momentum crashes: 2009}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{tikzpicture}[x=0.62cm,y=0.0115cm,font=\small]
+        \draw[mgrey] (0,50) -- (0,400) (0,50) -- (10.3,50);
+        \foreach \y in {100,200,300,400} \draw[mgrey] (0,\y) -- (-0.12,\y) node[left] {\y};
+        \foreach \x/\l in {0/Feb,3/May,6/Aug,10/Dec} \draw[mgrey] (\x,50) -- (\x,42) node[below] {\l};
+        \draw[mblack,line width=1.2pt] plot coordinates {(0,100) (1,144) (2,210) (3,258) (4,243) (5,273) (6,342) (7,372) (8,322) (9,338) (10,342)};
+        \draw[mblue,line width=1.2pt] plot coordinates {(0,100) (1,105) (2,105) (3,107) (4,110) (5,117) (6,117) (7,122) (8,118) (9,125) (10,132)};
+        \node[anchor=south east] at (5.6,345) {Past losers};
+        \node[mblue,anchor=north] at (7.6,108) {Past winners};
+        \node[mgrey,anchor=south west] at (-0.2,405) {\$100 invested in February 2009};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      March to May 2009:
+      \vspace{0.2cm}
+
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}l@{\hspace{0.5cm}}r@{}}
+        Losers  & $+$159\% \\
+        Winners & \key{$+$7\%}
+      \end{tabular}
+      \vspace{0.4cm}
+      \pause
+      \begin{itemize}\setlength{\itemsep}{0.6em}
+        \item It crashes when the market \key{rebounds} after a deep fall
+        \pause
+        \item You are \key{short} the losers, and they rise the most
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\muted{\small Daniel \& Moskowitz (2016). Data: Kenneth French}\end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 2. WHY SO SLOW?
+% ============================================================
+\newconcept{Why So Slow?}{Why don't prices adjust right away?}
+
+% ------------------------------------------------------------
+\begin{frame}{Three reasons from Lecture 2}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \key{Limited attention}  & Investors do not see the news \\
+      \pause
+      \key{Anchoring}          & They see it, but adjust too little \\
+      \pause
+      \key{Disposition effect} & They sell winners too early and hold losers too long
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    All three predict the \key{same} drift. How do we tell them apart?
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Testing a mechanism}
+  \vfill
+  \begin{center}
+    {\large If M causes it, it should be \key{stronger where M is stronger}.}
+  \end{center}
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \muted{If the cause is\ldots} & \muted{Prices should be slower\ldots} \\
+      \arrayrulecolor{mgrey}\hline
+      Limited attention  & \uncover<3->{When investors are \key{distracted}} \\
+      Anchoring          & \uncover<4->{When the price is near its \key{52-week high}} \\
+      Disposition effect & \uncover<5->{When holders sit on large \key{gains or losses}}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<6->{%
+  \begin{center}
+    The next slides test the first one: \key{limited attention}.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Bad news travels slowly}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}[y=1.0cm]
+      \draw[mgrey] (0,0) -- (12.4,0);
+      \foreach \x/\v/\l/\c in {1.2/1.4/Small/mblue!70,3.6/0/Largest 10\%/mblue!70}{
+        \fill[\c] (\x-0.7,0) rectangle (\x+0.7,\v); \node[below] at (\x,0) {\l};}
+      \node[above] at (1.2,1.4) {1.4\%};
+      \node[above] at (3.6,0) {About 0};
+      \node at (2.4,2.2) {\muted{By firm size}};
+      \uncover<2->{
+        \foreach \x/\v/\l in {8.6/1.1/Few analysts,11/0.7/Many analysts}{
+          \fill[mblue!70] (\x-0.7,0) rectangle (\x+0.7,\v); \node[above] at (\x,\v) {\v\%}; \node[below] at (\x,0) {\l};}
+        \node at (9.8,2.2) {\muted{By analyst coverage, same size}};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Momentum return per month}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    Momentum is strongest where \key{fewer people} are watching.\\
+    Coverage matters most for past \key{losers}: no one rushes to report bad news.\par
+    \vspace{0.2cm}
+    \muted{Hong, Lim \& Stein (2000)}
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Friday news}
+  \vfill
+  Do investors read earnings news on a Friday afternoon?
+  \begin{center}
+    \begin{tikzpicture}[y=0.0088cm]
+      \draw[mgrey] (0,0) -- (12.4,0);
+      \foreach \x/\v/\c/\l in {1.2/100/mgrey!45/Other days,3.6/85/mblue!75/Friday}{
+        \fill[\c] (\x-0.7,0) rectangle (\x+0.7,\v); \node[above] at (\x,\v) {\v}; \node[below] at (\x,0) {\l};}
+      \node at (2.4,236) {Reaction on the day};
+      \uncover<2->{
+        \foreach \x/\v/\c/\l in {8.6/100/mgrey!45/Other days,11/170/mblue!75/Friday}{
+          \fill[\c] (\x-0.7,0) rectangle (\x+0.7,\v); \node[above] at (\x,\v) {\v}; \node[below] at (\x,0) {\l};}
+        \node at (9.8,236) {Drift afterwards};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Other days $=$ 100}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    A \key{smaller} reaction today, and a \key{larger} drift later: the news was missed.\par
+    \vspace{0.2cm}
+    \muted{DellaVigna \& Pollet (2009)}
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Busy days}
+  \vfill
+  Some days, hundreds of firms announce earnings at once.
+  \begin{center}
+    \begin{tikzpicture}[y=0.26cm]
+      \draw[mgrey] (0,0) -- (8,0);
+      \foreach \x/\v/\c/\l in {2/2.7/mgrey!45/Quiet days,6/7.2/mblue!75/Busy days}{
+        \fill[\c] (\x-1,0) rectangle (\x+1,\v); \node[above] at (\x,\v) {\v\%}; \node[below] at (\x,0) {\l};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Buy good news, sell bad news: return per year}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    The more news there is, the \key{less} attention each firm gets.\par
+    \vspace{0.2cm}
+    \muted{Hirshleifer, Lim \& Teoh (2009)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Reading an interaction term}
+  \vfill
+  Is the reaction to earnings news weaker on Fridays?
+  \[ CAR_i \;=\; a + b\,Surprise_i + c\,Friday_i + \key{d}\,(Surprise_i \times Friday_i) + e_i \]
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}l@{\hspace{0.8cm}}r@{}}
+        & \muted{Estimate} \\
+        \arrayrulecolor{mgrey}\hline
+        Surprise                & 1.00 \\
+        Friday                  & 0.02 \\
+        Surprise $\times$ Friday & \key{$-$0.15}
+      \end{tabular}\par
+      \vspace{0.15cm}
+      \muted{\small Stylized numbers}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      A one-unit surprise moves the price by:
+      \vspace{0.2cm}
+      \begin{itemize}\setlength{\itemsep}{0.6em}
+        \pause
+        \item Other days: \; $b =$ 1.00
+        \pause
+        \item Fridays: \; $b + d = 1.00 - 0.15 =$ \key{0.85}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  \pause
+  \begin{center}
+    \key{$d$} is the test of the mechanism: does attention change the reaction?
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Customers and suppliers}
+  \vfill
+  Coastcast makes golf-club heads. \key{Half} of its sales go to Callaway.
+  \vspace{0.1cm}
+  \begin{itemize}\setlength{\itemsep}{0.5em}
+    \pause
+    \item Callaway warns about profits: its stock falls 30\% in two days
+    \pause
+    \item Coastcast: \key{no reaction}. It falls two months later
+  \end{itemize}
+  \vspace{0.1cm}
+  \pause
+  On average, when news hits a customer, the supplier's price moves:
+  \begin{center}
+    \begin{tikzpicture}
+      \fill[mblue!70] (0,0) rectangle (6.6,0.8); \fill[mlight] (6.6,0) rectangle (11,0.8);
+      \node[white] at (3.3,0.4) {60\% right away}; \node at (8.8,0.4) {40\% over six months};
+    \end{tikzpicture}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    The link is public, but it takes attention to see it. \; \muted{Cohen \& Frazzini (2008)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From my own research: attention to the Fed}
+  \vfill
+  From 2011 to 2018, the Fed chair held a press conference after only \key{some} meetings.
+  \vspace{0.2cm}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{\hspace{0.9cm}}l@{}}
+      & \muted{With press conference} & \muted{Without} \\
+      \arrayrulecolor{mgrey}\hline
+      Investor attention          & \key{High} & Low \\
+      \pause
+      Expected decisions          & Important  & Minor \\
+      \pause
+      News in the announcement    & More       & Less \\
+      \pause
+      Market risk premium         & \key{Larger} & Smaller
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    The press conference tells investors \key{when to pay attention}.\par
+    \vspace{0.2cm}
+    \muted{Boguth, Gr\'egoire \& Martineau (2019)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 3. HIDDEN NEWS
+% ============================================================
+\newconcept{Hidden News}{What if nobody reads it?}
+
+% ------------------------------------------------------------
+\begin{frame}{Lazy prices}
+  \vfill
+  Firms mostly copy last year's annual report. What if the text \key{changes}?
+  \vspace{0.1cm}
+  \begin{itemize}\setlength{\itemsep}{0.3em}
+    \pause
+    \item 86\% of the changes are \key{bad news}, but prices \key{do not react}
+    \pause
+    \item Firms that change nothing beat the changers by \key{7\%} per year
+  \end{itemize}
+  \pause
+  \begin{center}\small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}l@{\hspace{0.5cm}}l@{}}
+      \muted{Baxter, 2008 report} & ``additional charges'' \\
+      \muted{Baxter, 2009 report} & ``\key{substantial} additional charges, including \key{significant asset impairments}''
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    No reaction. After a news story two months later: \key{more than $-$20\%}.\par
+    \vspace{0.1cm}
+    \muted{Cohen, Malloy \& Nguyen (2020)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{From text to a portfolio}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}[b/.style={fill=mlight,minimum width=3.3cm,minimum height=1.2cm,align=center}]
+      \node[b] (a) at (0,0) {Text};
+      \node[b] (c) at (4.6,0) {A number};
+      \node[b,fill=mblue!70,text=white] (d) at (9.2,0) {A portfolio};
+      \draw[->,mgrey,line width=1pt] (a) -- (c); \draw[->,mgrey,line width=1pt] (c) -- (d);
+      \node[below=3pt] at (a.south) {\muted{\small Two annual reports}};
+      \node[below=3pt] at (c.south) {\muted{\small How similar are they?}};
+      \node[below=3pt] at (d.south) {\muted{\small Sort, then long minus short}};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.4cm}
+  \pause
+  The \key{look-ahead} trap: use only what investors knew \key{on that day}.
+  \vspace{0.3cm}
+  \begin{itemize}\setlength{\itemsep}{0.6em}
+    \pause
+    \item Trade after the \key{filing date}, not at the end of the fiscal year
+    \pause
+    \item A language model trained in 2025 already \key{knows} what happened in 2015
+  \end{itemize}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Tao, Wu, Martineau, Gregoire & Veneris (2026), Figure 6, top surprise quintile
+\begin{frame}{From my own research: passive language}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      ``We missed the target'' \; or\\ ``The target \key{was missed}''?
+      \vspace{0.3cm}
+
+      \begin{tikzpicture}[y=0.52cm,font=\small]
+        \draw[mgrey] (0,0) -- (6.4,0);
+        \foreach \i/\v/\c in {1/4.38/mlight,2/4.25/mlight,3/3.89/mlight,4/3.56/mlight,5/2.74/mblue!70}{
+          \fill[\c] ({\i*1.25-1.1},0) rectangle ({\i*1.25-0.1},\v); \node[above] at ({\i*1.25-0.6},\v) {\v\%};}
+        \node[below] at (0.65,0) {Active}; \node[below] at (5.65,0) {\key{Passive}};
+        \node[mgrey,anchor=west] at (0,5.8) {Return on the day, best earnings news};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.9em}
+        \pause
+        \item \key{Good news}: passive answers cut the return on the day. The gap \key{reverses} within a quarter
+        \pause
+        \item \key{Bad news}: no extra reaction on the day, but \key{lower returns later}
+      \end{itemize}
+      \vspace{0.4cm}
+      \pause
+      One signal, two mistakes: too much weight with good news, too little with bad news.
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\muted{\small Tao, Wu, Martineau, Gr\'egoire \& Veneris (2026). 105,642 US earnings calls, 2008--2024}\end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Next lesson: overreaction}
+  \vfill
+  \begin{center}
+    {\large Today: prices move \key{too slowly} when nobody is paying attention.}
+  \end{center}
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    {\large What happens when \key{everybody} is paying attention?}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}
