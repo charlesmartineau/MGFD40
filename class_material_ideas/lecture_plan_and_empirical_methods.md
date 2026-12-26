@@ -1,6 +1,6 @@
 # MGFD40: Proposed Lectures 2–6 and the Empirical Toolkit
 
-The proposal follows the structure in `lecture_introduction.tex`: one foundations block, then the three big themes (Overreaction, Underreaction, Mispricing). It reuses content from the current lectures 1–5 and maps each lecture onto sections of *The Madness of Markets* (see `Madness_of_Markets_research_papers.md`). Where it fits, each lecture also uses one of my own papers as a worked example (see *Using My Own Research in the Lectures*).
+The proposal follows the structure in `lecture_introduction.tex`: one foundations block, then the three big themes (Underreaction, Overreaction, Mispricing). Lecture 3, on market efficiency, comes before the themes. It reuses content from the current lectures 1–5 and maps each lecture onto sections of *The Madness of Markets* (see `Madness_of_Markets_research_papers.md`). Where it fits, each lecture also uses one of my own papers as a worked example (see *Using My Own Research in the Lectures*).
 
 The guiding idea: **every lecture teaches one behavioural phenomenon and one empirical method**, and the method is taught through a paper from the book. By the midterm, students should be able to read a finance paper's tables and design a basic test themselves.
 
@@ -13,10 +13,11 @@ Lecture 1 is the introduction, which is already done.
 | Lecture | Theme | Book chapters | Core method taught | Own research (see section below) |
 |---|---|---|---|---|
 | 2 | Foundations: how investors decide | Ch 2, 9, 10 | Reading a regression table; exogenous shocks as "clean tests"; spurious correlation | Polymarket winners and losers; Globe and Mail op-ed |
-| 3 | Market efficiency: is it risk or is it mispricing? | Ch 1 (limits to arbitrage), Ch 3 (Carhart, Berk–Green), Ch 6 (carbon) | Event studies; portfolio sorts; factor alphas; risk-vs-mispricing tests | Hacked earnings news; RIP PEAD; macro attention premia; conditional CAPM; Non-Standard Errors |
-| 4 | Overreaction | Ch 1, 3, 4 | Long-horizon returns; double sorts; using exogenous price pressure; identification (homophily) | Noisy FOMC returns; social media and price revelation |
-| 5 | Underreaction | Ch 5, 6, 7 | Testing the mechanism through cross-sectional heterogeneity; Fama–MacBeth; text and alternative data | FOMC press conferences; earnings-news transmission; passiveness in calls; press-release structure; LLM news |
-| 6 | Mispricing ("misreaction") and limits to arbitrage | Ch 8, 9 | Law-of-one-price tests; horse-race regressions; bunching/threshold tests; backtest hygiene | Prediction-market price discovery; Non-Standard Errors (again); MeatPy |
+| 3 | Market efficiency | Ch 1 (limits to arbitrage) | Event studies | Hacked earnings news; RIP PEAD |
+| 4 | Underreaction | Ch 5, 6, 7 | Portfolio sorts; testing the mechanism through cross-sectional heterogeneity; Fama–MacBeth; text and alternative data | FOMC press conferences; earnings-news transmission; passiveness in calls; press-release structure; LLM news |
+| 5 | Overreaction | Ch 1, 3, 4 | Long-horizon returns; double sorts; using exogenous price pressure; identification (homophily) | Noisy FOMC returns; social media and price revelation |
+| 6A | Is it risk, mispricing or luck? | Ch 3 (Carhart, Berk–Green), Ch 6 (carbon) | Factor alphas; risk-vs-mispricing tests; multiple testing | Macro attention premia; conditional CAPM; Non-Standard Errors |
+| 6B | Mispricing ("misreaction") and limits to arbitrage | Ch 8, 9 | Law-of-one-price tests; horse-race regressions; bunching/threshold tests; backtest hygiene | Prediction-market price discovery; Non-Standard Errors (again); MeatPy |
 
 *(If the midterm comes after Lecture 6, everything below is examinable.)*
 
@@ -50,16 +51,15 @@ Lecture 1 is the introduction, which is already done.
 
 ---
 
-## Lecture 3: Market Efficiency: Is It Risk or Is It Mispricing?
+## Lecture 3: Market Efficiency
 
-*(Merges current Lectures 4 and 5. This is the methods core of the course.)*
+*(From the current Lecture 4. Slides drafted in `Lecture_notes/lecture_market_efficiency/`.)*
 
 ### What to cover
 
-- EMH (weak, semi-strong, strong), the joint-hypothesis problem, and the three pillars (rational investors, uncorrelated errors, unlimited arbitrage).
+- EMH (weak, semi-strong, strong) and the three pillars (rational investors, uncorrelated errors, unlimited arbitrage).
 - Limits to arbitrage: Shleifer & Vishny (1997), Tiger vs. Soros (Brunnermeier & Nagel 2004).
-- Anomaly survival after publication: McLean & Pontiff (2016), Jacobs & Müller (2020).
-- Fund performance as a test of efficiency: Carhart (1997), Berk & Green (2004).
+- How prices react to news: fast (stock splits), too slowly (PEAD), and to old news (EntreMed). The drift leads into Lecture 4.
 
 ### Methods to teach
 
@@ -70,25 +70,41 @@ Lecture 1 is the introduction, which is already done.
    - Watch for pitfalls: event clustering and confounding events.
 
    Vehicles: Huberman & Regev (EntreMed, stale news) and Bernard & Thomas (PEAD plot).
-2. **Portfolio sorts.** Quintiles/deciles, long-short returns, equal- vs. value-weighting, NYSE breakpoints, and why microcaps can drive results.
-3. **Factor regressions and alpha.** CAPM → FF3 → Carhart → FF5. Cover what the loadings say about a strategy (e.g., a value strategy loads on HML) and how alpha shrinks as factors are added.
-4. **Risk vs. mispricing: the test toolkit.** This is the most important block of the course. Teach it as a checklist of tests, each tied to a paper:
-
-   | Test | Logic | Paper from the book |
-   |---|---|---|
-   | **Earnings-announcement returns** | If returns are risk compensation, they shouldn't bunch on the 4 days when news arrives. If they're mispricing, a large share comes from positive surprises. | Edmans (2011): 40% of the Best Companies' alpha comes on announcement days. Atilgan, Demirtas, Edmans & Gunaydin: carbon premium. Bernard & Thomas (1990). |
-   | **Analyst forecast errors** | Mispricing implies predictable errors in forecasts. | Edmans (2011); La Porta-style tests; Hartzmark & Solomon (2019, dividends) |
-   | **Bad-state performance** | Risky strategies should do badly in recessions and crashes. | Lakonishok, Shleifer & Vishny (1994): value didn't underperform in bad states |
-   | **Reversal** | Mispricing driven by non-fundamental demand should reverse; information shouldn't. | Edmans et al. (2022, music); Cookson et al. (attention spikes reverse the next day); Coval & Stafford (2007) |
-   | **Mechanism heterogeneity** | The effect should be stronger where the bias or limits to arbitrage are stronger. | Hong, Lim & Stein (2000); Chopra et al. (1992); McLean (2010) |
-   | **Exogenous mood shocks** | The shock has no cash-flow content, so there's no risk story. | Football, sunshine, SAD |
-   | **Post-publication decay** | Risk premia shouldn't disappear when published; mispricing should shrink. | McLean & Pontiff (2016) |
-
-5. **Multiple testing.** At 5%, 100 useless signals give about 5 "discoveries". Cover the Harvey, Liu & Zhu t > 3 hurdle and the factor zoo (already in L5).
 
 ---
 
-## Lecture 4: Overreaction
+## Lecture 4: Underreaction
+
+### What to cover
+
+- Momentum: Jegadeesh & Titman (1993, 2001), industry momentum, time-series momentum, crashes (Daniel & Moskowitz 2016), crowding (Lou & Polk "comomentum").
+- PEAD: Bernard & Thomas; attention via busy days (Hirshleifer, Lim & Teoh 2009) and Fridays (DellaVigna & Pollet 2009).
+- Economic links (Cohen & Frazzini 2008), contrast effects (Hartzmark & Shue 2018), lazy prices (Cohen, Malloy & Nguyen 2020), no news is news (Giglio & Shue 2014).
+- Intangibles: employee satisfaction (Edmans 2011), customer satisfaction, brands, R&D efficiency (Cohen, Diether & Malloy; Hirshleifer, Hsu & Li).
+- CEO signals: casting calls, opportunistic insider trades (Cohen, Malloy & Pomorski 2012), jets, mansions, narcissism.
+
+### Methods to teach
+
+**Start with portfolio sorts**, because momentum is the first long-short strategy students see. Quintiles/deciles, long-short returns, equal- vs. value-weighting, NYSE breakpoints, and why microcaps can drive results. *(The slides are now in `Lecture_notes/lecture_risk_or_mispricing/`.)*
+
+1. **Testing the mechanism through cross-sectional heterogeneity** (Edmans's "Level 2 thinking"). This is the single most transferable research skill. The template: *"If the anomaly comes from mechanism M, it should be stronger where M is stronger."* Implement it as a split-sample test or an **interaction term** (`signal × low_attention`). Examples:
+   - inattention → Friday announcements, busy days, small firms, low analyst coverage;
+   - slow diffusion → no common fund owner (Cohen & Frazzini);
+   - bad news travels slowly → stronger among losers (Hong, Lim & Stein).
+2. **Fama–MacBeth cross-sectional regressions.** These are the alternative to portfolio sorts when you want to control for many characteristics at once. Each month, regress returns on characteristics, then average the coefficients over time and compute a t-stat on the averages. Explain when to use sorts and when to use FM.
+3. **Constructing a surprise measure.** SUE (standardized unexpected earnings), meaning actual minus consensus scaled by price or a standard deviation. Students should see that the definition of "news" is a research choice.
+4. **Text and alternative data as signals.**
+   - Lazy prices: cosine similarity between this year's 10-K and last year's.
+   - Glassdoor and NLP culture scores (Sparkline).
+   - Satellite car counts (Kang et al.).
+   - LLM headline classification (Lopez-Lira & Tang).
+
+   Teach the pipeline: raw text → a number per firm-period → sort or regress. Also teach the look-ahead traps, such as filing dates vs. fiscal year ends.
+5. **Strategy evaluation beyond alpha.** Sharpe ratio, drawdowns, crash risk, and conditional/volatility-managed strategies (Daniel & Moskowitz raise the Sharpe ratio from 0.7 to 1.2). Teach turnover and transaction costs as the "is it implementable?" question.
+
+---
+
+## Lecture 5: Overreaction
 
 ### What to cover
 
@@ -113,36 +129,40 @@ Lecture 1 is the introduction, which is already done.
 
 ---
 
-## Lecture 5: Underreaction
+## Lecture 6: Risk or Mispricing?
+
+*(Two parts. 6A asks how to tell risk, mispricing and luck apart, now that students have seen the anomalies. 6B looks at mispricing that arbitrage does not remove.)*
+
+## Part 6A: Is It Risk, Mispricing or Luck?
+
+*(From the current Lecture 5. Slides drafted in `Lecture_notes/lecture_risk_or_mispricing/`.)*
 
 ### What to cover
 
-- Momentum: Jegadeesh & Titman (1993, 2001), industry momentum, time-series momentum, crashes (Daniel & Moskowitz 2016), crowding (Lou & Polk "comomentum").
-- PEAD: Bernard & Thomas; attention via busy days (Hirshleifer, Lim & Teoh 2009) and Fridays (DellaVigna & Pollet 2009).
-- Economic links (Cohen & Frazzini 2008), contrast effects (Hartzmark & Shue 2018), lazy prices (Cohen, Malloy & Nguyen 2020), no news is news (Giglio & Shue 2014).
-- Intangibles: employee satisfaction (Edmans 2011), customer satisfaction, brands, R&D efficiency (Cohen, Diether & Malloy; Hirshleifer, Hsu & Li).
-- CEO signals: casting calls, opportunistic insider trades (Cohen, Malloy & Pomorski 2012), jets, mansions, narcissism.
+- The joint-hypothesis problem.
+- Anomaly survival after publication: McLean & Pontiff (2016), Jacobs & Müller (2020).
+- Fund performance as a test of efficiency: Carhart (1997), Berk & Green (2004).
 
 ### Methods to teach
 
-1. **Testing the mechanism through cross-sectional heterogeneity** (Edmans's "Level 2 thinking"). This is the single most transferable research skill. The template: *"If the anomaly comes from mechanism M, it should be stronger where M is stronger."* Implement it as a split-sample test or an **interaction term** (`signal × low_attention`). Examples:
-   - inattention → Friday announcements, busy days, small firms, low analyst coverage;
-   - slow diffusion → no common fund owner (Cohen & Frazzini);
-   - bad news travels slowly → stronger among losers (Hong, Lim & Stein).
-2. **Fama–MacBeth cross-sectional regressions.** These are the alternative to portfolio sorts when you want to control for many characteristics at once. Each month, regress returns on characteristics, then average the coefficients over time and compute a t-stat on the averages. Explain when to use sorts and when to use FM.
-3. **Constructing a surprise measure.** SUE (standardized unexpected earnings), meaning actual minus consensus scaled by price or a standard deviation. Students should see that the definition of "news" is a research choice.
-4. **Text and alternative data as signals.**
-   - Lazy prices: cosine similarity between this year's 10-K and last year's.
-   - Glassdoor and NLP culture scores (Sparkline).
-   - Satellite car counts (Kang et al.).
-   - LLM headline classification (Lopez-Lira & Tang).
+1. **Factor regressions and alpha.** CAPM → FF3 → Carhart → FF5. Cover what the loadings say about a strategy (e.g., a value strategy loads on HML) and how alpha shrinks as factors are added.
+2. **Risk vs. mispricing: the test toolkit.** This is the most important block of the course. Teach it as a checklist of tests, each tied to a paper:
 
-   Teach the pipeline: raw text → a number per firm-period → sort or regress. Also teach the look-ahead traps, such as filing dates vs. fiscal year ends.
-5. **Strategy evaluation beyond alpha.** Sharpe ratio, drawdowns, crash risk, and conditional/volatility-managed strategies (Daniel & Moskowitz raise the Sharpe ratio from 0.7 to 1.2). Teach turnover and transaction costs as the "is it implementable?" question.
+   | Test | Logic | Paper from the book |
+   |---|---|---|
+   | **Earnings-announcement returns** | If returns are risk compensation, they shouldn't bunch on the 4 days when news arrives. If they're mispricing, a large share comes from positive surprises. | Edmans (2011): 40% of the Best Companies' alpha comes on announcement days. Atilgan, Demirtas, Edmans & Gunaydin: carbon premium. Bernard & Thomas (1990). |
+   | **Analyst forecast errors** | Mispricing implies predictable errors in forecasts. | Edmans (2011); La Porta-style tests; Hartzmark & Solomon (2019, dividends) |
+   | **Bad-state performance** | Risky strategies should do badly in recessions and crashes. | Lakonishok, Shleifer & Vishny (1994): value didn't underperform in bad states |
+   | **Reversal** | Mispricing driven by non-fundamental demand should reverse; information shouldn't. | Edmans et al. (2022, music); Cookson et al. (attention spikes reverse the next day); Coval & Stafford (2007) |
+   | **Mechanism heterogeneity** | The effect should be stronger where the bias or limits to arbitrage are stronger. | Hong, Lim & Stein (2000); Chopra et al. (1992); McLean (2010) |
+   | **Exogenous mood shocks** | The shock has no cash-flow content, so there's no risk story. | Football, sunshine, SAD |
+   | **Post-publication decay** | Risk premia shouldn't disappear when published; mispricing should shrink. | McLean & Pontiff (2016) |
+
+3. **Multiple testing.** At 5%, 100 useless signals give about 5 "discoveries". Cover the Harvey, Liu & Zhu t > 3 hurdle and the factor zoo (already in the old `lecture05`).
 
 ---
 
-## Lecture 6: Mispricing ("Misreaction") and Limits to Arbitrage
+## Part 6B: Mispricing ("Misreaction") and Limits to Arbitrage
 
 ### What to cover
 
@@ -188,26 +208,14 @@ Rule of thumb: **one "from my own research" slide or mini case per lecture, at m
 | Akey, Grégoire, Harvie & Martineau, *Who Wins and Who Loses in Prediction Markets? Evidence from Polymarket* (WP)† | Overconfidence and retail trading (Barber & Odean); probability weighting / longshot preference in prospect theory | A modern Barber & Odean: whose trades make money and whose lose. Prediction markets show students their own generation's version of "trading is hazardous to your wealth". Pair it with the public **user-level dataset on Hugging Face** (`vgregoire/polymarket-users`) for an in-class demo of building a behavioural measure from trading records (method 4). |
 | Martineau & Zoican, *Put plainly, prediction markets are not for you* (Globe and Mail, 2026) | Closing slide for the overconfidence block | Short and readable. Assign it as pre-reading or a discussion prompt: "Is a prediction market a market or a casino?" It also shows how research becomes public commentary. |
 
-### Lecture 3: Market efficiency: is it risk or is it mispricing?
-
-This is where your papers fit most naturally, because most of them are about information and prices.
+### Lecture 3: Market efficiency
 
 | Paper | Where it fits | How to use it |
 |---|---|---|
 | Akey, Grégoire & Martineau (2022, JFE), *Price Revelation from Insider Trading: Evidence from Hacked Earnings News* | Strong-form efficiency; **event studies** (method 1) | Already in the slides. Recast it as the flagship event-study example: treated firms (hacked press releases) vs. control firms (non-hacked), buy-and-hold returns by surprise quintile *before* the public release. It teaches (i) why you need a control group, (ii) that the "event" date is a research choice, and (iii) how a rare natural experiment gets around the problem that private information is usually unobservable. |
-| Martineau (2022, CFR), *Rest in Peace Post-Earnings Announcement Drift* | **Post-publication decay** row of the risk-vs-mispricing checklist; anomaly survival (McLean & Pontiff) | Use the PEAD-over-time figure right after Bernard & Thomas: the anomaly that defines semi-strong inefficiency has faded. Discussion question: is that arbitrage, better technology, or a change in who trades? *(Also move a short recap into L5, where PEAD is taught.)* |
-| Fisher, Martineau & Sheng (2022, RFS), *Macroeconomic Attention and Announcement Risk Premia* | The **earnings-announcement-returns** row of the checklist, as a **counterpoint** | Here is a useful subtlety for good students. Edmans reads alpha concentrated on announcement days as *mispricing*. But your paper shows that macro-announcement-day premia are *larger when attention is high before the release*, which fits a *risk-premium* story. Lesson: "returns bunch on announcement days" is evidence, not proof. You must ask *what kind* of news and *whose* risk. The MAI data are public (GitHub `charlesmartineau/mai_rfs`), so students can plot the attention indices. |
-| Hasler & Martineau (2022, MS), *Explaining the Failure of the Unconditional CAPM with the Conditional CAPM*; Hasler & Martineau (2024, RAPS), *Equity Return Predictability with the ICAPM* | **Factor regressions and alpha** (method 3), right after showing the flat security market line | A rehabilitation of beta: the beta–return relation is strongly positive in states with high expected market returns (overnight, on macro announcement days, in low inflation). Timing strategies built on this roughly double buy-and-hold Sharpe ratios. The teaching point is that a "failed" model can be a *mis-specified test* (unconditional vs. conditional), which is the joint-hypothesis problem in practice. Keep this to one or two slides, since the course is behavioural. |
-| Menkveld et al. (2024, JF), *Non-Standard Errors* (you and Grégoire as one of the teams) | **Multiple testing** (method 5) and the factor zoo | 164 teams got the same data and the same hypotheses, and their estimates disagreed widely. Pair it with Harvey–Liu–Zhu: t > 3 deals with *many tests*, while non-standard errors deal with *many researchers' choices*. Your insider story (your team was among the five best-rated papers) makes it memorable. Reprise it in L6 backtest hygiene. |
+| Martineau (2022, CFR), *Rest in Peace Post-Earnings Announcement Drift* | PEAD over time; again in 6A as the **post-publication decay** row of the checklist | Use the PEAD-over-time figure right after Bernard & Thomas: the anomaly that defines semi-strong inefficiency has faded. Discussion question: is that arbitrage, better technology, or a change in who trades? *(Also move a short recap into L4, where PEAD is taught.)* |
 
-### Lecture 4: Overreaction
-
-| Paper | Where it fits | How to use it |
-|---|---|---|
-| Boguth, Fisher, Grégoire & Martineau, *Noisy FOMC Returns? Information, Price Pressure, and Post-Announcement Reversals* (R&R JFQA)† | **Reversal** test (L3 checklist) applied here; **non-fundamental price pressure** (method 3) | A clean example of the information-vs-price-pressure question: if part of the FOMC-day move is order-flow pressure rather than news, it should reverse. It extends Coval & Stafford-style logic from stocks to the aggregate market. Show the event-time return plot and ask students to mark the "information" and "noise" parts. |
-| Mondria, López Avila & Martineau, *Social Media and the Distortion of Price Revelation* (R&R MS)† | Herding and social networks; correlated errors (Pillar 2); Cookson et al. and WallStreetBets | You already have StockTwits slides in Pillar 2 of `lecture_04.qmd`. Put this paper next to Cookson, Engelberg & Mullins (echo chambers) as the "does social media make prices *less* informative?" case. Use it for **identification in social-media studies** (method 4): what separates social media *causing* trading from social media *reflecting* news? |
-
-### Lecture 5: Underreaction
+### Lecture 4: Underreaction
 
 | Paper | Where it fits | How to use it |
 |---|---|---|
@@ -220,12 +228,22 @@ This is where your papers fit most naturally, because most of them are about inf
 | Cheng, Hull, Martineau, Nozawa, Wu et al., *The Attention-Based Excess Bond Premium* (R&R RFS)† | Attention beyond equities | Optional single slide showing that attention effects reach credit markets. Skip it if time is short. |
 | Martineau & Zoican (2023, JFM), *Retail Trading and Analyst Coverage*† | Low analyst coverage as an **inattention proxy** in the heterogeneity examples | Mention it when listing "small firms, low analyst coverage" as places where underreaction should be stronger: how do retail traders and analysts relate? Check the direction of the main result before writing the slide. |
 
-### Lecture 6: Mispricing and limits to arbitrage
+### Lecture 5: Overreaction
 
 | Paper | Where it fits | How to use it |
 |---|---|---|
+| Boguth, Fisher, Grégoire & Martineau, *Noisy FOMC Returns? Information, Price Pressure, and Post-Announcement Reversals* (R&R JFQA)† | **Reversal** test (a preview of the 6A checklist); **non-fundamental price pressure** (method 3) | A clean example of the information-vs-price-pressure question: if part of the FOMC-day move is order-flow pressure rather than news, it should reverse. It extends Coval & Stafford-style logic from stocks to the aggregate market. Show the event-time return plot and ask students to mark the "information" and "noise" parts. |
+| Mondria, López Avila & Martineau, *Social Media and the Distortion of Price Revelation* (R&R MS)† | Herding and social networks; correlated errors (Pillar 2); Cookson et al. and WallStreetBets | You already have StockTwits slides in Pillar 2 of `lecture_04.qmd`. Put this paper next to Cookson, Engelberg & Mullins (echo chambers) as the "does social media make prices *less* informative?" case. Use it for **identification in social-media studies** (method 4): what separates social media *causing* trading from social media *reflecting* news? |
+
+### Lecture 6: Risk or mispricing?
+
+| Paper | Where it fits | How to use it |
+|---|---|---|
+| Fisher, Martineau & Sheng (2022, RFS), *Macroeconomic Attention and Announcement Risk Premia* | The **earnings-announcement-returns** row of the checklist, as a **counterpoint** | Here is a useful subtlety for good students. Edmans reads alpha concentrated on announcement days as *mispricing*. But your paper shows that macro-announcement-day premia are *larger when attention is high before the release*, which fits a *risk-premium* story. Lesson: "returns bunch on announcement days" is evidence, not proof. You must ask *what kind* of news and *whose* risk. The MAI data are public (GitHub `charlesmartineau/mai_rfs`), so students can plot the attention indices. |
+| Hasler & Martineau (2022, MS), *Explaining the Failure of the Unconditional CAPM with the Conditional CAPM*; Hasler & Martineau (2024, RAPS), *Equity Return Predictability with the ICAPM* | **Factor regressions and alpha** (6A, method 1), right after showing the flat security market line | A rehabilitation of beta: the beta–return relation is strongly positive in states with high expected market returns (overnight, on macro announcement days, in low inflation). Timing strategies built on this roughly double buy-and-hold Sharpe ratios. The teaching point is that a "failed" model can be a *mis-specified test* (unconditional vs. conditional), which is the joint-hypothesis problem in practice. Keep this to one or two slides, since the course is behavioural. |
+| Menkveld et al. (2024, JF), *Non-Standard Errors* (you and Grégoire as one of the teams) | **Multiple testing** (6A, method 3) and the factor zoo | 164 teams got the same data and the same hypotheses, and their estimates disagreed widely. Pair it with Harvey–Liu–Zhu: t > 3 deals with *many tests*, while non-standard errors deal with *many researchers' choices*. Your insider story (your team was among the five best-rated papers) makes it memorable. Reprise it in 6B backtest hygiene. |
 | Akey, Grégoire, Harvie & Martineau, *Trades, Quotes, and Price Discovery in Prediction Markets* (WP)† | Law of one price and arbitrage spreads; lottery-like payoffs (Bali, Cakici & Whitelaw) | Prediction markets offer a clean law-of-one-price setting: complementary contracts ("Yes" + "No") should sum to $1. Students can compute the arbitrage gap by hand (good for the exam) and then ask why it persists (fees, capital lock-up, platform risk). Ties back to the L2 Polymarket paper. |
-| *Non-Standard Errors* (reprise) | **Backtest hygiene** (method 5) | Add "researcher degrees of freedom" to the hygiene list: the same question asked by many people gives different answers. |
+| *Non-Standard Errors* (reprise) | **Backtest hygiene** (6B, method 5) | Add "researcher degrees of freedom" to the hygiene list: the same question asked by many people gives different answers. |
 | Grégoire & Martineau (2026, JOSS), *MeatPy: A Python Framework for Limit Order Book Reconstruction* | Stale prices / non-synchronous trading; transaction costs | Optional for the Python assignment or group project: reconstruct a limit order book to show what bid–ask spreads and price impact look like, i.e., the "is it implementable?" question. |
 
 ### Midterm items built on my papers
@@ -255,7 +273,7 @@ Teach this as a one-page recipe in Lecture 3, and reuse it for every paper in Le
 4. **"Level 2" prediction.** Where should the effect be stronger or weaker if the mechanism is right? This is the test that convinces referees.
 5. **Data and measurement.** What is the signal, when is it publicly known, and what is the return window?
 6. **Baseline test.** Portfolio sort, event study, or regression.
-7. **Kill the risk story.** Use the tests in the Lecture 3 checklist.
+7. **Kill the risk story.** Use the tests in the Lecture 6 checklist.
 8. **Kill the other alternatives.** Reverse causality, omitted variables, homophily, data mining. Use placebos and pre-trends.
 9. **Robustness and out of sample.** Other periods, other countries, other assets. The book's recurring "it works in 7 centuries / 40 countries / baseball cards" pattern.
 10. **Economic significance and implementability.** Magnitude after costs and in large stocks, plus capacity.
