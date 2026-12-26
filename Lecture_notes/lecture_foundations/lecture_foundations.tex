@@ -1108,6 +1108,39 @@
 \end{frame}
 
 % ------------------------------------------------------------
+% Yahoo Finance screenshots taken Dec 26, 2026 (Apple, close of Dec 24, 2026).
+% Returns: George & Hwang (2004), Tables I and II, July 1963-Dec 2001.
+\begin{frame}{Anchoring in markets: the 52-week high}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \column{0.45\textwidth}
+      \centering
+      \includegraphics[width=5.9cm]{yahoo_aapl_price.png}\par
+      \begin{tikzpicture}
+        \node[inner sep=0pt,anchor=south west] (r) at (0,0)
+          {\includegraphics[width=5.9cm]{yahoo_aapl_range.png}};
+        \draw[dotred,line width=1.2pt] (0.0,0.12) rectangle (5.4,0.61);
+      \end{tikzpicture}\par
+      \vspace{0.1cm}
+      \muted{\small Yahoo Finance, December 24, 2026}
+    \column{0.5\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item The 52-week high is an \key{anchor}: everyone sees it
+        \item Good news near the high: traders are \key{reluctant} to bid the price higher
+          \begin{itemize}
+            \item So the price rises slowly
+          \end{itemize}
+        \item Stocks near their high beat stocks far below it by \key{0.45\%} a month
+          \begin{itemize}
+            \item 1.23\% a month without January
+          \end{itemize}
+      \end{itemize}
+      \vspace{0.3cm}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Representativeness: judging by resemblance}
   \vfill
   \begin{columns}[T]
@@ -1137,6 +1170,39 @@
     \begin{center}
       {\large Three good years is a \key{small sample} for a fund manager, too.}
     \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Arithmetic, not data: 1,000 managers without skill, each with a 50% chance of
+% beating the market each year, independent. Expected number left = 1000 x 0.5^n.
+\begin{frame}{Three good years: skill or luck?}
+  \vfill
+  1,000 fund managers with \key{no skill}: a 50\% chance to beat the market each year
+  \vspace{0.3cm}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.52\textwidth}
+      \begin{tikzpicture}[x=1.12cm,y=0.0034cm,font=\small]
+        \useasboundingbox (-0.6,-330) rectangle (5.6,1130);
+        \draw[mgrey] (-0.5,0) -- (5.5,0);
+        \foreach \x/\v in {0/1000}{
+          \fill[mgrey!50] (\x-0.33,0) rectangle (\x+0.33,\v);
+          \node[above] at (\x,\v) {1,000};}
+        \foreach \x in {0,...,5} \node[below] at (\x,-10) {\x};
+        \node[below] at (2.5,-140) {Years in a row above the market};
+        \onslide<2->{%
+          \foreach \x/\v/\c in {1/500/mgrey!50,2/250/mgrey!50,3/125/mblue,4/63/mgrey!50,5/31/mgrey!50}{
+            \fill[\c] (\x-0.33,0) rectangle (\x+0.33,\v);
+            \node[above] at (\x,\v) {\v};}}
+      \end{tikzpicture}
+    \column{0.45\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.55em}\small
+        \item How many beat it \key{three years in a row}?
+        \item<2-> About \key{125}, by luck alone
+        \item<3-> \key{Representativeness}: three good years look like skill, so we forget the small sample and how rare skill is
+        \item<4-> In the data, repeat winners mostly reflect common factors and fees, \key{not skill} \muted{\small Carhart (1997)}
+      \end{itemize}
+  \end{columns}
   \vfill
 \end{frame}
 
