@@ -77,7 +77,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Can you profit from news?}
+\begin{frame}{Big picture: Can you profit from news?}
   \vfill
   {\large At 4:05 pm, a firm reports earnings far above expectations.\par}
   \vspace{0.3cm}
@@ -197,40 +197,8 @@
     \item \key{Costs}: the stock is expensive or impossible to borrow
   \end{itemize}
   \vfill
-  \pause
-  \begin{center}
-    Most arbitrageurs also trade with \key{other people's money}.\\
-    Clients may leave just when the opportunity is best.\par
-    \vspace{0.2cm}
-    \muted{Shleifer \& Vishny (1997)}
-  \end{center}
-  \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{Tiger vs.\ Soros: the dot-com bubble}
-  \vfill
-  \begin{center}
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{0.5cm}}l@{\hspace{0.5cm}}l@{}}
-                          & \key{Tiger}                       & \key{Soros} \\
-      \arrayrulecolor{mgrey}\hline
-      Tech stocks in 1999 & Sold almost all           & From under 20\% to about 60\% \\
-      \pause
-      Clients in late 1999 & Withdrew about 25\%    & Added new money \\
-      \pause
-      The ending           & Closed in March 2000             & Lost clients, but survived
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    {\large Tiger was \key{right}, but too early.}\par
-    \vspace{0.2cm}
-    \muted{Brunnermeier \& Nagel (2004)}
-  \end{center}
-  \vfill
-\end{frame}
 
 % ============================================================
 % PART 2. EVENT STUDIES
@@ -283,7 +251,7 @@
   \pause
   \begin{center}
     Over a few days, the choice matters little.\\
-    Over a few years, it can change the \key{answer}.
+    Over a few years, the choice really matters. Use factor model.
   \end{center}
   \vfill
 \end{frame}
@@ -311,35 +279,45 @@
   \vfill
 \end{frame}
 
+
 % ------------------------------------------------------------
-% Redrawn from Fama, Fisher, Jensen & Roll (1969), Figure 2b (dots read off the image)
-\begin{frame}{Prices react fast: stock splits}
+% Stylized benchmark, same axes as the next slide
+\begin{frame}{How should prices react to earnings news?}
   \vfill
   \begin{columns}[c]
     \begin{column}{0.6\textwidth}
-      \begin{tikzpicture}[x=0.118cm,y=8.2cm,font=\small]
-        \draw[mgrey] (-30,0) -- (31,0) (-30,0) -- (-30,0.42);
-        \draw[mgrey,dashed] (0,0) -- (0,0.42);
-        \foreach \y in {0,0.1,0.2,0.3,0.4} \draw[mgrey] (-30,\y) -- (-30.8,\y) node[left] {\y};
-        \foreach \x in {-20,-10,0,10,20,30} \draw[mgrey] (\x,0) -- (\x,-0.008) node[below] {$\x$};
-        \foreach \x/\y in {-28/0.009,-27/0.014,-26/0.02,-25/0.026,-24/0.028,-23/0.032,-22/0.039,-21/0.046,-20/0.049,-19/0.059,-18/0.068,-17/0.076,-16/0.079,-15/0.091,-14/0.103,-13/0.117,-12/0.13,-11/0.139,-10/0.149,-9/0.165,-8/0.18,-7/0.194,-6/0.211,-5/0.228,-4/0.249,-3/0.277,-2/0.314,-1/0.333,0/0.338,1/0.338,2/0.342,3/0.341,4/0.341,5/0.345,6/0.344,7/0.341,8/0.34,9/0.34,10/0.34,11/0.34,12/0.34,13/0.34,14/0.343,15/0.34,16/0.339,17/0.342,18/0.34,19/0.339,20/0.339,21/0.334,22/0.337,23/0.337,24/0.336,25/0.336,26/0.332,27/0.334,28/0.334,29/0.333,30/0.33} \fill[mblue] (\x,\y) circle (1.4pt);
-        \node at (0,-0.1) {Months relative to the split};
-        \node[anchor=south west,mgrey] at (-31,0.42) {Cumulative abnormal return};
+      \begin{tikzpicture}[x=0.056cm,y=0.175cm,font=\small]
+        \draw[mgrey] (-60,-10) -- (-60,10.5) (-60,-10) -- (61,-10);
+        \draw[mgrey!60] (-60,0) -- (60,0);
+        \draw[mgrey,dashed] (0,-10) -- (0,10.5);
+        \node[mgrey,anchor=south west] at (-61.5,10.4) {Cumulative abnormal return};
+        \foreach \x in {-60,-30,0,30,60} \draw[mgrey] (\x,-10) -- (\x,-10.4) node[below] {$\x$};
+        \uncover<2->{\draw[mblack,line width=1.2pt] (-60,0) -- (0,0);}
+        \uncover<3->{
+          \draw[mblue,line width=1.2pt] (0,0) -- (0,6) -- (1.5,6);
+          \draw[mblack,line width=1.2pt] (0,0) -- (0,-6) -- (1.5,-6);
+        }
+        \uncover<4->{
+          \draw[mblue,line width=1.2pt] (0,6) -- (60,6);
+          \draw[mblack,line width=1.2pt] (0,-6) -- (60,-6);
+          \node[anchor=south,mblue] at (32,6) {Good news};
+          \node[anchor=south,mblack] at (32,-6) {Bad news};
+        }
+        \node at (0,-14) {Days relative to the announcement};
       \end{tikzpicture}
     \end{column}
     \begin{column}{0.37\textwidth}
-      \begin{itemize}\setlength{\itemsep}{0.8em}
-        \item Before: firms split after \key{good news}
-        \pause
-        \item After: \key{flat}. Buying after the split earns nothing extra
+      If the market is \key{semi-strong} efficient:
+      \vspace{0.3cm}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item<2-> Before: \key{flat}. The news is unexpected
+        \item<3-> Day 0: \key{jumps} at once to the right price
+        \item<4-> After: \key{flat}. No drift, no reversal
       \end{itemize}
-      \vspace{0.5cm}
-      \pause
-      This is what \key{semi-strong} efficiency looks like.
     \end{column}
   \end{columns}
-  \vspace{0.2cm}
-  \begin{center}\muted{\small Fama, Fisher, Jensen \& Roll (1969), redrawn}\end{center}
+  \vspace{0.1cm}
+  \begin{center}\muted{\small Stylized example}\end{center}
   \vfill
 \end{frame}
 
