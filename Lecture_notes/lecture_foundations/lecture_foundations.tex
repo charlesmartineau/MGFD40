@@ -1153,7 +1153,7 @@
         \item Bank teller \emph{and} feminist
       \end{enumerate}
       \onslide<2->{\vspace{0.2cm}
-        1. Two things together are never more likely than one of them.}
+        $\rightarrow$ Two things together are never more likely than one of them.}
     \column{0.47\textwidth}
       \onslide<3->{{\Large\key{Two hospitals}}\par\vspace{0.3cm}
       One has 100 births a day, the other 25. Which has more days with over 60\% boys?
@@ -1163,20 +1163,15 @@
         \item About the same
       \end{enumerate}}
       \onslide<4->{\vspace{0.2cm}
-        2. Small samples swing more.}
+        $\rightarrow$ Small samples swing more.}
   \end{columns}
-  \vfill
-  \onslide<5->{%
-    \begin{center}
-      {\large Three good years is a \key{small sample} for a fund manager, too.}
-    \end{center}}
-  \vfill
+
 \end{frame}
 
 % ------------------------------------------------------------
 % Arithmetic, not data: 1,000 managers without skill, each with a 50% chance of
 % beating the market each year, independent. Expected number left = 1000 x 0.5^n.
-\begin{frame}{Three good years: skill or luck?}
+\begin{frame}{Three good years of a fund manager: skill or luck?}
   \vfill
   1,000 fund managers with \key{no skill}: a 50\% chance to beat the market each year
   \vspace{0.3cm}
@@ -1330,6 +1325,65 @@
 \end{frame}
 
 % ------------------------------------------------------------
+% Built on Barber & Odean (2008), introduction and conclusion. The 4.3 stocks are
+% the mean household at their large discount broker (footnote 2; median 2.61).
+\begin{frame}{Investor attention}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{0.9em}
+    \item In the \key{rational} framework, attention is not limited: we use all relevant information
+    \item In reality, attention is \key{scarce}: thousands of stocks, and little time
+    \item Attention comes \key{first}: it decides which stocks we consider, then our preferences decide which one we pick
+
+  \end{itemize}
+  \vfill
+  \muted{\small Barber \& Odean (2008)}
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Barber & Odean (2008), Figure 3, large discount broker panel.
+% The paper prints no values for this figure: points are read off it (about +/-0.5).
+\begin{frame}{Attention-induced trading}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \column{0.57\textwidth}
+      \begin{tikzpicture}[x=2.05cm,y=0.075cm,font=\footnotesize]
+        \foreach \v in {-20,-10,10,20}
+          \draw[mgrey!35,dotted,line width=0.6pt] (-0.35,\v) -- (2.75,\v);
+        \draw[mgrey,line width=0.6pt] (-0.35,0) -- (2.75,0);
+        \draw[line width=0.6pt] (-0.35,-30) rectangle (2.75,30);
+        \foreach \v in {-30,-20,-10,0,10,20,30}
+          \draw (-0.35,\v) -- +(-2pt,0) node[left] {$\v$};
+        \foreach \x/\l in {0/Low return,1/Mid return,2/High return}
+          \node[below] at (\x,-31) {\l};
+        \node[rotate=90,above] at (-0.78,0) {Buy--sell imbalance (\%)};
+        % Solid: news. Dashed: no news.
+        \draw[dotgreen,line width=1.4pt] (0,25.3) -- (1,6.4) -- (2,10.4);
+        \draw[dotgreen,dashed,line width=1.4pt] (0,15) -- (1,3.2) -- (2,10);
+        \draw[dotred,line width=1.4pt] (0,3.4) -- (1,-7.6) -- (2,-4.2);
+        \draw[dotred,dashed,line width=1.4pt] (0,2.5) -- (1,-7.6) -- (2,-1.2);
+        \draw[mblue,line width=1.4pt] (0,-11.4) -- (1,-22.6) -- (2,-11.4);
+        \draw[mblue,dashed,line width=1.4pt] (0,-7.7) -- (1,-17.5) -- (2,-6.5);
+        \node[right,align=left,text=dotgreen] at (2.03,10.2) {High\\volume};
+        \node[right,align=left,text=dotred] at (2.03,-1.4) {Mid};
+        \node[right,align=left,text=mblue] at (2.03,-12) {Low\\volume};
+        % Legend
+        \draw[line width=1.2pt] (0.85,25.5) -- +(0.2,0) node[right] {News};
+        \draw[dashed,line width=1.2pt] (1.7,25.5) -- +(0.2,0) node[right] {No news};
+      \end{tikzpicture}
+    \column{0.4\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.7em}\normalsize
+        \item Individuals are net \key{buyers} of stocks that grab their attention
+        \item High \key{volume} matters most, then extreme \key{returns}, then \key{news}
+        \item Why buying? They mostly sell only stocks they already \key{own}
+      \end{itemize}
+      \vspace{0.3cm}
+      \muted{\small Barber \& Odean (2008)}
+  \end{columns}
+  \vfill
+  \muted{\small Buy--sell imbalance = (Buys $-$ Sells) / (Buys + Sells). Large discount broker.}
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Attention: the Robinhood effect}
   \vfill
   \begin{columns}[c]
@@ -1349,32 +1403,6 @@
   \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{My research: who wins on Polymarket?}
-  \vfill
-  \begin{center}
-    {\large 588 million trades. \$67 billion in volume.}
-
-    \vspace{0.5cm}
-    {\Huge\key{76.5\%}}\par
-    \vspace{0.1cm}
-    {\large of all profits go to the \key{top 1\%} of winners}
-  \end{center}
-  \vfill
-  \pause
-  \begin{itemize}\setlength{\itemsep}{0.6em}
-    \item \key{Winners} wait: they post limit orders and let others come to them
-    \item \key{Losers} rush: they use market orders and pay for speed
-  \end{itemize}
-  \vfill
-  \pause
-  \begin{center}
-    {\large Is a prediction market a \key{market} or a \key{casino}?}
-  \end{center}
-  \vfill
-  \muted{\small Akey, Gr\'egoire, Harvie \& Martineau (2026). Read: Martineau \& Zoican (\emph{Globe}, 2026)}
-\end{frame}
-
 % ============================================================
 % PART 5. MOOD
 % ============================================================
@@ -1385,33 +1413,39 @@
 % ------------------------------------------------------------
 \begin{frame}{Can mood move markets?}
   \vfill
+  {\large In the \key{rational} framework, mood \key{doesn't matter}.}\par
+  \vspace{0.15cm}
+  Prices depend only on expected cash flows and risk.
+  \vfill
+  \pause
+  \vspace{0.5cm}
+  But in the data, returns move with mood:
+  \vspace{0.3cm}
   \begin{columns}[T]
     \column{0.32\textwidth}
       \centering
-      \key{Sunshine}\par\vspace{0.3cm}
+      \key{Sunshine}\par\vspace{0.2cm}
       Sunny vs.\ overcast day:\par
-      {\Large+0.09\%}\par\vspace{0.3cm}
+      {\Large+0.09\%}\par\vspace{0.2cm}
       \muted{\small Hirshleifer \& Shumway (2003)}
     \column{0.32\textwidth}
       \pause
       \centering
-      \key{Football}\par\vspace{0.3cm}
+      \key{Football}\par\vspace{0.2cm}
       Out of the World Cup:\par
-      {\Large$-$0.49\%}\par\vspace{0.3cm}
-      \muted{\small Edmans, Garc\'ia \& Norli (2007)}
+      {\Large$-$0.49\%}\par\vspace{0.2cm}
+      \muted{\small Edmans et al.\ (2007)}
     \column{0.32\textwidth}
       \pause
       \centering
-      \key{Music}\par\vspace{0.3cm}
+      \key{Music}\par\vspace{0.2cm}
       Happier songs:\par
-      {\Large+0.08\%}\par\vspace{0.3cm}
+      {\Large+0.08\%}\par\vspace{0.2cm}
       \muted{\small Edmans et al.\ (2022)}
   \end{columns}
   \vfill
   \pause
-  \begin{center}
-    {\large The music effect \key{reverses} the next week. What does that tell you?}
-  \end{center}
+
   \vfill
 \end{frame}
 
@@ -1455,98 +1489,40 @@
 % ============================================================
 % PART 6. READING THE EVIDENCE
 % ============================================================
-% Edmans, Garcia & Norli, Table 2, Panel A. SE = 0.494/2.71, computed by us.
-\begin{frame}{How to read a regression table (1)}
+% Edmans, Fernandez-Perez, Garel & Indriawan (2022), Eq. (3) and Table 3.
+\begin{frame}{Music sentiment and stock returns: the regression}
   \vfill
   \begin{center}
-    {\large $\text{Abnormal return}_{i,t} = \beta_0 + \beta_W\,\text{Win}_{i,t} + \beta_L\,\text{Loss}_{i,t} + u_{i,t}$}\par
-    \vspace{0.1cm}
-    \muted{Loss $= 1$ the day after country $i$ loses, $0$ otherwise}
-
-    \vspace{0.3cm}
-    {\large\begin{tabular}{l@{\hspace{1.2cm}}c@{\hspace{1cm}}c@{\hspace{1cm}}c}
-      & $\beta_L$ & Std.\ error & $t$-stat \\
-      World Cup elimination loss & \key{$-0.494$} & (0.182) & $-2.71$
-    \end{tabular}}
+    {\large $RET_{i,t} = \alpha + \key{\beta_1} \cdot \textit{Music Sentiment}_{i,t}
+      + \sum \Gamma \cdot \textit{Controls}_{i,t} + \varepsilon_{i,t}$}
   \end{center}
-  \vfill
-  \begin{enumerate}\setlength{\itemsep}{0.4em}
-    \item<2-> \key{Sign}: negative. Prices fall after a loss.
-    \item<3-> \key{Size}: 0.494\% lower than on a normal day
-    \item<4-> \key{Precision}: $t = \beta / \text{SE} = -0.494/0.182 = -2.71$
-    \item<5-> \key{Luck?} $|t| > 1.96$: unlikely to be chance. Many now ask for $|t| > 3$.
-  \end{enumerate}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-% Daily index volatility 1.449% from Table 1 of the football paper. 0.494/1.449 = 0.34.
-% Sunshine R2 of 0.02% as reported by Hirshleifer & Shumway.
-\begin{frame}{How to read a regression table (2)}
   \vfill
   \begin{itemize}\setlength{\itemsep}{0.7em}
-    \item<1-> \key{Is it big?} Significant does not mean important
+    \item $RET_{i,t}$: \key{weekly return} of country $i$'s stock market index
+    \item \textit{Music Sentiment}: weekly change in \key{happiness} of the top 200 Spotify songs
+    \item \textit{Controls}: other things that move returns or mood
       \begin{itemize}
-        \item $-0.49\%$ is a third of a typical daily move: \$4.9B on a \$1T market
+        \item Last week's return, the world market, volatility (VIX), the economy, cloud cover
       \end{itemize}
-    \item<2-> \key{$R^2$}: the share of return moves you explain
-      \begin{itemize}
-        \item Sunshine: 0.02\%. Tiny is normal, because returns are mostly news.
-      \end{itemize}
-    \item<3-> \key{Fixed effects}: compare like with like
-      \begin{itemize}
-        \item Country fixed effect: Brazil after a loss vs.\ Brazil on other days
-      \end{itemize}
-    \item<4-> \key{Clustered standard errors}: 39 markets, one day, not 39 facts
-      \begin{itemize}
-        \item They move together. Ignore it and your $t$-stat is too big.
-      \end{itemize}
+    \item In the rational framework, mood doesn't matter: \key{$\beta_1 = 0$}
   \end{itemize}
   \vfill
+  \muted{\small Edmans et al.\ (2022)}
 \end{frame}
 
 % ------------------------------------------------------------
-% Edmans, Garcia & Norli, Table 2, Panel A (abnormal raw returns).
-\begin{frame}{Your turn: read the football table}
-  \vspace{-0.2cm}
-  \begin{center}
-    \renewcommand{\arraystretch}{1.05}
-    \begin{tabular}{l@{\hspace{0.8cm}}rrr@{\hspace{0.9cm}}rrr}
-      & \multicolumn{3}{c}{\key{Wins}\hspace{0.9cm}} & \multicolumn{3}{c}{\key{Losses}} \\
-      & Games & $\beta_W$ & $t$ & Games & $\beta_L$ & $t$ \\[0.1cm]
-      All games             & 638 & 0.016 & 0.27 & 524 & $-0.212$ & $-3.27$ \\
-      Elimination games     & 177 & 0.046 & 0.43 & 138 & $-0.384$ & $-3.24$ \\
-      \quad World Cup       & 76  & 0.090 & 0.53 & 56  & $-0.494$ & $-2.71$ \\
-      Group games           & 243 & 0.052 & 0.53 & 198 & $-0.168$ & $-1.47$
-    \end{tabular}\par
-    \muted{\footnotesize Next-day abnormal return, in \%. Edmans, Garc\'ia \& Norli (2007)}
-  \end{center}
-  \vfill
-  \begin{enumerate}\setlength{\itemsep}{0.15em}\normalsize
-    \item Do wins lift the market? \onslide<2->{\key{No.} Every $t$ is below 1.}
-    \item Which losses hurt most? \onslide<3->{\key{World Cup}, $-0.49\%$.}
-    \item Why is its $t$ smaller than for all games? \onslide<4->{Only \key{56 games}: less precise.}
-    \item Which pass $|t| > 3$? \onslide<5->{\key{All games} and \key{elimination games}.}
-  \end{enumerate}
-  \vfill
+\begin{frame}{Music sentiment and stock returns: the results}
+  \centering
+  \includegraphics[width=\textwidth]{music_table3.png}
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{What to remember}
-  \vfill
-  \begin{enumerate}\setlength{\itemsep}{0.7em}
-    \item We judge \key{gains and losses}, not wealth, and losses hurt more
-    \item So we sell winners and hold losers: the \key{disposition effect}
-    \item \key{Shortcuts} and \key{overconfidence} make us trade too much
-    \item Even \key{mood} shows up in prices
-    \item Read every table for \key{sign, size and precision}
-  \end{enumerate}
-  \vfill
-  \pause
+\begin{frame}{Next lesson}
+
   \begin{center}
     {\large If investors make mistakes, why doesn't someone \key{fix the price}?}\par
     \vspace{0.2cm}
-    \muted{Next: market efficiency}
+    Next: market efficiency
   \end{center}
   \vfill
 \end{frame}
