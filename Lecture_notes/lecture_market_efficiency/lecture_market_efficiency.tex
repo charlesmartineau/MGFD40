@@ -45,7 +45,6 @@
       \key{Market efficiency} & What does it mean? \\
       \key{Three pillars} & Why can it fail? \\
       \key{Event studies} & How do we test it? \\
-      \key{The evidence} & Too fast, too slow, or just right?
     \end{tabular}
   \end{center}
   \vfill
@@ -54,26 +53,43 @@
 % ============================================================
 % PART 1. MARKET EFFICIENCY
 % ============================================================
-\newconcept{Market Efficiency}{Why doesn't someone fix the price?}
+\newconcept{Market Efficiency}{Do prices reflect fundamental information?}
 
 % ------------------------------------------------------------
-\begin{frame}{Your turn: can you profit from good news?}
+\begin{frame}{From investors to prices}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \muted{Lecture 2: investors\ldots}               & \uncover<2->{\muted{So prices might\ldots}} \\
+      \arrayrulecolor{mgrey}\hline
+      Hold on to losers \muted{(disposition effect)}   & \uncover<2->{React \key{too slowly} to bad news} \\
+      Stick to an anchor \muted{(52-week high)}        & \uncover<2->{React \key{too slowly} to good news} \\
+      Buy what grabs their attention                   & \uncover<2->{Rise \key{too much}, then fall back} \\
+      Trade on their mood                              & \uncover<2->{Move \key{without any news}}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \begin{center}
+    \uncover<3->{{\large How do we test how long it takes for prices to reflect news?}\par}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Can you profit from news?}
   \vfill
   {\large At 4:05 pm, a firm reports earnings far above expectations.\par}
   \vspace{0.3cm}
   {\large You buy the stock at the open the next morning.\par}
   \vspace{0.7cm}
-  Do you expect to beat the market over the next month?
+  Do you expect to make any money trading on that news?
   \vspace{0.3cm}
-  \begin{enumerate}\setlength{\itemsep}{0.4em}
-    \item[\key{A.}] Yes, the news is good
-    \item[\key{B.}] No, the price has already moved
-    \item[\key{C.}] No, the price has moved too much
-  \end{enumerate}
+
   \vfill
   \pause
   \begin{center}
-    \muted{If the market is efficient, the answer is} \key{B}.
+    If the market is efficient, \key{no}: the price has already moved.
   \end{center}
   \vfill
 \end{frame}
@@ -376,9 +392,6 @@
     \pause
     Today, most of the reaction happens on \key{day 0}.\par
     \vspace{0.15cm}
-    \pause
-    The debate is still open: two newer papers find that the drift is alive.\par
-    \vspace{0.2cm}
     \muted{\small Martineau (2022)}
   \end{center}
   \vfill
