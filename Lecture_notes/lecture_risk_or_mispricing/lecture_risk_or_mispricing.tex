@@ -4,7 +4,7 @@
 % Title slide: lecture name in blue, then the subtitle in black
 \setbeamercolor{title}{fg=mblue}
 \setbeamercolor{subtitle}{fg=mblack}
-\title{Lecture 6: {\mdseries Risk or Mispricing?}}
+\title{Lecture 6A: {\mdseries Risk or Mispricing?}}
 \subtitle{What Does a High Return Tell Us?}
 \author{Charles Martineau}
 \institute{MGFD40 \,\textbar\, UTSC \& Rotman}
@@ -43,7 +43,7 @@
     \renewcommand{\arraystretch}{1.7}
     \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
       \key{Risk or mispricing?} & Is the market wrong, or is our model wrong? \\
-      \key{Sorts and factor models} & How do we measure an abnormal return? \\
+      \key{Factor models} & Is the return just known risk? \\
       \key{The checklist} & Seven tests for mispricing \\
       \key{Or is it luck?} & What if we searched too hard?
     \end{tabular}
@@ -55,6 +55,28 @@
 % PART 1. RISK OR MISPRICING?
 % ============================================================
 \newconcept{Risk or Mispricing?}{What does a high return tell us?}
+
+% ------------------------------------------------------------
+\begin{frame}{What we have found so far}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.55cm}}l@{\hspace{0.55cm}}l@{}}
+      \muted{Pattern}          & \muted{Buy\ldots, sell\ldots}                & \muted{Our story} \\
+      \arrayrulecolor{mgrey}\hline
+      \key{Momentum}           & Recent winners, recent losers                & Prices move too slowly \\
+      \key{Earnings drift}     & Good surprises, bad surprises                & Prices move too slowly \\
+      \key{Long-term reversal} & Three-year losers, three-year winners        & Prices went too far \\
+      \key{Value}              & Cheap stocks, expensive stocks               & Prices went too far
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Each strategy made money. Does that prove that investors made \key{mistakes}?
+  \end{center}
+  \vfill
+\end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{The joint-hypothesis problem}
@@ -77,63 +99,6 @@
     {\large Every test of efficiency is also a test of the \key{model}.}\par
     \vspace{0.2cm}
     \muted{Fama (1970)}
-  \end{center}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Portfolio sorts}
-  \vfill
-  \begin{center}
-    \begin{tikzpicture}
-      \foreach \i/\c in {1/mgrey!35,2/mlight,3/mlight,4/mlight,5/mblue!70}
-        \fill[\c] ({(\i-1)*2.2},0) rectangle ({(\i-1)*2.2+2},1);
-      \foreach \i in {1,...,5} \node at ({(\i-1)*2.2+1},0.5) {Group \i};
-      \node[below] at (1,0) {\muted{Lowest signal}};
-      \node[below] at (9.8,0) {\muted{Highest signal}};
-      \node[above] at (1,1) {Sell};
-      \node[above] at (9.8,1) {\key{Buy}};
-    \end{tikzpicture}
-  \end{center}
-  \vspace{0.4cm}
-  \begin{enumerate}\setlength{\itemsep}{0.5em}
-    \pause
-    \item \key{Rank} all stocks each month on a signal, such as past returns
-    \pause
-    \item \key{Group} them into five (quintiles) or ten (deciles)
-    \pause
-    \item \key{Hold}: buy the top group, sell the bottom, and repeat next month
-  \end{enumerate}
-  \vfill
-  \pause
-  \begin{center}
-    The result is one \key{long-short} return per month.
-  \end{center}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Small choices that change the answer}
-  \vfill
-  \begin{center}
-    \renewcommand{\arraystretch}{1.7}
-    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
-      \key{Weights}     & Equal weights favor small stocks. Value weights favor large ones \\
-      \pause
-      \key{Breakpoints} & Cutoffs from NYSE stocks, or from all stocks? \\
-      \pause
-      \key{Microcaps}   & About 60\% of stocks, but only 3\% of market value \\
-                        & \muted{Fama \& French (2008)}
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    Back to the drift: is it dead or alive?\par
-    \vspace{0.2cm}
-    With microcaps: $t =$ \key{2.18}. \quad Without microcaps: $t =$ \key{1.43}.\par
-    \vspace{0.2cm}
-    \muted{\small Subrahmanyam (working paper), 2001--2024}
   \end{center}
   \vfill
 \end{frame}
@@ -192,40 +157,47 @@
 \end{frame}
 
 % ------------------------------------------------------------
+% Own calculation, Kenneth French data library: top minus bottom decile on prior (2-12) return, value weighted,
+% on the three Fama-French factors, 1963:07-2026:10, 760 months, White t-statistics, R2 = 0.10.
+% The raw return over the same months is 1.17% per month
 \begin{frame}{Your turn: read this regression}
   \vfill
   \begin{columns}[c]
     \begin{column}{0.44\textwidth}
-      Momentum \muted{(made-up numbers)}
+      Momentum: winners minus losers
       \vspace{0.3cm}
 
       \renewcommand{\arraystretch}{1.5}
       \begin{tabular}{@{}l@{\hspace{0.6cm}}r@{\hspace{0.6cm}}r@{}}
                      & \muted{Estimate} & \muted{$t$-stat} \\
         \arrayrulecolor{mgrey}\hline
-        Alpha        & 0.50\%           & 2.45 \\
-        Market       & 0.05             & 0.82 \\
-        Size (SMB)   & $-$0.15          & $-$1.91 \\
-        Value (HML)  & $-$0.42          & $-$3.67
-      \end{tabular}
+        Alpha        & 1.61\%           & 6.4 \\
+        Market       & $-$0.37          & $-$4.3 \\
+        Size (SMB)   & $-$0.20          & $-$1.5 \\
+        Value (HML)  & $-$0.62          & $-$4.7
+      \end{tabular}\par
+      \vspace{0.2cm}
+      \muted{\small Average return: 1.17\% per month}
     \end{column}
     \begin{column}{0.52\textwidth}
-      \begin{enumerate}\setlength{\itemsep}{0.5em}
-        \item Does it depend on the market?
+      \begin{enumerate}\setlength{\itemsep}{0.4em}
+        \item Does it move with the market?
         \item Does it hold value or growth stocks?
         \item Do the factors explain it?
       \end{enumerate}
-      \vspace{0.5cm}
-      \begin{enumerate}\setlength{\itemsep}{0.5em}
+      \vspace{0.4cm}
+      \begin{enumerate}\setlength{\itemsep}{0.4em}
         \pause
-        \item \key{No}: the market beta is close to zero
+        \item It moves \key{against} it: beta is $-$0.37
         \pause
         \item \key{Growth}: the HML loading is negative
         \pause
-        \item \key{No}: 0.50\% per month is left over
+        \item \key{No}: alpha is even \key{larger} than the average return
       \end{enumerate}
     \end{column}
   \end{columns}
+  \vfill
+  \begin{center}\muted{\small Own calculation with Kenneth French's data, July 1963--October 2026}\end{center}
   \vfill
 \end{frame}
 
@@ -248,6 +220,11 @@
   \end{center}
   \vfill
 \end{frame}
+
+% ============================================================
+% PART 2. THE CHECKLIST
+% ============================================================
+\newconcept{The Checklist}{Seven tests for mispricing}
 
 % ------------------------------------------------------------
 \begin{frame}{The checklist: is it mispricing?}
@@ -276,7 +253,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Using the checklist: happy employees}
+\begin{frame}{Tests 1 and 2: happy employees}
   \vfill
   Buy the ``100 Best Companies to Work For in America'':
   \begin{center}
@@ -296,6 +273,31 @@
   \begin{center}
     Investors seem to \key{undervalue} happy employees. \; \muted{Edmans (2011)}
   \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Own calculation, Kenneth French data library: average HML in the 10% of months with the lowest market
+% excess return (76 months, average market return -8.0%) and in all others, 1963:07-2026:10
+\begin{frame}{Test 3: does value lose in bad times?}
+  \vfill
+  If value pays for risk, it should do \key{badly} exactly when the market crashes.
+  \begin{center}
+    \begin{tikzpicture}[y=1.1cm]
+      \draw[mgrey] (0,0) -- (10,0);
+      \fill[mgrey!45] (1.5,0) rectangle (3.5,0.15); \node[above] at (2.5,0.15) {$+$0.15\%}; \node[below] at (2.5,0) {All other months};
+      \uncover<2->{\fill[mblue!70] (6.5,0) rectangle (8.5,1.65); \node[above] at (7.5,1.65) {$+$1.65\%}; \node[below] at (7.5,0) {The worst 10\% for the market};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Value minus growth (HML) per month, 1963--2026. Own calculation with Kenneth French's data}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    Value does \key{better} in the worst months. That is hard to call risk.\par
+    \vspace{0.2cm}
+    \muted{A similar test: Lakonishok, Shleifer \& Vishny (1994)}
+  \end{center}}
   \vfill
 \end{frame}
 
@@ -323,7 +325,7 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Do anomalies survive publication?}
+\begin{frame}{Test 7: do anomalies survive publication?}
   \vfill
   \begin{center}
     \begin{tikzpicture}[y=0.023cm]
@@ -349,8 +351,35 @@
   \vfill
 \end{frame}
 
+% ------------------------------------------------------------
+% Worst months: +3.2% per month in the worst 10% of market months, -2.3% in the best 10% (Kenneth French data)
+\begin{frame}{Your turn: is momentum mispricing?}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}l@{\hspace{0.45cm}}l@{\hspace{0.45cm}}l@{}}
+      \muted{Test}            & \muted{What we know}                               & \muted{It points to\ldots} \\
+      \arrayrulecolor{mgrey}\hline
+      3. Bad times            & It gains when the market falls                      & \uncover<2->{\key{Mispricing}} \\
+                              & It crashes when the market rebounds                 & \uncover<3->{Risk} \\
+      4. Reversal             & Winners fall back after a year or so                & \uncover<4->{\key{Mispricing}} \\
+      5. Where it is strongest & Small stocks, few analysts                         & \uncover<5->{\key{Mispricing}} \\
+      7. After publication    & Since 2000: 0.45\% per month, $t = 0.9$             & \uncover<6->{\key{Mispricing}, or luck}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<7->{%
+  \begin{center}
+    Most tests say mispricing, but the \key{crashes} are a real risk.\\
+    There is no perfect answer: you must make the \key{case}.\par
+    \vspace{0.1cm}
+    \muted{\small Lecture 4; Jegadeesh \& Titman (2001). Own calculation with Kenneth French's data}
+  \end{center}}
+  \vfill
+\end{frame}
+
 % ============================================================
-% PART 2. OR IS IT LUCK?
+% PART 3. OR IS IT LUCK?
 % ============================================================
 \newconcept{Or Is It Luck?}{What if we searched too hard?}
 
@@ -451,6 +480,22 @@
   \pause
   \begin{center}
     Use these three questions in your \key{group project}.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Next lesson: mispricing that nobody fixes}
+  \vfill
+  \begin{center}
+    {\large Today, we could never be sure: the \key{model} may be wrong.}
+  \end{center}
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    {\large What if two \key{identical} things have two different prices?}\par
+    \vspace{0.4cm}
+    Then the price is wrong. So why does nobody fix it?
   \end{center}
   \vfill
 \end{frame}

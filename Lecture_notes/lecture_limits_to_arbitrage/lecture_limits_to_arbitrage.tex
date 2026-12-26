@@ -1,0 +1,587 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{mgfd40theme}
+
+% Title slide: lecture name in blue, then the subtitle in black
+\setbeamercolor{title}{fg=mblue}
+\setbeamercolor{subtitle}{fg=mblack}
+\title{Lecture 6B: {\mdseries Limits to Arbitrage}}
+\subtitle{Why Does Nobody Fix the Price?}
+\author{Charles Martineau}
+\institute{MGFD40 \,\textbar\, UTSC \& Rotman}
+\date{}
+
+% Divider slide that opens a new concept: \newconcept{Title}{One line}
+\newcommand{\newconcept}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    {\huge #1\par}
+    \vspace{0.3cm}
+    {\color{mblue}\rule{2cm}{2pt}}\par
+    \vspace{0.4cm}
+    {\large #2\par}
+    \vfill
+  \end{frame}}
+
+\begin{document}
+
+% ============================================================
+% PART 0. OPENING
+% ============================================================
+\begin{frame}[plain]
+  \titlepage
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east] at ($(current page.south east)+(-0.8,0.6)$)
+      {\includegraphics[height=1.1cm]{uoft.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Roadmap}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+      \key{The law of one price} & Same cash flows, same price? \\
+      \key{Why doesn't it close?} & What stops the arbitrageurs? \\
+      \key{Wrong anchors} & What do investors look at instead of value? \\
+      \key{Honest backtests} & Could you really have earned this?
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 1. THE LAW OF ONE PRICE
+% ============================================================
+\newconcept{The Law of One Price}{Same cash flows, same price?}
+
+% ------------------------------------------------------------
+\begin{frame}{The cleanest test of all}
+  \vfill
+  {\large Two assets with \key{identical} cash flows must have the \key{same} price.\par}
+  \vspace{0.6cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item Lecture 6A: every test needs a model of risk, and the model may be wrong
+    \pause
+    \item Here: same cash flows, so the \key{same risk}. No model needed
+    \pause
+    \item If the prices differ, at least one of them is \key{wrong}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    \key{Arbitrage}: buy the cheap one, sell the expensive one, wait.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Prices from Lamont & Thaler (2003): Palm $95.06, 3Com $81.81, stub -$63, about -$22 billion
+\begin{frame}{Your turn: what is 3Com worth without Palm?}
+  \vfill
+  March 2, 2000. 3Com sells 5\% of its division Palm to the public and keeps the rest.\\
+  Each 3Com share will later receive \key{1.525} Palm shares.
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}l@{\hspace{1cm}}r@{}}
+      \muted{End of the first day} & \muted{Price} \\
+      \arrayrulecolor{mgrey}\hline
+      Palm                         & \$95.06 \\
+      3Com                         & \$81.81
+    \end{tabular}
+  \end{center}
+  \pause
+  The Palm shares inside one 3Com share: \; $1.525 \times 95.06 =$ \key{\$145}
+  \pause
+  \vspace{0.2cm}
+
+  The rest of 3Com: \; $81.81 - 145 =$ \key{$-$\$63} per share, or about $-$\$22 billion
+  \vfill
+  \pause
+  \begin{center}
+    A profitable business, with over \$10 of cash per share, for \key{less than nothing}.\par
+    \vspace{0.15cm}
+    \muted{Lamont \& Thaler (2003)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Why did the gap stay open?}
+  \vfill
+  The trade is easy to see: buy 3Com, sell Palm short.
+  \vspace{0.4cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item To sell short, you must first \key{borrow} the shares
+    \pause
+    \item Only 5\% of Palm was trading, and almost no one would lend
+    \pause
+    \item At the peak, short sales reached \key{148\%} of all the shares that traded
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Everyone could see the mistake. Few could \key{trade} on it.\par
+    \vspace{0.2cm}
+    \muted{Lamont \& Thaler (2003)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Redrawn from Froot & Dabora (1999), Figure 1 (values read off the image)
+\begin{frame}{Twin shares: Royal Dutch and Shell}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}[x=0.44cm,y=0.06cm,font=\small]
+        \draw[mgrey] (0,-45) -- (0,15) (0,-45) -- (15.1,-45);
+        \draw[mgrey!70,dashed] (0,0) -- (15,0);
+        \foreach \y in {-40,-20,0} \draw[mgrey] (0,\y) -- (-0.2,\y) node[left] {$\y$};
+        \foreach \x/\l in {0/1980,5/1985,10/1990,15/1995} \draw[mgrey] (\x,-45) -- (\x,-46.5) node[below] {\l};
+        \node[mgrey,anchor=south west] at (-1,15) {Price gap from 60:40 (\%)};
+        \draw[mblue,line width=0.8pt] plot coordinates {(0.06,-19.9) (0.12,-22.6) (0.19,-27.6) (0.26,-25.0) (0.32,-23.8) (0.39,-27.7) (0.46,-29.9) (0.52,-30.9) (0.59,-30.4) (0.66,-32.6) (0.72,-31.6) (0.79,-31.2) (0.86,-32.7) (0.92,-32.6) (0.99,-31.9) (1.05,-31.2) (1.12,-28.9) (1.19,-27.8) (1.25,-29.1) (1.32,-32.9) (1.39,-34.3) (1.45,-28.4) (1.52,-28.1) (1.59,-27.4) (1.65,-26.6) (1.72,-24.7) (1.79,-25.8) (1.85,-27.7) (1.92,-27.3) (1.99,-28.8) (2.05,-28.7) (2.12,-28.8) (2.18,-25.6) (2.25,-20.5) (2.32,-32.2) (2.38,-27.0) (2.45,-29.3) (2.52,-27.8) (2.58,-26.9) (2.65,-29.1) (2.72,-27.3) (2.78,-25.2) (2.85,-22.5) (2.92,-19.5) (2.98,-13.0) (3.05,-12.3) (3.12,-11.1) (3.18,-8.2) (3.25,-10.2) (3.32,-10.0) (3.38,-14.6) (3.45,-19.4) (3.52,-15.2) (3.58,-15.6) (3.65,-20.2) (3.71,-19.4) (3.78,-16.2) (3.85,-15.2) (3.91,-12.5) (3.98,-11.0) (4.05,-11.7) (4.11,-11.1) (4.18,-13.3) (4.25,-10.0) (4.31,-8.7) (4.38,-10.9) (4.45,-12.0) (4.51,-8.8) (4.58,-5.9) (4.65,-3.9) (4.71,-3.6) (4.78,0.9) (4.85,0.8) (4.91,2.7) (4.98,2.9) (5.04,4.2) (5.11,2.5) (5.18,2.6) (5.24,1.3) (5.31,3.8) (5.38,4.8) (5.44,2.7) (5.51,2.3) (5.58,3.4) (5.64,2.9) (5.71,2.6) (5.78,3.5) (5.84,4.3) (5.91,4.8) (5.98,5.9) (6.04,6.7) (6.11,6.9) (6.17,5.7) (6.24,3.0) (6.31,7.6) (6.37,5.4) (6.44,3.7) (6.51,6.3) (6.57,6.5) (6.64,5.2) (6.71,5.8) (6.77,7.7) (6.84,7.7) (6.91,8.0) (6.97,8.0) (7.04,4.6) (7.11,2.5) (7.17,-1.2) (7.24,-2.4) (7.31,-0.0) (7.37,-4.0) (7.44,-5.8) (7.51,-6.9) (7.57,-4.5) (7.64,-4.0) (7.70,-6.7) (7.77,-8.8) (7.84,-2.2) (7.90,-3.0) (7.97,-5.4) (8.04,-3.4) (8.10,-1.4) (8.17,-2.7) (8.24,-2.4) (8.30,-1.1) (8.37,-2.2) (8.44,-1.9) (8.50,-0.4) (8.57,0.8) (8.64,1.5) (8.70,3.1) (8.77,2.3) (8.84,3.8) (8.90,1.8) (8.97,1.2) (9.03,1.0) (9.10,-1.8) (9.17,-2.3) (9.23,-0.3) (9.30,2.4) (9.37,2.7) (9.43,3.0) (9.50,2.8) (9.57,3.2) (9.63,3.2) (9.70,3.4) (9.77,3.9) (9.83,5.5) (9.90,4.9) (9.97,4.0) (10.03,3.9) (10.10,2.6) (10.16,2.9) (10.23,5.9) (10.30,8.9) (10.36,8.4) (10.43,4.5) (10.50,2.2) (10.56,-0.2) (10.63,-1.7) (10.70,-3.6) (10.76,-3.9) (10.83,-3.2) (10.90,-4.1) (10.96,-4.5) (11.03,-4.0) (11.10,-4.4) (11.16,-3.9) (11.23,-1.4) (11.30,-2.1) (11.36,-0.9) (11.43,-0.4) (11.49,-1.9) (11.56,-2.6) (11.63,-2.6) (11.69,-3.4) (11.76,-2.4) (11.83,-2.9) (11.89,-2.6) (11.96,-1.9) (12.03,-0.6) (12.09,0.7) (12.16,2.9) (12.23,5.4) (12.29,5.3) (12.36,1.1) (12.43,0.3) (12.49,0.7) (12.56,2.4) (12.63,4.7) (12.69,3.0) (12.76,2.3) (12.83,4.8) (12.89,5.5) (12.96,4.5) (13.02,3.8) (13.09,4.7) (13.16,6.2) (13.22,8.3) (13.29,7.5) (13.36,6.0) (13.42,4.5) (13.49,5.6) (13.56,6.3) (13.62,6.7) (13.69,6.7) (13.76,6.3) (13.82,7.8) (13.89,8.2) (13.96,7.2) (14.02,5.2) (14.09,6.5) (14.15,7.8) (14.22,8.9) (14.29,9.5) (14.35,7.2) (14.42,6.4) (14.49,7.8) (14.55,6.8) (14.62,6.8) (14.69,5.4) (14.75,4.5) (14.82,4.2) (14.89,4.9) (14.95,6.1)};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item One company, two stocks. Profits are split \key{60:40}
+        \pause
+        \item The gap should be \key{zero}. It reached more than 35\%
+        \pause
+        \item Each stock moves with the market where it \key{trades}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\muted{\small Redrawn from Froot \& Dabora (1999)}\end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Closed-end funds}
+  \vfill
+  A closed-end fund is a box of stocks that trades as \key{one} stock.
+  \begin{center}
+    \begin{tikzpicture}[y=0.0155cm]
+      \draw[mgrey] (0,0) -- (9,0);
+      \fill[mgrey!45] (1.2,0) rectangle (3.2,100); \node[above] at (2.2,100) {\$100}; \node[below] at (2.2,0) {The stocks in the box};
+      \uncover<2->{\fill[mblue!70] (5.8,0) rectangle (7.8,90); \node[above] at (6.8,90) {\$90}; \node[below] at (6.8,0) {The price of the box};}
+    \end{tikzpicture}\par
+    \vspace{0.1cm}
+    \muted{\small Example}
+  \end{center}
+  \begin{itemize}\setlength{\itemsep}{0.2em}
+    \item<3-> The discount moves with the \key{mood} of small investors
+    \item<4-> When activists attack the fund, the discount falls by about \key{half}
+  \end{itemize}
+  \vfill
+  \begin{center}
+    \muted{\small Lee, Shleifer \& Thaler (1991); Bradley et al.\ (2010)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Even Treasuries and Bitcoin}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.55cm}}l@{\hspace{0.55cm}}l@{}}
+      \muted{Same asset}                & \muted{Two prices}              & \muted{What stops the trade?} \\
+      \arrayrulecolor{mgrey}\hline
+      US Treasuries, November 2008      & New bond: 3.78\%                & Cash is scarce in a crisis \\
+      \muted{same payments, same date}  & Old bond: \key{4.14\%}          & \\
+      \pause
+      Bitcoin, early 2018               & Korea: over \key{40\%} more     & Hard to move money \\
+      \muted{the ``kimchi premium''}    & than in the US                  & out of the country
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Each gap stays open because something \key{blocks} the trade.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Example prices are made up. Results from the abstract of CEPR DP 21615
+\begin{frame}{Your turn: a prediction market}
+  \vfill
+  Will it happen? ``Yes'' pays \$1 if it does. ``No'' pays \$1 if it does not.
+  \begin{center}
+    \large ``Yes'' costs \key{\$0.55} \qquad ``No'' costs \key{\$0.42}
+  \end{center}
+  How do you make money for sure? What could go wrong?
+  \pause
+  \vspace{0.2cm}
+  \begin{itemize}\setlength{\itemsep}{0.4em}
+    \item Buy both for \$0.97 and receive \$1: \; $0.03/0.97 =$ \key{3.1\%}
+    \pause
+    \item But: fees, few shares at that price, and money locked up until the end
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    From my own research: the top 1\% of winning traders take \key{76.5\%} of the gains.\\
+    Winners wait with limit orders. Losers trade \key{right away}.\par
+    \vspace{0.15cm}
+    \muted{\small Akey, Gr\'egoire, Harvie \& Martineau (2026). 588 million trades on Polymarket}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 2. WHY DOESN'T IT CLOSE?
+% ============================================================
+\newconcept{Why Doesn't It Close?}{What stops the arbitrageurs?}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: three limits, three cases}
+  \vfill
+  Match each case with a limit to arbitrage from Lecture 3:
+  \vspace{0.3cm}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \muted{Case} & \muted{Limit} \\
+      \arrayrulecolor{mgrey}\hline
+      Palm: no shares to borrow                              & \uncover<2->{\key{Costs}} \\
+      Royal Dutch and Shell: the gap grows before it closes  & \uncover<3->{\key{Noise-trader risk}} \\
+      Short a car maker, and it invents a better battery     & \uncover<4->{\key{Fundamental risk}}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<5->{%
+  \begin{center}
+    With twin shares, there is no fundamental risk. You can still \key{lose}.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Trading with other people's money}
+  \vfill
+  You run a fund. You find a stock worth \$100 that trades at \$80, and you buy.
+  \vspace{0.4cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item The price falls to \$60. The opportunity is now \key{better}
+    \pause
+    \item Your clients see a loss of 25\%, and they \key{leave}
+    \pause
+    \item You must sell at \$60, and push the price \key{lower}
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Arbitrage is weakest when prices are \key{most wrong}.\par
+    \vspace{0.2cm}
+    \muted{Shleifer \& Vishny (1997)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Tiger vs.\ Soros: the dot-com bubble}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.5cm}}l@{\hspace{0.5cm}}l@{}}
+                           & \key{Tiger}            & \key{Soros} \\
+      \arrayrulecolor{mgrey}\hline
+      Tech stocks in 1999  & Sold almost all        & From under 20\% to about 60\% \\
+      \pause
+      Clients in late 1999 & Withdrew about 25\%    & Added new money \\
+      \pause
+      The ending           & Closed in March 2000   & Lost clients, but survived
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Tiger was \key{right}, but too early.}\par
+    \vspace{0.2cm}
+    \muted{Brunnermeier \& Nagel (2004)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Testing the limits to arbitrage}
+  \vfill
+  {\large If arbitrage is limited, mispricing should be larger where it is \key{harder}.\par}
+  \vspace{0.4cm}
+  \pause
+  \begin{enumerate}\setlength{\itemsep}{0.5em}
+    \item Sort stocks on how \key{hard} they are to arbitrage
+    \item Within each group, measure the anomaly
+  \end{enumerate}
+  \vspace{0.3cm}
+  \pause
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \muted{Stocks with a lot of their own risk} & \muted{Result} \\
+      \arrayrulecolor{mgrey}\hline
+      Long-term reversal & \key{Only} found there \\
+      \pause
+      Momentum           & No difference
+    \end{tabular}
+  \end{center}
+  \vfill
+  \begin{center}
+    \muted{McLean (2010)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 3. WRONG ANCHORS
+% ============================================================
+\newconcept{Wrong Anchors}{What do investors look at instead of value?}
+
+% ------------------------------------------------------------
+\begin{frame}{Lottery stocks}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \key{A lottery ticket} & \key{A lottery stock} \\
+      \arrayrulecolor{mgrey}\hline
+      Costs very little      & Low price \\
+      A tiny chance to win big & Very volatile, with a few huge gains \\
+      A bad deal on average  & \uncover<2->{\key{Lower returns} than other stocks}
+    \end{tabular}
+  \end{center}
+  \vfill
+  \uncover<3->{%
+  \begin{center}
+    Lecture 2: people \key{overweight} small probabilities. They overpay for a dream.\par
+    \vspace{0.2cm}
+    \muted{Kumar (2009)}
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: which stock did worse?}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{1cm}}r@{\hspace{1cm}}r@{}}
+      & \muted{Before} & \muted{After} \\
+      \arrayrulecolor{mgrey}\hline
+      Stock A & \$50    & \$45 \\
+      Stock B & \$1,000 & \$920
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    \key{A} lost 10\%. \; B lost 8\%, but \$80 \key{sounds} worse.
+  \end{center}
+  \vspace{0.2cm}
+  \pause
+  \begin{center}
+    Investors think in dollars, so low-priced stocks move \key{too much}.\\
+    When the share price doubles, volatility falls by 20--30\%.\par
+    \vspace{0.2cm}
+    \muted{Shue \& Townsend (2021)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Most stocks lose to T-bills}
+  \vfill
+  \begin{center}
+    {\large Fewer than \key{3 in 7} US stocks beat Treasury bills over their life.}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \pause
+    \item The most common outcome: a loss of \key{100\%}
+    \pause
+    \item About \key{4\%} of companies created all the wealth of the stock market
+    \pause
+    \item The \key{average} is pulled up by a few huge winners. The \key{median} stock is poor
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Pick one stock, and you probably miss the winners. So \key{diversify}.\par
+    \vspace{0.2cm}
+    \muted{Bessembinder (2018)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Everyone can't win}
+  \vfill
+  Ten electric-car makers. Each is priced as if it will win \key{30\%} of the market.
+  \vspace{0.2cm}
+  \pause
+  \begin{center}
+    {\Large $10 \times 30\% =$ \key{300\%}}
+  \end{center}
+  \vspace{0.2cm}
+  \pause
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item Each price may look fine \key{alone}. Together, they are impossible
+    \pause
+    \item At the peak, electric-car makers were worth about \$1.5 trillion,\\
+          with about \key{1/42} of the industry's sales
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    The \key{big market delusion}: right about the industry, wrong about the stocks.\par
+    \vspace{0.2cm}
+    \muted{\small Cornell \& Damodaran (2020); Arnott, Cornell \& Shepherd (2021). First example is made up}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Bars are stylized
+\begin{frame}{Too many firms just above 50\%}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{tikzpicture}[x=0.62cm,y=0.33cm,font=\small]
+        \draw[mgrey] (0,0) -- (10,0);
+        \foreach \i/\v in {0/4,1/3.9,2/3.8,3/3.7,4/2.2}
+          \fill[mgrey!45] (\i+0.1,0) rectangle (\i+0.9,\v);
+        \foreach \i/\v/\c in {5/7/mblue!75,6/3.7/mgrey!45,7/3.6/mgrey!45,8/3.6/mgrey!45,9/3.5/mgrey!45}
+          \fill[\c] (\i+0.1,0) rectangle (\i+0.9,\v);
+        \draw[mgrey,dashed] (5,0) -- (5,8);
+        \node[below] at (5,0) {50\%};
+        \node[below,mgrey] at (5,-1.3) {Share of sales from the ``hot'' industry};
+        \node[mgrey,anchor=south west] at (0,7.3) {Number of firms};
+      \end{tikzpicture}\par
+      \muted{\small Stylized}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item Above 50\%, a firm gets the \key{label} of that industry
+        \pause
+        \item Investors look at the label, so firms \key{push} their sales over the line
+        \pause
+        \item Without any trick, there would be \key{no jump} at 50\%
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{center}\muted{Chen, Cohen \& Lou (2016)}\end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 4. HONEST BACKTESTS
+% ============================================================
+\newconcept{Honest Backtests}{Could you really have earned this?}
+
+% ------------------------------------------------------------
+\begin{frame}{Five ways to fool yourself}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \key{Look-ahead}    & You use information that nobody had on that day \\
+      \pause
+      \key{Survivorship}  & Your data leave out the firms that died \\
+      \pause
+      \key{Data mining}   & You try 40 signals and report the best one \\
+      \pause
+      \key{Microcaps}     & The profit comes from stocks too small to trade \\
+      \pause
+      \key{Trading costs} & You trade every month, for free
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    All five make your strategy look \key{better} than it is.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: find the flaws}
+  \vfill
+  ``We take \alert<2->{today's S\&P 500 firms}. Each \alert<3->{January 1}, we buy the 50 firms with the highest
+  profit growth \alert<3->{in the year that just ended}. We tried several signals, and
+  \alert<4->{this one worked best}. It earns 25\% per year, \alert<5->{before costs}.''
+  \vspace{0.5cm}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \uncover<2->{\key{Survivorship}  & Today's members are the winners of the past} \\
+      \uncover<3->{\key{Look-ahead}    & Annual profits are reported weeks after January 1} \\
+      \uncover<4->{\key{Data mining}   & How many signals did they try?} \\
+      \uncover<5->{\key{Trading costs} & How much is left after costs?}
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The course on one slide}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l@{\hspace{0.6cm}}l@{\hspace{0.6cm}}l@{}}
+      \muted{Prices are\ldots} & \muted{Because investors\ldots}     & \muted{Evidence} \\
+      \arrayrulecolor{mgrey}\hline
+      \key{Too slow}           & Pay little attention, anchor        & Drift, momentum \\
+      \pause
+      \key{Too far}            & Extrapolate, follow the crowd       & Reversal, value, ``.com'' \\
+      \pause
+      \key{Just wrong}         & Look at the wrong number            & Palm, twin shares, lotteries
+    \end{tabular}
+  \end{center}
+  \vspace{0.3cm}
+  \pause
+  \begin{center}
+    And they \key{stay} wrong, because arbitrage is limited.
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Prices are hard to beat, even when they are \key{wrong}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What comes next: your group project}
+  \vfill
+  Propose a trading strategy, and test it honestly.
+  \vspace{0.4cm}
+  \begin{enumerate}\setlength{\itemsep}{0.7em}
+    \pause
+    \item \key{Hypothesis}: which bias, and why would prices be wrong?
+    \pause
+    \item \key{Method}: an event study, a long-short portfolio or a predictive regression
+    \pause
+    \item \key{Backtest}: check the five ways to fool yourself
+    \pause
+    \item \key{Doubt}: is it luck, risk or mispricing? Who stops you from trading it?
+  \end{enumerate}
+  \vfill
+  \pause
+  \begin{center}
+    Your grade does \key{not} depend on making a profit.
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}
