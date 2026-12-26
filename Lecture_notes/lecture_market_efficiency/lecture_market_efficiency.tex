@@ -1,0 +1,219 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{mgfd40theme}
+
+% Title slide: lecture name in blue, then the subtitle in black
+\setbeamercolor{title}{fg=mblue}
+\setbeamercolor{subtitle}{fg=mblack}
+\title{Lecture 3: {\mdseries Market Efficiency}}
+\subtitle{Is It Risk, Mispricing or Luck?}
+\author{Charles Martineau}
+\institute{MGFD40 \,\textbar\, UTSC \& Rotman}
+\date{}
+
+% Divider slide that opens a new concept: \newconcept{Title}{One line}
+\newcommand{\newconcept}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    {\huge #1\par}
+    \vspace{0.3cm}
+    {\color{mblue}\rule{2cm}{2pt}}\par
+    \vspace{0.4cm}
+    {\large #2\par}
+    \vfill
+  \end{frame}}
+
+\begin{document}
+
+% ============================================================
+% PART 0. OPENING
+% ============================================================
+\begin{frame}[plain]
+  \titlepage
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east] at ($(current page.south east)+(-0.8,0.6)$)
+      {\includegraphics[height=1.1cm]{uoft.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Roadmap}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+      \key{Market efficiency}   & What it means, and why it can fail \\
+      \key{Event studies}       & How do prices react to news? \\
+      \key{Risk or mispricing?} & What does a high return tell us? \\
+      \key{Or is it luck?}      & What if we searched too hard?
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ============================================================
+% PART 1. MARKET EFFICIENCY
+% ============================================================
+\newconcept{Market Efficiency}{Why doesn't someone fix the price?}
+
+% ------------------------------------------------------------
+\begin{frame}{Your turn: can you profit from good news?}
+  \vfill
+  {\large At 4:05 pm, a firm reports earnings far above expectations.\par}
+  \vspace{0.3cm}
+  {\large You buy the stock at the open the next morning.\par}
+  \vspace{0.7cm}
+  Do you expect to beat the market over the next month?
+  \vspace{0.3cm}
+  \begin{enumerate}\setlength{\itemsep}{0.4em}
+    \item[\key{A.}] Yes, the news is good
+    \item[\key{B.}] No, the price has already moved
+    \item[\key{C.}] No, the price has moved too much
+  \end{enumerate}
+  \vfill
+  \pause
+  \begin{center}
+    \muted{If the market is efficient, the answer is} \key{B}.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What is an efficient market?}
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      {\large A market where prices always \key{fully reflect} available information.\par}
+      \vspace{0.6cm}
+      \pause
+      The price is the best estimate of future cash flows, discounted for risk:
+      \[ P_t \;=\; \sum_{\tau=1}^{\infty} \frac{E_t[D_{t+\tau}]}{(1+r)^{\tau}} \]
+      \pause
+      \vspace{0.1cm}
+
+      Prices move only when there is \key{news}.
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \includegraphics[width=\textwidth,trim=300bp 0bp 0bp 40bp,clip]{fama.jpg}\par
+      \vspace{0.1cm}
+      \centering\muted{\small Eugene Fama (1970)}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Which information is in the price?}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}[box/.style={draw=mblue,line width=0.8pt,rounded corners=3pt}]
+      % Largest box first, so each form sits inside the next
+      \uncover<3->{
+        \draw[box] (0,0) rectangle (13,5.2);
+        \node[anchor=north west] at (0.2,5.05) {\key{Strong}: also private information};
+      }
+      \uncover<2->{
+        \draw[box,fill=white] (1,0.35) rectangle (12,4.2);
+        \node[anchor=north west] at (1.2,4.05)
+          {\key{Semi-strong}: all public information \muted{(earnings, filings, news)}};
+      }
+      \draw[box,fill=mlight] (2,0.7) rectangle (11,3.2);
+      \node at (6.5,2.2) {\key{Weak}: past prices and trading volume};
+      \node at (6.5,1.5) {\muted{Charts can't beat the market}};
+    \end{tikzpicture}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What efficiency does not say}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+      \muted{It does not say\ldots} & \muted{It says\ldots} \\
+      \arrayrulecolor{mgrey}\hline
+      Prices are always right      & Errors are \key{not predictable} \\
+      \pause
+      Nobody beats the market      & Nobody does it \key{reliably}, after risk and costs \\
+      \pause
+      All returns are the same     & Higher returns pay for \key{higher risk}
+    \end{tabular}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Three pillars of market efficiency}
+  \vfill
+  \begin{center}
+    \large
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+      \key{Rational investors}   & Nobody makes mistakes \\
+      \key{Uncorrelated errors}  & Mistakes cancel out \\
+      \key{Unlimited arbitrage}  & Someone trades against the mistakes
+    \end{tabular}
+  \end{center}
+  \vspace{0.5cm}
+  \pause
+  \begin{center}
+    {\large \key{One} pillar is enough to keep prices right.}\par
+    \pause
+    \vspace{0.3cm}
+    Lecture 2 shook the first two: investors make mistakes,\\ and they often make the \key{same} ones.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Why arbitrage is limited}
+  \vfill
+  You are sure a stock is overpriced, so you sell it short. What can go wrong?
+  \vspace{0.5cm}
+  \begin{itemize}\setlength{\itemsep}{0.8em}
+    \pause
+    \item \key{Fundamental risk}: good news arrives, and the price rises
+    \pause
+    \item \key{Noise-trader risk}: the price gets even more wrong first
+    \pause
+    \item \key{Costs}: the stock is expensive or impossible to borrow
+  \end{itemize}
+  \vfill
+  \pause
+  \begin{center}
+    Most arbitrageurs also trade with \key{other people's money}.\\
+    Clients may leave just when the opportunity is best.\par
+    \vspace{0.2cm}
+    \muted{Shleifer \& Vishny (1997)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Tiger vs.\ Soros: the dot-com bubble}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.5cm}}l@{\hspace{0.5cm}}l@{}}
+                          & \key{Tiger}                       & \key{Soros} \\
+      \arrayrulecolor{mgrey}\hline
+      Tech stocks in 1999 & Sold almost all           & From under 20\% to about 60\% \\
+      \pause
+      Clients in late 1999 & Withdrew about 25\%    & Added new money \\
+      \pause
+      The ending           & Closed in March 2000             & Lost clients, but survived
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    {\large Tiger was \key{right}, but too early.}\par
+    \vspace{0.2cm}
+    \muted{Brunnermeier \& Nagel (2004)}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}
