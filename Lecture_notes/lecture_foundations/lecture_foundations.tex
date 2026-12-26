@@ -15,6 +15,18 @@
 \institute{MGFD40 \,\textbar\, UTSC \& Rotman}
 \date{}
 
+% Divider slide that opens a new concept: \newconcept{Title}{One line}
+\newcommand{\newconcept}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    {\huge #1\par}
+    \vspace{0.3cm}
+    {\color{mblue}\rule{2cm}{2pt}}\par
+    \vspace{0.4cm}
+    {\large #2\par}
+    \vfill
+  \end{frame}}
+
 \begin{document}
 
 % ============================================================
@@ -50,6 +62,9 @@
 % ============================================================
 % PART 1. THE RATIONAL BENCHMARK
 % ============================================================
+\newconcept{Expected Utility}{How people should choose}
+
+% ------------------------------------------------------------
 \begin{frame}{What does ``rational'' mean?}
   \vfill
   \begin{enumerate}\setlength{\itemsep}{1em}
@@ -448,6 +463,9 @@
 % ============================================================
 % PART 2. PROSPECT THEORY
 % ============================================================
+\newconcept{Prospect Theory}{How people actually choose}
+
+% ------------------------------------------------------------
 \begin{frame}{Kahneman \& Tversky (1979)}
   \vfill
   \begin{center}
@@ -1000,6 +1018,9 @@
 % ================= END OF WEEK 1 / START OF WEEK 2 ==========
 % PART 4. HEURISTICS AND OVERCONFIDENCE
 % ============================================================
+\newconcept{Heuristics and Biases}{How mental shortcuts lead to mistakes}
+
+% ------------------------------------------------------------
 \begin{frame}{Where the study of biases comes from}
   \vfill
   \begin{columns}[c,onlytextwidth]
@@ -1293,6 +1314,9 @@
 % ============================================================
 % Hirshleifer & Shumway: 0.088% between fully overcast and sunny days.
 % Edmans et al. (2022): +8.1 bps same week, -7.0 bps next week, per 1 SD.
+\newconcept{Mood and Markets}{How feelings can move prices}
+
+% ------------------------------------------------------------
 \begin{frame}{Can mood move markets?}
   \vfill
   \begin{columns}[T]
