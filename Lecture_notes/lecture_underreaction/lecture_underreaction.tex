@@ -1,5 +1,6 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{mgfd40theme}
+\usetikzlibrary{decorations.pathreplacing}
 
 % Title slide: lecture name in blue, then the subtitle in black
 \setbeamercolor{title}{fg=mblue}
@@ -126,16 +127,18 @@
   \begin{center}
     \begin{tikzpicture}
       \foreach \i/\c in {1/mgrey!35,2/mlight,3/mlight,4/mlight,5/mblue!70}
-        \fill[\c] ({(\i-1)*2.2},0) rectangle ({(\i-1)*2.2+2},1);
-      \foreach \i in {1,...,5} \node at ({(\i-1)*2.2+1},0.5) {Group \i};
+        \fill[\c] ({(\i-1)*2.2},0) rectangle ({(\i-1)*2.2+2},0.8);
+      \foreach \i in {1,...,5} \node at ({(\i-1)*2.2+1},0.4) {Group \i};
       \node[below] at (1,0) {\muted{Past losers}};
       \node[below] at (9.8,0) {\muted{Past winners}};
-      \node[above] at (1,1) {Sell};
-      \node[above] at (9.8,1) {\key{Buy}};
+      \node[below] at (1,-0.45) {\strut Sell};
+      \node[below] at (9.8,-0.45) {\strut\key{Buy}};
+      \draw[decorate,decoration={brace,amplitude=6pt},thick,mgrey] (0,0.95) -- (10.8,0.95)
+        node[midway,above=7pt,black] {We sort stocks based on past performance};
     \end{tikzpicture}
   \end{center}
-  \vspace{0.2cm}
-  \begin{enumerate}\setlength{\itemsep}{0.4em}
+  \vspace{-0.1cm}
+  \begin{enumerate}\setlength{\itemsep}{0.15em}
     \pause
     \item \key{Rank} all stocks each month on a signal, such as past returns
     \pause
@@ -145,7 +148,7 @@
     \pause
     \item The result is one \key{long-short} return per month.
     \pause
-    \item Why is this also called a zero-cost sorted portfolio?
+    \item[Q:] Why is this also called a zero-cost sorted portfolio?
   \end{enumerate}
 \end{frame}
 
@@ -318,7 +321,7 @@
 \begin{frame}{Testing a mechanism}
   \vfill
   \begin{center}
-    {\large If factor X causes it, it should be \key{stronger where X is stronger}.}
+    {\large If factor X causes momentum, it should be \key{stronger where X is stronger}.}
   \end{center}
   \vspace{0.5cm}
   \pause
@@ -459,30 +462,50 @@
 \end{frame}
 
 % ------------------------------------------------------------
+% Original Figure 1 of Cohen & Frazzini (2008)
 \begin{frame}{Customers and suppliers}
-  \vfill
+  \vspace{-0.1cm}
   Coastcast makes golf-club heads. \key{Half} of its sales go to Callaway.
-  \vspace{0.1cm}
-  \begin{itemize}\setlength{\itemsep}{0.5em}
-    \pause
-    \item Callaway warns about profits: its stock falls 30\% in two days
-    \pause
-    \item Coastcast: \key{no reaction}. It falls two months later
-  \end{itemize}
-  \vspace{0.1cm}
-  \pause
-  On average, when news hits a customer, the supplier's price moves:
-  \begin{center}
-    \begin{tikzpicture}
-      \fill[mblue!70] (0,0) rectangle (6.6,0.8); \fill[mlight] (6.6,0) rectangle (11,0.8);
-      \node[white] at (3.3,0.4) {60\% right away}; \node at (8.8,0.4) {40\% over six months};
-    \end{tikzpicture}
-  \end{center}
   \vfill
-  \pause
-  \begin{center}
-    The link is public, but it takes attention to see it. \; \muted{Cohen \& Frazzini (2008)}
-  \end{center}
+  \begin{columns}[c]
+    \begin{column}{0.64\textwidth}
+      \includegraphics[width=\textwidth,height=4.95cm,keepaspectratio]{cohen_frazzini_2008_fig1.png}\\
+      \muted{\footnotesize Cohen \& Frazzini (2008), Figure 1}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \pause
+        \item June 8: Callaway warns about profits and falls 30\% in two days
+        \pause
+        \item Coastcast: \key{no reaction}. It falls only in July
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Original Figure 2 of Cohen & Frazzini (2008); numbers in the bullets are read from the figure
+\begin{frame}{Customer momentum}
+  \vspace{-0.1cm}
+  Buy suppliers whose customers did well, sell suppliers whose customers did badly.
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \includegraphics[width=\textwidth,height=4.95cm,keepaspectratio]{cohen_frazzini_2008_fig2.png}\\
+      \muted{\footnotesize Cohen \& Frazzini (2008), Figure 2}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \pause
+        \item Month 0: customers reach 9\%, suppliers only 6\%
+        \pause
+        \item Suppliers need almost \key{a year} to catch up
+        \pause
+        \item The link is public, but it takes attention to see it
+      \end{itemize}
+    \end{column}
+  \end{columns}
   \vfill
 \end{frame}
 
