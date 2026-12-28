@@ -312,7 +312,7 @@
   \vfill
   \pause
   
-  $Rightarrow$ All three predict the \key{same} drift. How do we tell them apart?
+  $\Rightarrow$ All three predict the \key{same} drift. How do we tell them apart?
 
   \vfill
 \end{frame}
@@ -374,58 +374,29 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Friday news}
-  \vfill
-  Do investors read earnings news on a Friday afternoon?
+\begin{frame}{Limited attention: related papers}
   \begin{center}
-    \begin{tikzpicture}[y=0.0088cm]
-      \draw[mgrey] (0,0) -- (12.4,0);
-      \foreach \x/\v/\c/\l in {1.2/100/mgrey!45/Other days,3.6/85/mblue!75/Friday}{
-        \fill[\c] (\x-0.7,0) rectangle (\x+0.7,\v); \node[above] at (\x,\v) {\v}; \node[below] at (\x,0) {\l};}
-      \node at (2.4,236) {Reaction on the day};
-      \uncover<2->{
-        \foreach \x/\v/\c/\l in {8.6/100/mgrey!45/Other days,11/170/mblue!75/Friday}{
-          \fill[\c] (\x-0.7,0) rectangle (\x+0.7,\v); \node[above] at (\x,\v) {\v}; \node[below] at (\x,0) {\l};}
-        \node at (9.8,236) {Drift afterwards};}
-    \end{tikzpicture}\par
-    \vspace{0.1cm}
-    \muted{\small Other days $=$ 100}
-  \end{center}
-  \vfill
-  \uncover<3->{%
-  \begin{center}
-    A \key{smaller} reaction today, and a \key{larger} drift later: the news was missed.\par
-    \vspace{0.2cm}
-    \muted{DellaVigna \& Pollet (2009)}
-  \end{center}}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Busy days}
-  \vfill
-  Some days, hundreds of firms announce earnings at once.
-  \begin{center}
-    \begin{tikzpicture}[y=0.26cm]
-      \draw[mgrey] (0,0) -- (8,0);
-      \foreach \x/\v/\c/\l in {2/2.7/mgrey!45/Quiet days,6/7.2/mblue!75/Busy days}{
-        \fill[\c] (\x-1,0) rectangle (\x+1,\v); \node[above] at (\x,\v) {\v\%}; \node[below] at (\x,0) {\l};}
-    \end{tikzpicture}\par
-    \vspace{0.1cm}
-    \muted{\small Buy good news, sell bad news: return per year}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    The more news there is, the \key{less} attention each firm gets.\par
-    \vspace{0.2cm}
-    \muted{Hirshleifer, Lim \& Teoh (2009)}
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}l@{\hspace{0.7cm}}l@{}}
+      \muted{When investors are distracted} & \\
+      \arrayrulecolor{mgrey}\hline
+      Hirshleifer, Lim \& Teoh (2009)      & \key{Busy days}: many firms announce, larger drift \\
+      DellaVigna \& Pollet (2009)          & \key{Friday} earnings news: weaker reaction, larger drift \\
+      Peress \& Schmidt (2020)             & \key{Sensational news on TV}: retail investors trade less \\
+      Kempf, Manconi \& Spalt (2017)       & \key{Distracted shareholders}: worse acquisitions \\[0.25cm]
+      \muted{Limited attention in general} & \\
+      \hline
+      Da, Engelberg \& Gao (2011)          & \key{Google searches}: prices rise, then reverse \\
+      Da, Gurun \& Warachka (2014)         & \key{News in small pieces}: stronger momentum \\
+      Ben-Rephael, Da \& Israelsen (2017)  & \key{Bloomberg searches}: institutions miss it, prices drift
+    \end{tabular}
   \end{center}
   \vfill
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Reading an interaction term}
+\begin{frame}{How to test for weaker reaction to news}
   \vfill
   Is the reaction to earnings news weaker on Fridays?
   \[ CAR_i \;=\; a + b\,Surprise_i + c\,Friday_i + \key{d}\,(Surprise_i \times Friday_i) + e_i \]
@@ -456,14 +427,14 @@
   \vfill
   \pause
   \begin{center}
-    \key{$d$} is the test of the mechanism: does attention change the reaction?
+    \key{$d$} is the loading (coefficient) that test the mechanism
   \end{center}
   \vfill
 \end{frame}
 
 % ------------------------------------------------------------
 % Original Figure 1 of Cohen & Frazzini (2008)
-\begin{frame}{Customers and suppliers}
+\begin{frame}{Customers and suppliers (Cohen \& Frazzini, 2008)}
   \vspace{-0.1cm}
   Coastcast makes golf-club heads. \key{Half} of its sales go to Callaway.
   \vfill
@@ -486,14 +457,13 @@
 
 % ------------------------------------------------------------
 % Original Figure 2 of Cohen & Frazzini (2008); numbers in the bullets are read from the figure
-\begin{frame}{Customer momentum}
+\begin{frame}{Customer momentum (Cohen \& Frazzini, 2008)}
   \vspace{-0.1cm}
   Buy suppliers whose customers did well, sell suppliers whose customers did badly.
   \vfill
   \begin{columns}[c]
     \begin{column}{0.62\textwidth}
       \includegraphics[width=\textwidth,height=4.95cm,keepaspectratio]{cohen_frazzini_2008_fig2.png}\\
-      \muted{\footnotesize Cohen \& Frazzini (2008), Figure 2}
     \end{column}
     \begin{column}{0.35\textwidth}
       \begin{itemize}\setlength{\itemsep}{0.8em}
