@@ -187,28 +187,16 @@
 \end{frame}
 
 % ------------------------------------------------------------
-% Jegadeesh & Titman (2001), Table I, all stocks, 1965-1998
+% Original Table I of Jegadeesh & Titman (2001)
 \begin{frame}{Winners keep winning}
-  \vfill
-  Sort on the last six months, then hold for six months:
+  \vspace{-0.1cm}
   \begin{center}
-    \begin{tikzpicture}[y=1.35cm]
-      \draw[mgrey] (0,0) -- (11.4,0);
-      \foreach \i/\v/\c in {1/0.42/mgrey!60,2/0.90/mlight,3/1.05/mlight,4/1.11/mlight,5/1.13/mlight,6/1.17/mlight,7/1.19/mlight,8/1.28/mlight,9/1.39/mlight,10/1.65/mblue!75}{
-        \fill[\c] ({\i*1.1-0.7},0) rectangle ({\i*1.1+0.1},\v);
-        \node[above,font=\small] at ({\i*1.1-0.3},\v) {\v};
-      }
-      \node[below] at (0.8,0) {Losers};
-      \node[below] at (10.7,0) {\key{Winners}};
-      \node[mgrey,anchor=west,font=\small] at (0,2.05) {Return per month (\%)};
-    \end{tikzpicture}
+    \includegraphics[height=4.9cm]{jt2001_portfolios.png}
   \end{center}
   \vfill
   \pause
   \begin{center}
-    Winners minus losers: \key{1.23\%} per month, $t = 6.46$\par
-    \vspace{0.15cm}
-    \muted{\small Jegadeesh \& Titman (1993, 2001). US stocks, 1965--1998}
+    Winners minus losers: \key{1.23\%} per month, $t = 6.46$. \; \muted{Jegadeesh \& Titman (2001)}
   \end{center}
   \vfill
 \end{frame}
