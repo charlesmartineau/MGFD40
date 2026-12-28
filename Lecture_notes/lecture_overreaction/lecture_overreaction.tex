@@ -5,7 +5,6 @@
 \setbeamercolor{title}{fg=mblue}
 \setbeamercolor{subtitle}{fg=mblack}
 \title{Lecture 5: {\mdseries Overreaction}}
-\subtitle{When Do Prices Go Too Far?}
 \author{Charles Martineau}
 \institute{MGFD40 \,\textbar\, UTSC \& Rotman}
 \date{}
@@ -53,62 +52,12 @@
 % ============================================================
 % PART 1. PRICES THAT GO TOO FAR
 % ============================================================
-\newconcept{Overreaction}{When do prices go too far?}
+\newconcept{Overreaction}{Prices overshoot and then reverse}
 
-% ------------------------------------------------------------
-% Own calculation, Kenneth French data library: 10 portfolios on prior (2-12) and prior (13-60) returns,
-% value weighted, top minus bottom decile, 1931:01-2026:10. t = 4.3 and -2.3
-\begin{frame}{Too slow, then too far}
-  \vfill
-  Buy past winners, sell past losers. How do you define ``past''?
-  \begin{center}
-    \begin{tikzpicture}[y=1.35cm]
-      \draw[mgrey] (0,0) -- (10,0);
-      \fill[mblue!75] (1.5,0) rectangle (3.5,1.02);
-      \node[above] at (2.5,1.02) {$+$1.02\%};
-      \node[below] at (2.5,0) {Last year};
-      \uncover<2->{
-        \fill[mgrey!60] (6.5,0) rectangle (8.5,-0.44);
-        \node[below] at (7.5,-0.44) {$-$0.44\%};
-        \node[above] at (7.5,0) {The four years before that};}
-    \end{tikzpicture}\par
-    \vspace{0.1cm}
-    \muted{\small Return per month, US stocks, 1931--2026. Own calculation with Kenneth French's data}
-  \end{center}
-  \vfill
-  \uncover<3->{%
-  \begin{center}
-    Over months, prices \key{continue}. Over years, they \key{reverse}.
-  \end{center}}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Your turn: the best or the worst?}
-  \vfill
-  \begin{center}
-    {\large You must hold one portfolio for the next \key{three years}:}
-  \end{center}
-  \vspace{0.3cm}
-  \begin{center}
-    \large
-    \renewcommand{\arraystretch}{1.7}
-    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
-      \key{A} & The 35 best stocks of the last three years \\
-      \key{B} & The 35 worst stocks of the last three years
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    Which one do you choose? Which one would your \key{friends} choose?
-  \end{center}
-  \vfill
-\end{frame}
 
 % ------------------------------------------------------------
 % Original Figure 1 of De Bondt & Thaler (1985)
-\begin{frame}{Losers become winners}
+\begin{frame}{Losers become winners (De Bondt \& Thaler, 1985)}
   \vfill
   \begin{columns}[c]
     \begin{column}{0.6\textwidth}
