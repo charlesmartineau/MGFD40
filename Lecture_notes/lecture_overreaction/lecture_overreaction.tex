@@ -1,5 +1,6 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{mgfd40theme}
+\usetikzlibrary{decorations.pathreplacing}
 
 % Title slide: lecture name in blue, then the subtitle in black
 \setbeamercolor{title}{fg=mblue}
@@ -54,6 +55,38 @@
 % ============================================================
 \newconcept{Overreaction}{Prices overshoot and then reverse}
 
+% ------------------------------------------------------------
+% Method of De Bondt & Thaler (1985): NYSE stocks, 36-month formation and test periods, 16 non-overlapping rounds
+\begin{frame}{De Bondt \& Thaler (1985): does the market overreact?}
+  \vspace{-0.1cm}
+  If investors overreact, extreme past losers are \key{too cheap} and winners \key{too expensive}.
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}
+      \fill[mlight] (0,0) rectangle (5.4,0.8); \fill[mblue!70] (5.6,0) rectangle (11,0.8);
+      \node at (2.7,0.4) {Past 3 years}; \node[white] at (8.3,0.4) {Next 3 years};
+      \draw[decorate,decoration={brace,amplitude=6pt},thick,mgrey] (0,0.95) -- (5.4,0.95)
+        node[midway,above=7pt,black] {\strut Sort on past performance};
+      \draw[decorate,decoration={brace,amplitude=6pt},thick,mgrey] (5.6,0.95) -- (11,0.95)
+        node[midway,above=7pt,black] {\strut Hold and measure returns};
+    \end{tikzpicture}
+  \end{center}
+  \vfill
+  \begin{enumerate}\setlength{\itemsep}{0.25em}
+    \pause
+    \item \key{Rank} NYSE stocks on their three-year return, minus the market
+    \pause
+    \item \key{Group}: the 35 best are the winners, the 35 worst are the losers
+    \pause
+    \item \key{Hold}: buy the losers, short-sell the winners, for three years
+    \pause
+    \item \key{Repeat} every three years, from 1933 to 1980, and average
+    \pause
+    \item[Q:] How is this different from the momentum strategy?
+  \end{enumerate}
+  \vfill
+\end{frame}
+
 
 % ------------------------------------------------------------
 % Original Figure 1 of De Bondt & Thaler (1985)
@@ -86,6 +119,26 @@
 \end{frame}
 
 % ------------------------------------------------------------
+\begin{frame}{CAR or BHAR: two ways to measure long-run returns}
+  \vfill
+  Abnormal return: \; $AR_t = R_t - E[R_t]$ \; \muted{(here, $E[R_t]$ is the market return)}
+  \vfill
+  \pause
+  \key{Cumulative abnormal return}: \key{add} the abnormal returns
+  \[ CAR \;=\; \sum_{t} AR_t \;=\; \sum_{t} \left(R_t - E[R_t]\right) \]
+  \vfill
+  \pause
+  \key{Buy-and-hold abnormal return}: \key{compound} each return, then compare
+  \[ BHAR \;=\; \underbrace{\prod_{t} (1+R_t)}_{\text{\small hold the stock}} \;-\; \underbrace{\prod_{t} (1+E[R_t])}_{\text{\small hold the market}} \]
+  \vfill
+  \pause
+  \begin{center}
+    De Bondt \& Thaler use the CAR. A real investor earns the \key{BHAR}.
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Your turn: CAR or BHAR?}
   \vfill
   \key{CAR} adds the abnormal returns. \key{BHAR} compounds, like a real investor.
@@ -114,13 +167,13 @@
 % ------------------------------------------------------------
 \begin{frame}{The longer the window, the harder the test}
   \vfill
-  Suppose your model of the normal return is wrong by just \key{0.3\% per month}:
+  Losers may be riskier than the market. Suppose they should earn \key{0.3\% more per month}, but we subtract only the market return:
   \vspace{0.3cm}
   \begin{center}
     \large
     \renewcommand{\arraystretch}{1.6}
     \begin{tabular}{@{}l@{\hspace{1.2cm}}r@{}}
-      \muted{Event window} & \muted{Error in the CAR} \\
+      \muted{Event window} & \muted{CAR with no mispricing} \\
       \arrayrulecolor{mgrey}\hline
       3 days    & 0.04\% \\
       \pause
@@ -132,7 +185,7 @@
   \vfill
   \pause
   \begin{center}
-    Over three years, a ``reversal'' can just be the \key{wrong model}. Risk again?
+    Over three years, a ``reversal'' can just be a \key{reward for risk}.
   \end{center}
   \vfill
 \end{frame}
