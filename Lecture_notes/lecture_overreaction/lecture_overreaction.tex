@@ -1,5 +1,6 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{mgfd40theme}
+\usepackage{mathtools}
 \usetikzlibrary{decorations.pathreplacing}
 
 % Title slide: lecture name in blue, then the subtitle in black
@@ -165,35 +166,8 @@
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{The longer the window, the harder the test}
+\begin{frame}{What's behind overreaction? Investors extrapolate}
   \vfill
-  Losers may be riskier than the market. Suppose they should earn \key{0.3\% more per month}, but we subtract only the market return:
-  \vspace{0.3cm}
-  \begin{center}
-    \large
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{1.2cm}}r@{}}
-      \muted{Event window} & \muted{CAR with no mispricing} \\
-      \arrayrulecolor{mgrey}\hline
-      3 days    & 0.04\% \\
-      \pause
-      1 year    & 3.6\% \\
-      \pause
-      3 years   & \key{10.8\%}
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    Over three years, a ``reversal'' can just be a \key{reward for risk}.
-  \end{center}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Why? Investors extrapolate}
-  \vfill
-  Six decades of surveys: what return do investors expect next year?
   \vspace{0.4cm}
   \begin{center}
     \large
@@ -215,35 +189,13 @@
   \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{Boring beats exciting}
-  \vfill
-  \key{Glamour}: high price, fast growth. \; \key{Value}: low price, slow growth.
-  \begin{center}
-    \begin{tikzpicture}[y=0.175cm]
-      \draw[mgrey] (0,0) -- (9,0);
-      \foreach \x/\v/\l in {2.2/7.6/Price-to-earnings,6.8/11/Market-to-book}{
-        \fill[mblue!70] (\x-1,0) rectangle (\x+1,\v); \node[above] at (\x,\v) {\v\%}; \node[below] at (\x,0) {\l};}
-    \end{tikzpicture}\par
-    \vspace{0.1cm}
-    \muted{\small Value minus glamour, return per year}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    Investors expect growth to \key{last}. It fades sooner than they think.\par
-    \vspace{0.2cm}
-    \muted{Lakonishok, Shleifer \& Vishny (1994)}
-  \end{center}
-  \vfill
-\end{frame}
 
 % ------------------------------------------------------------
 % Own calculation, Kenneth French data library: 25 portfolios on size and prior (13-60) return,
 % value weighted, bottom minus top reversal quintile, 1931:01-2026:10
 \begin{frame}{Double sorts: is it just small stocks?}
   \vfill
-  Losers have fallen, so they are often \key{small}. Is reversal a size effect?
+  Losers for which their prices have fallen, so they are often \key{small}. Is reversal a size effect?
   \vspace{0.3cm}
   \pause
   \begin{enumerate}\setlength{\itemsep}{0.3em}
@@ -270,38 +222,15 @@
   \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{Another double sort: size and junk}
-  \vfill
-  Do small stocks beat large ones?
-  \begin{center}
-    \begin{tikzpicture}[y=0.33cm]
-      \draw[mgrey] (0,0) -- (9,0);
-      \fill[mgrey!45] (1.2,0) rectangle (3.2,1.7); \node[above] at (2.2,1.7) {1.7\%}; \node[below] at (2.2,0) {All stocks};
-      \uncover<2->{\fill[mblue!70] (5.8,0) rectangle (7.8,5.9); \node[above] at (6.8,5.9) {5.9\%}; \node[below] at (6.8,0) {Holding quality fixed};}
-    \end{tikzpicture}\par
-    \vspace{0.1cm}
-    \muted{\small Small minus large, return per year}
-  \end{center}
-  \vfill
-  \uncover<3->{%
-  \begin{center}
-    Many small stocks are \key{junk}: exciting, unprofitable and overpriced.\par
-    \vspace{0.2cm}
-    \muted{Asness et al.\ (2018)}
-  \end{center}}
-  \vfill
-\end{frame}
-
 % ============================================================
 % PART 2. REACTING TO NOTHING
 % ============================================================
 \newconcept{Reacting to Nothing}{What if there is no news?}
 
 % ------------------------------------------------------------
-\begin{frame}{Old news, again}
+\begin{frame}{Stale news}
   \vfill
-  Remember EntreMed? The whole stock market does it too.
+  Remember EntreMed example? That's an example of reacting to stale/old news. Here is another example:
   \vspace{0.4cm}
   \begin{itemize}\setlength{\itemsep}{0.8em}
     \pause
@@ -314,34 +243,57 @@
   \vfill
   \pause
   \begin{center}
-    Buying before the good releases, and selling before the bad ones: nearly \key{8\%} per year.\par
+    Trade ahead of the release, then bet on the reversal: nearly \key{8\%} per year.\par
     \vspace{0.2cm}
-    \muted{Gilbert et al.\ (2012)}
+    \muted{\footnotesize Gilbert, Kogan, Lochstoer \& Ozyildirim (2012). Investor Inattention and the Market Impact\\
+    of Summary Statistics. \textit{Management Science}, 58(2), 336--350.}
   \end{center}
   \vfill
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Just add ``.com''}
+% Equation (1) and the original Table 2 (header and S&P 500 row) of Gilbert et al. (2012)
+\begin{frame}{Stale news: how do they test it?}
+  \vspace{-0.1cm}
+  For each window $i$ around the release on date $t$:
+  \[ R_{t,i} \;=\; \gamma_i + \key{\delta_i}\,\underbrace{\left(\Delta LEI_t - E[\Delta LEI_t]\right)}_{\mathclap{\text{\small surprise: actual minus analyst forecast}}} \;+\; \varepsilon_{t,i} \]
+  \pause
+  If markets are efficient, old news does nothing: \key{$\delta_i = 0$} in every window.
   \vfill
-  In 1998 and 1999, 95 companies added an internet word to their name.
   \pause
   \begin{center}
-    {\huge \key{$+$74\%}}\par
-    \vspace{0.2cm}
-    \muted{Average abnormal return over the ten days around the announcement}
+    \includegraphics[width=0.98\textwidth]{gilbert_2012_table2.png}\par
+    \muted{\footnotesize Gilbert et al.\ (2012), Table 2. Estimates of $\delta_i$ (standard error / $R^2$). 116 releases, 1997--2009}
   \end{center}
-  \vspace{0.3cm}
-  \begin{itemize}\setlength{\itemsep}{0.4em}
-    \pause
-    \item True even for firms with \key{no internet business}
-    \pause
-    \item The price did \key{not} fall back quickly: mispricing can last
-  \end{itemize}
   \vfill
+  \pause
   \begin{center}
-    \muted{Cooper, Dimitrov \& Rau (2001)}
+    Prices move with the surprise, then \key{reverse}. The net effect is zero.
   \end{center}
+\end{frame}
+
+% ------------------------------------------------------------
+% Original Figure 1 of Cooper, Dimitrov & Rau (2001)
+\begin{frame}{Just add ``.com''}
+  \vspace{-0.1cm}
+  In 1998 and 1999, 95 companies added an internet word to their name.
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \includegraphics[width=\textwidth,height=4.85cm,keepaspectratio]{cooper_dimitrov_rau_2001.png}\\
+      \muted{\footnotesize Cooper, Dimitrov \& Rau (2001), Figure 1}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \pause
+        \item \key{$+$74\%} abnormal return over the ten days around the announcement
+        \pause
+        \item True even for firms with \key{no internet business}
+        \pause
+        \item The price did \key{not} fall back quickly: mispricing can last
+      \end{itemize}
+    \end{column}
+  \end{columns}
   \vfill
 \end{frame}
 
@@ -363,36 +315,12 @@
   \begin{center}
     The news says \key{nothing} about these firms. Their prices should not move.\par
     \vspace{0.2cm}
-    \muted{Rashes (2001)}
+    \muted{\footnotesize MCI: Rashes (2001). Massively Confused Investors Making Conspicuously Ignorant Choices\\
+    (MCI--MCIC). \textit{Journal of Finance}, 56(5), 1911--1927.}
   \end{center}
   \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{Placebo tests}
-  \vfill
-  \begin{center}
-    {\large What should \key{not} move the price, if your story is right?}
-  \end{center}
-  \vspace{0.4cm}
-  \pause
-  \begin{center}
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
-      \muted{Your claim}                          & \muted{A placebo} \\
-      \arrayrulecolor{mgrey}\hline
-      The name change moved the price             & \uncover<3->{Name changes with \key{no} internet word} \\
-      The ticker confused investors               & \uncover<4->{Other bond funds on the \key{same day}} \\
-      The news moved the price                    & \uncover<5->{The same stock on \key{random days}}
-    \end{tabular}
-  \end{center}
-  \vfill
-  \uncover<6->{%
-  \begin{center}
-    If the placebo ``works'' too, your result is \key{not} what you think it is.
-  \end{center}}
-  \vfill
-\end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{Fire sales}
