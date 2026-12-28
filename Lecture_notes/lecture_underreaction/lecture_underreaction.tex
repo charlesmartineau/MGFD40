@@ -5,7 +5,6 @@
 \setbeamercolor{title}{fg=mblue}
 \setbeamercolor{subtitle}{fg=mblack}
 \title{Lecture 4: {\mdseries Underreaction}}
-\subtitle{Why Do Prices Move Too Slowly?}
 \author{Charles Martineau}
 \institute{MGFD40 \,\textbar\, UTSC \& Rotman}
 \date{}
@@ -42,9 +41,8 @@
     \large
     \renewcommand{\arraystretch}{1.7}
     \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
-      \key{Momentum} & Do winners keep winning? \\
-      \key{Why so slow?} & What makes investors react late? \\
-      \key{Hidden news} & What if nobody reads it?
+      \key{Momentum} & Definition, evidence and crashes \\
+      \key{Why so slow?} & What makes investors react late?
     \end{tabular}
   \end{center}
   \vfill
@@ -53,14 +51,15 @@
 % ============================================================
 % PART 1. MOMENTUM
 % ============================================================
-\newconcept{Momentum}{Do winners keep winning?}
+\newconcept{Momentum}{Do winners keep winning? Do losers keep losing? \\ Momentum strategy: Buy past winners and sell past losers.
+}
 
 % ------------------------------------------------------------
 \begin{frame}{Two kinds of momentum}
   \vfill
   \begin{center}
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{0.7cm}}l@{\hspace{0.7cm}}l@{}}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l@{\hspace{0.38cm}}l@{\hspace{0.38cm}}l@{}}
       & \key{Time series} & \key{Cross-sectional} \\
       \arrayrulecolor{mgrey}\hline
       \muted{Compare a stock with\ldots} & Its \key{own} past            & \key{Other} stocks \\
@@ -68,24 +67,22 @@
       \muted{Buy if\ldots}               & Its return was positive & It beat the others \\
       \muted{Sell if\ldots}              & Its return was negative & It trailed the others \\
       \pause
-      \muted{Your position}              & Can be all long, or all short & Half long, half short
+      \muted{Your position}              & Can be all long, or all short & Half long, half short \\
+      \pause
+      \muted{Strategy}              & Will it go \key{up}? & Will it \key{beat the others}? \\
+      \pause
+      \muted{Classic paper}              & {\small Moskowitz, Ooi \& Pedersen (2012)} & {\small Jegadeesh \& Titman (1993)}
     \end{tabular}
   \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    Time series: will this stock go \key{up}? \quad Cross-sectional: will it \key{beat the others}?\par
-    \vspace{0.2cm}
-    \muted{\small Moskowitz, Ooi \& Pedersen (2012); Jegadeesh \& Titman (1993)}
-  \end{center}
+
   \vfill
 \end{frame}
 
 % ------------------------------------------------------------
 % Made-up returns, in a falling market, so that the two signals disagree on A and B
-\begin{frame}{Your turn: which signal says buy?}
+\begin{frame}{Ex.: which stocks to buy or sell?}
   \vfill
-  The market has fallen. Here are the returns over the last 12 months:
+  The market has ``tanked''. Here are the returns over the last 12 months:
   \begin{center}
     \renewcommand{\arraystretch}{1.4}
     \begin{tabular}{@{}l@{\hspace{1cm}}r@{\hspace{1.2cm}}l@{\hspace{1.2cm}}l@{}}
@@ -97,14 +94,11 @@
       D & $-$40\% & \uncover<2->{Sell} & \uncover<3->{Sell}
     \end{tabular}\par
     \vspace{0.1cm}
-    \muted{\small Made-up numbers}
   \end{center}
   \vfill
   \uncover<4->{%
-  \begin{center}
     A ``winner'' can have a \key{negative} return. It only has to lose less than the others.\\
-    From here on, ``momentum'' means \key{cross-sectional} momentum.
-  \end{center}}
+    For this class, from now, we focus on \key{cross-sectional} momentum.}
   \vfill
 \end{frame}
 
@@ -119,44 +113,15 @@
     \pause
     \item But we can observe \key{past returns}: good news pushed the winners up
     \pause
-    \item If prices move too slowly, winners should \key{keep winning}
+    \item If prices move too slowly, winners should \key{keep winning} and similarly for losers
+    \pause
+    \item[$\rightarrow$] In an efficient market, past returns should predict \key{nothing} beyond risk.
   \end{itemize}
-  \vfill
-  \pause
-  \begin{center}
-    In an efficient market, past returns should predict \key{nothing} beyond risk.
-  \end{center}
-  \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{Your turn: buy or sell?}
-  \vfill
-  \begin{center}
-    {\large A stock is up \key{40\%} over the last six months.}\par
-    \vspace{0.3cm}
-    {\large Do you buy it, or sell it?}
-  \end{center}
-  \vspace{0.5cm}
-  \pause
-  \begin{center}
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
-      \key{``It must come down''} & The gambler's fallacy \\
-      \pause
-      \key{``It will keep going''} & Extrapolation, or slow news?
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    Both can sound right. We need \key{data}, not a story.
-  \end{center}
-  \vfill
-\end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Portfolio sorts}
+\begin{frame}{Cross-sectional momentum strategy implementation}
   \vfill
   \begin{center}
     \begin{tikzpicture}
@@ -169,26 +134,24 @@
       \node[above] at (9.8,1) {\key{Buy}};
     \end{tikzpicture}
   \end{center}
-  \vspace{0.4cm}
-  \begin{enumerate}\setlength{\itemsep}{0.5em}
+  \vspace{0.2cm}
+  \begin{enumerate}\setlength{\itemsep}{0.4em}
     \pause
     \item \key{Rank} all stocks each month on a signal, such as past returns
     \pause
     \item \key{Group} them into five (quintiles) or ten (deciles)
     \pause
-    \item \key{Hold}: buy the top group, sell the bottom, and repeat next month
+    \item \key{Hold}: buy the top group, short-sell the bottom, and repeat next month
+    \pause
+    \item The result is one \key{long-short} return per month.
+    \pause
+    \item Why is this also called a zero-cost sorted portfolio?
   \end{enumerate}
-  \vfill
-  \pause
-  \begin{center}
-    The result is one \key{long-short} return per month.
-  \end{center}
-  \vfill
 \end{frame}
 
 % ------------------------------------------------------------
 % Original Table I of Jegadeesh & Titman (2001)
-\begin{frame}{Winners keep winning}
+\begin{frame}{Jegadeesh \& Titman (2001)}
   \vspace{-0.1cm}
   \begin{center}
     \includegraphics[height=4.9cm]{jt2001_portfolios.png}
@@ -196,13 +159,13 @@
   \vfill
   \pause
   \begin{center}
-    Winners minus losers: \key{1.23\%} per month, $t = 6.46$. \; \muted{Jegadeesh \& Titman (2001)}
+    Winners minus losers: \key{1.23\%} per month, $t = 6.46$. 
   \end{center}
   \vfill
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Your turn: read the momentum table}
+\begin{frame}{Read the momentum table}
   \vfill
   \begin{columns}[c]
     \begin{column}{0.66\textwidth}
@@ -278,7 +241,7 @@
   \begin{center}
     A pattern found in so many places is \key{hard to blame on luck}.\par
     \vspace{0.2cm}
-    \muted{Asness, Moskowitz \& Pedersen (2013); Geczy \& Samonov (2016)}
+    \muted{Asness, Moskowitz \& Pedersen (2013)}
   \end{center}
   \vfill
 \end{frame}
@@ -345,9 +308,9 @@
   \end{center}
   \vfill
   \pause
-  \begin{center}
-    All three predict the \key{same} drift. How do we tell them apart?
-  \end{center}
+  
+  $Rightarrow$ All three predict the \key{same} drift. How do we tell them apart?
+
   \vfill
 \end{frame}
 
@@ -355,7 +318,7 @@
 \begin{frame}{Testing a mechanism}
   \vfill
   \begin{center}
-    {\large If M causes it, it should be \key{stronger where M is stronger}.}
+    {\large If factor X causes it, it should be \key{stronger where X is stronger}.}
   \end{center}
   \vspace{0.5cm}
   \pause
@@ -523,95 +486,10 @@
   \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{From my own research: attention to the Fed}
-  \vfill
-  From 2011 to 2018, the Fed chair held a press conference after only \key{some} meetings.
-  \vspace{0.2cm}
-  \begin{center}
-    \renewcommand{\arraystretch}{1.35}
-    \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{\hspace{0.9cm}}l@{}}
-      & \muted{With press conference} & \muted{Without} \\
-      \arrayrulecolor{mgrey}\hline
-      Investor attention          & \key{High} & Low \\
-      \pause
-      Expected decisions          & Important  & Minor \\
-      \pause
-      News in the announcement    & More       & Less \\
-      \pause
-      Market risk premium         & \key{Larger} & Smaller
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    The press conference tells investors \key{when to pay attention}.\par
-    \vspace{0.2cm}
-    \muted{Boguth, Gr\'egoire \& Martineau (2019)}
-  \end{center}
-  \vfill
-\end{frame}
 
 % ============================================================
-% PART 3. HIDDEN NEWS
+% PART 3. Text data
 % ============================================================
-\newconcept{Hidden News}{What if nobody reads it?}
-
-% ------------------------------------------------------------
-\begin{frame}{Lazy prices}
-  \vfill
-  Firms mostly copy last year's annual report. What if the text \key{changes}?
-  \vspace{0.1cm}
-  \begin{itemize}\setlength{\itemsep}{0.3em}
-    \pause
-    \item 86\% of the changes are \key{bad news}, but prices \key{do not react}
-    \pause
-    \item Firms that change nothing beat the changers by \key{7\%} per year
-  \end{itemize}
-  \pause
-  \begin{center}\small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{@{}l@{\hspace{0.5cm}}l@{}}
-      \muted{Baxter, 2008 report} & ``additional charges'' \\
-      \muted{Baxter, 2009 report} & ``\key{substantial} additional charges, including \key{significant asset impairments}''
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    No reaction. After a news story two months later: \key{more than $-$20\%}.\par
-    \vspace{0.1cm}
-    \muted{Cohen, Malloy \& Nguyen (2020)}
-  \end{center}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{From text to a portfolio}
-  \vfill
-  \begin{center}
-    \begin{tikzpicture}[b/.style={fill=mlight,minimum width=3.3cm,minimum height=1.2cm,align=center}]
-      \node[b] (a) at (0,0) {Text};
-      \node[b] (c) at (4.6,0) {A number};
-      \node[b,fill=mblue!70,text=white] (d) at (9.2,0) {A portfolio};
-      \draw[->,mgrey,line width=1pt] (a) -- (c); \draw[->,mgrey,line width=1pt] (c) -- (d);
-      \node[below=3pt] at (a.south) {\muted{\small Two annual reports}};
-      \node[below=3pt] at (c.south) {\muted{\small How similar are they?}};
-      \node[below=3pt] at (d.south) {\muted{\small Sort, then long minus short}};
-    \end{tikzpicture}
-  \end{center}
-  \vspace{0.4cm}
-  \pause
-  The \key{look-ahead} trap: use only what investors knew \key{on that day}.
-  \vspace{0.3cm}
-  \begin{itemize}\setlength{\itemsep}{0.6em}
-    \pause
-    \item Trade after the \key{filing date}, not at the end of the fiscal year
-    \pause
-    \item A language model trained in 2025 already \key{knows} what happened in 2015
-  \end{itemize}
-  \vfill
-\end{frame}
 
 % ------------------------------------------------------------
 % Tao, Wu, Martineau, Gregoire & Veneris (2026), Figure 6, top surprise quintile
