@@ -56,6 +56,59 @@
 \newconcept{Momentum}{Do winners keep winning?}
 
 % ------------------------------------------------------------
+\begin{frame}{Two kinds of momentum}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{@{}l@{\hspace{0.7cm}}l@{\hspace{0.7cm}}l@{}}
+      & \key{Time series} & \key{Cross-sectional} \\
+      \arrayrulecolor{mgrey}\hline
+      \muted{Compare a stock with\ldots} & Its \key{own} past            & \key{Other} stocks \\
+      \pause
+      \muted{Buy if\ldots}               & Its return was positive & It beat the others \\
+      \muted{Sell if\ldots}              & Its return was negative & It trailed the others \\
+      \pause
+      \muted{Your position}              & Can be all long, or all short & Half long, half short
+    \end{tabular}
+  \end{center}
+  \vfill
+  \pause
+  \begin{center}
+    Time series: will this stock go \key{up}? \quad Cross-sectional: will it \key{beat the others}?\par
+    \vspace{0.2cm}
+    \muted{\small Moskowitz, Ooi \& Pedersen (2012); Jegadeesh \& Titman (1993)}
+  \end{center}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
+% Made-up returns, in a falling market, so that the two signals disagree on A and B
+\begin{frame}{Your turn: which signal says buy?}
+  \vfill
+  The market has fallen. Here are the returns over the last 12 months:
+  \begin{center}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}l@{\hspace{1cm}}r@{\hspace{1.2cm}}l@{\hspace{1.2cm}}l@{}}
+      \muted{Stock} & \muted{Past return} & \muted{Time series} & \muted{Cross-sectional} \\
+      \arrayrulecolor{mgrey}\hline
+      A & $-$5\%  & \uncover<2->{Sell} & \uncover<3->{\key{Buy}} \\
+      B & $-$10\% & \uncover<2->{Sell} & \uncover<3->{\key{Buy}} \\
+      C & $-$30\% & \uncover<2->{Sell} & \uncover<3->{Sell} \\
+      D & $-$40\% & \uncover<2->{Sell} & \uncover<3->{Sell}
+    \end{tabular}\par
+    \vspace{0.1cm}
+    \muted{\small Made-up numbers}
+  \end{center}
+  \vfill
+  \uncover<4->{%
+  \begin{center}
+    A ``winner'' can have a \key{negative} return. It only has to lose less than the others.\\
+    From here on, ``momentum'' means \key{cross-sectional} momentum.
+  \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{From the drift to a strategy}
   \vfill
   {\large Lecture 3: after earnings news, prices keep drifting in the \key{same direction}.\par}
@@ -163,29 +216,27 @@
 % ------------------------------------------------------------
 \begin{frame}{Your turn: read the momentum table}
   \vfill
-  \begin{center}
-    \renewcommand{\arraystretch}{1.25}
-    \begin{tabular}{@{}l@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{\hspace{0.7cm}}r@{}}
-      & \muted{Winners} & \muted{Losers} & \muted{Difference} & \muted{$t$-stat} & \muted{\% positive} \\
-      \arrayrulecolor{mgrey}\hline
-      All months    & 1.65 & 0.42 & 1.23    & 6.46    & 66 \\
-      February--December & 1.49 & 0.01 & 1.48 & 7.89 & 69 \\
-      January       & 3.40 & 4.95 & $-$1.55 & $-$1.87 & 29
-    \end{tabular}\par
-    \vspace{0.1cm}
-    \muted{\small Return per month (\%), 1965--1998. Jegadeesh \& Titman (2001)}
-  \end{center}
-  \begin{enumerate}\setlength{\itemsep}{0.2em}
-    \item Where does the profit come from?
-    \item What is special about January?
-  \end{enumerate}
-  \vfill
-  \pause
-  \begin{center}
-    Losers earn almost \key{nothing}, except in \key{January}, when they bounce back.\\
-    \pause
-    One reason: investors sell losers in December to save \key{taxes}.
-  \end{center}
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \includegraphics[width=\textwidth]{jt2001_january.png}\par
+      \vspace{0.15cm}
+      \muted{\small Return per month (\%). P1: past winners. P10: past losers}\par
+      \muted{\small Jegadeesh \& Titman (2001)}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      Where is the profit?\par
+      \vspace{0.15cm}
+      What is special about January?
+      \vspace{0.5cm}
+      \pause
+
+      Losers earn almost \key{nothing}, except in \key{January}, when they bounce back.
+      \vspace{0.3cm}
+      \pause
+
+      One reason: investors sell losers in December to save \key{taxes}.
+    \end{column}
+  \end{columns}
   \vfill
 \end{frame}
 
