@@ -40,12 +40,17 @@
 \begin{frame}{Roadmap}
   \vfill
   \begin{center}
-    \large
-    \renewcommand{\arraystretch}{1.7}
+    \renewcommand{\arraystretch}{1.3}
     \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
-      \key{Long-term reversal} & Do losers become winners? \\
-      \key{Reacting to nothing} & What if there is no news? \\
-      \key{Following the crowd} & What if everyone looks at the same stock?
+      \key{1. Overreaction}        & Do past losers become winners? \\
+                                   & How to measure long-run returns: CAR or BHAR \\
+                                   & What's behind it? Is it just small stocks? \\
+      \arrayrulecolor{mgrey}\hline
+      \key{2. Reacting to nothing} & Stale news \\
+                                   & New names and wrong tickers \\
+                                   & Fire sales \\
+      \hline
+      \key{3. Following the crowd} & Social media before earnings
     \end{tabular}
   \end{center}
   \vfill
@@ -374,90 +379,11 @@
   \vfill
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{From my own research: the noise after the Fed}
-  \vfill
-  Right after a Fed announcement, trading in the stock market surges.\\
-  Are investors learning, or just pushing prices around?
-  \vspace{0.4cm}
-  \begin{itemize}\setlength{\itemsep}{0.8em}
-    \pause
-    \item If it is learning, today's return should tell us about \key{future prices}
-    \pause
-    \item After Fed announcements, it tells us \key{unusually little}
-    \pause
-    \item Returns tend to \key{reverse}: part of the move is price pressure
-  \end{itemize}
-  \vfill
-  \pause
-  \begin{center}
-    Real news, and still \key{too much} movement.\par
-    \vspace{0.2cm}
-    \muted{Boguth, Fisher, Gr\'egoire \& Martineau (working paper)}
-  \end{center}
-  \vfill
-\end{frame}
 
 % ============================================================
 % PART 3. FOLLOWING THE CROWD
 % ============================================================
 \newconcept{Following the Crowd}{What happens when everyone looks at the same stock?}
-
-% ------------------------------------------------------------
-\begin{frame}{Echo chambers}
-  \vfill
-  On social media, most people follow those who \key{agree} with them.
-  \vspace{0.2cm}
-  \begin{center}
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{0.9cm}}r@{}}
-      \muted{If you follow\ldots}                              & \muted{Average return} \\
-      \arrayrulecolor{mgrey}\hline
-      \pause
-      A tip on StockTwits, over five days                      & $-$1.9\% \\
-      \pause
-      \ldots from someone who saw only one side                & \key{$-$2.3\%} \\
-      \pause
-      WallStreetBets at peak attention, until you sell         & \key{$-$8.5\%}
-    \end{tabular}
-  \end{center}
-  \vfill
-  \pause
-  \begin{center}
-    When everyone is already excited, the good news is \key{in the price}, and more.\par
-    \vspace{0.2cm}
-    \muted{\small Cookson, Engelberg \& Mullins (2023); Warkulat \& Pelster (2024)}
-  \end{center}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Influence, or just the same news?}
-  \vfill
-  Two friends buy the same stock. Did one \key{influence} the other?
-  \vspace{0.3cm}
-  \pause
-  \begin{center}
-    Or do they simply read the same newspaper and work in the same industry?
-  \end{center}
-  \vspace{0.3cm}
-  \pause
-  \begin{center}
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
-      \muted{A clever test} & \muted{Why it works} \\
-      \arrayrulecolor{mgrey}\hline
-      Friends who live \key{far away} & Their local news is not your local news \\
-      \pause
-      Fund managers who \key{move} next door & Their portfolios look alike only \key{after} the move
-    \end{tabular}
-  \end{center}
-  \vfill
-  \begin{center}
-    \muted{\small Bailey et al.\ (2018); Pool, Stoffman \& Yonker (2015)}
-  \end{center}
-  \vfill
-\end{frame}
 
 % ------------------------------------------------------------
 % Figure 4, Panel A of Lopez Avila, Martineau & Mondria (November 2024 version)
@@ -480,37 +406,6 @@
   \end{columns}
   \vfill
   \begin{center}\muted{\small L\'opez Avila, Martineau \& Mondria (working paper)}\end{center}
-  \vfill
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{Your turn: too slow, too far, or just right?}
-  \vfill
-  Good news arrives on day 0. Which chart is which?
-  \begin{center}
-    \begin{tikzpicture}[x=0.062cm,y=0.18cm]
-      \foreach \i/\n in {0/A,1/B,2/C}{
-        \begin{scope}[xshift=\i*4.9cm]
-          \draw[mgrey] (-20,-1) -- (40,-1) (-20,-1) -- (-20,11);
-          \draw[mgrey,dashed] (0,-1) -- (0,11);
-          \node[above] at (10,11) {\n};
-          \node[below,mgrey] at (0,-1) {\small 0};
-        \end{scope}}
-      \draw[mblue,line width=1.3pt] (-20,0) -- (0,0) -- (0,9) -- (4,8.2) -- (10,6.6) -- (20,5) -- (30,4.3) -- (40,4);
-      \begin{scope}[xshift=4.9cm]\draw[mblue,line width=1.3pt] (-20,0) -- (0,0) -- (0,5) -- (40,5);\end{scope}
-      \begin{scope}[xshift=9.8cm]\draw[mblue,line width=1.3pt] (-20,0) -- (0,0) -- (0,3) -- (10,4.6) -- (20,6) -- (30,7.2) -- (40,8);\end{scope}
-      \uncover<2->{
-        \node[below] at (0.65cm,-0.75cm) {\key{Overreaction}};
-        \node[below] at (5.55cm,-0.75cm) {\key{Efficient}};
-        \node[below] at (10.45cm,-0.75cm) {\key{Underreaction}};}
-    \end{tikzpicture}\par
-    \muted{\small Cumulative abnormal return, stylized}
-  \end{center}
-  \vfill
-  \uncover<3->{%
-  \begin{center}
-    The day 0 return alone \key{cannot} tell you. Look at what happens \key{after}.
-  \end{center}}
   \vfill
 \end{frame}
 
